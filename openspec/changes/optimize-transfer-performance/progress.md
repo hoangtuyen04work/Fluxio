@@ -64,7 +64,8 @@ Cổng đặc tả đã vượt qua: mục 0.5 được phê duyệt, OpenSpec v
 ## Giai đoạn D — Android resumable download
 
 - [x] Triển khai ranged download continuation có kiểm tra object version.
-- [x] Triển khai foreground progress, retry state và cancellation ở tầng WorkManager/engine; phần nối UI đầy đủ được theo dõi trong 6.3.
+- [x] Triển khai foreground progress, retry state và cancellation ở tầng WorkManager/engine.
+- [x] Nối nút Download trên UI với ranged resume, lưu URI/phiên bản và dùng độ dài tệp đích làm offset; đã thử force-stop và mất mạng trên Android Emulator với tệp 100 MiB, checksum đầu ra khớp nguồn.
 
 ## Giai đoạn E — Benchmark và nghiệm thu
 

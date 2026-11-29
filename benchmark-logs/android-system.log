@@ -18,3 +18,112 @@
 2026-11-29T03:29:10.348461Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
 2026-11-29T03:29:31.976079Z INFO upload started; runId=56f9b392-7223-444b-abbf-aa11936c6249; mode=NORMAL; file=one2one-test-file-10mb.bin; bytes=10485760
 2026-11-29T03:29:40.032555Z INFO upload finished; runId=56f9b392-7223-444b-abbf-aa11936c6249; mode=NORMAL; status=SUCCESS; durationMs=8093; throughputMbps=10.365
+2026-11-29T03:32:10.976671Z INFO upload started; runId=65ac9d34-bf85-4969-b460-f572fc41fe15; mode=NORMAL; file=login-check.xml; bytes=4463
+2026-11-29T03:32:12.377039Z INFO upload finished; runId=65ac9d34-bf85-4969-b460-f572fc41fe15; mode=NORMAL; status=SUCCESS; durationMs=1393; throughputMbps=0.026
+2026-11-29T03:32:31.320777Z INFO upload started; runId=f85a5745-2964-44c2-b657-8489b2d54b77; mode=NORMAL; file=one2one-test-file-50mb.bin; bytes=52428800
+2026-11-29T03:33:09.158400Z INFO upload finished; runId=f85a5745-2964-44c2-b657-8489b2d54b77; mode=NORMAL; status=SUCCESS; durationMs=37843; throughputMbps=11.083
+2026-11-29T03:33:25.778047Z INFO upload started; runId=9f47746b-964f-49fc-ade5-799e321ce80f; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T03:34:41.585115Z INFO upload finished; runId=9f47746b-964f-49fc-ade5-799e321ce80f; mode=NORMAL; status=SUCCESS; durationMs=75805; throughputMbps=11.066
+2026-11-29T03:35:00.190155Z INFO upload started; runId=2fb9388a-0d6e-4f2f-ad4c-940cc9b796c1; mode=NORMAL; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T03:41:04.119695Z INFO upload finished; runId=2fb9388a-0d6e-4f2f-ad4c-940cc9b796c1; mode=NORMAL; status=SUCCESS; durationMs=363926; throughputMbps=11.525
+2026-11-29T03:43:19.333804Z INFO upload started; runId=560b8df5-5c92-4b1a-a90a-6cc8cd30ec5b; mode=NORMAL; file=3dicons-png-dynamic-1.0.0.zip; bytes=1358121652
+2026-11-29T03:59:01.667294Z INFO upload finished; runId=560b8df5-5c92-4b1a-a90a-6cc8cd30ec5b; mode=NORMAL; status=SUCCESS; durationMs=942331; throughputMbps=11.530
+2026-11-29T03:59:53.344454Z INFO upload started; runId=113f83fd-7b29-4580-973f-b7a211d4df14; mode=NORMAL; file=one2one-test-file-10mb.bin; bytes=10485760
+2026-11-29T04:00:03.760944Z INFO upload finished; runId=113f83fd-7b29-4580-973f-b7a211d4df14; mode=NORMAL; status=SUCCESS; durationMs=10423; throughputMbps=8.048
+2026-11-29T04:00:11.161561Z INFO upload started; runId=f0f92922-8ae4-4553-9c3e-f6cc202f7887; mode=OPTIMIZED; file=one2one-test-file-10mb.bin; bytes=10485760
+2026-11-29T04:00:21.162268Z INFO upload finished; runId=f0f92922-8ae4-4553-9c3e-f6cc202f7887; mode=OPTIMIZED; status=SUCCESS; durationMs=9999; throughputMbps=8.389
+2026-11-29T04:00:27.637450Z INFO upload started; runId=54989b95-0f65-438f-b217-1bd1fa0a54d7; mode=OPTIMIZED; file=one2one-test-file-50mb.bin; bytes=52428800
+2026-11-29T04:01:11.092100Z INFO upload finished; runId=54989b95-0f65-438f-b217-1bd1fa0a54d7; mode=OPTIMIZED; status=SUCCESS; durationMs=43455; throughputMbps=9.652
+2026-11-29T04:01:19.323060Z INFO upload started; runId=4c0d63b5-0307-4091-8c47-5a59e7a9028b; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T04:02:47.705383Z INFO upload finished; runId=4c0d63b5-0307-4091-8c47-5a59e7a9028b; mode=OPTIMIZED; status=SUCCESS; durationMs=88377; throughputMbps=9.492
+2026-11-29T04:02:54.933615Z INFO upload started; runId=45b73ad6-e9b9-4beb-a587-7acd8edb239a; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T04:10:03.989177Z INFO upload finished; runId=45b73ad6-e9b9-4beb-a587-7acd8edb239a; mode=OPTIMIZED; status=SUCCESS; durationMs=429066; throughputMbps=9.775
+2026-11-29T04:19:03.649992Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T04:20:37.829594Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T04:20:52.304716Z INFO upload started; runId=c2597895-2bed-457f-ba4d-96fe5f900c30; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T04:22:24.426664Z INFO upload finished; runId=c2597895-2bed-457f-ba4d-96fe5f900c30; mode=OPTIMIZED; status=SUCCESS; durationMs=92137; throughputMbps=9.104
+2026-11-29T04:24:42.870432Z INFO upload started; runId=f5fdacf5-5f2c-4b97-9922-e9416b77c4ba; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T04:24:43.764808Z ERROR upload finished; runId=f5fdacf5-5f2c-4b97-9922-e9416b77c4ba; mode=OPTIMIZED; status=FAILED; durationMs=898; throughputMbps=934.143; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T04:24:51.635950Z INFO upload started; runId=95b0108c-f3c0-416d-b6b9-3792b3d9fed6; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T04:24:51.817504Z ERROR upload finished; runId=95b0108c-f3c0-416d-b6b9-3792b3d9fed6; mode=OPTIMIZED; status=FAILED; durationMs=158; throughputMbps=5309.246; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T04:25:20.448383Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T04:25:48.136261Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T04:25:57.678046Z INFO upload started; runId=e4933d50-bcaf-45f4-add7-bb9c9ffdb81e; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T04:27:09.572048Z INFO upload finished; runId=e4933d50-bcaf-45f4-add7-bb9c9ffdb81e; mode=OPTIMIZED; status=SUCCESS; durationMs=71925; throughputMbps=11.663
+2026-11-29T04:28:08.638605Z INFO upload started; runId=692c7263-3486-44f3-afa1-6c6ec19dc051; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T04:34:34.420819Z INFO upload finished; runId=692c7263-3486-44f3-afa1-6c6ec19dc051; mode=OPTIMIZED; status=SUCCESS; durationMs=385782; throughputMbps=10.872
+2026-11-29T04:39:33.047881Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T04:40:00.023435Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T04:40:32.334139Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T04:40:43.886653Z INFO upload started; runId=a81956ea-a1fe-4c66-be7b-263101369ded; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T04:46:56.101402Z INFO upload finished; runId=a81956ea-a1fe-4c66-be7b-263101369ded; mode=OPTIMIZED; status=SUCCESS; durationMs=372244; throughputMbps=11.268
+2026-11-29T05:15:51.811748Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T05:17:42.192385Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T05:19:02.877751Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T05:19:25.676751Z INFO upload started; runId=8d334dd3-53e2-45f4-a9fa-edafe1267c6d; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T05:25:44.374550Z INFO upload finished; runId=8d334dd3-53e2-45f4-a9fa-edafe1267c6d; mode=OPTIMIZED; status=SUCCESS; durationMs=378813; throughputMbps=11.072
+2026-11-29T05:38:57.275013Z INFO upload started; runId=9d242f90-4f1c-4068-94fe-1c991ef24239; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T05:45:49.060548Z INFO upload finished; runId=9d242f90-4f1c-4068-94fe-1c991ef24239; mode=OPTIMIZED; status=SUCCESS; durationMs=411785; throughputMbps=10.186
+2026-11-29T05:58:24.244835Z INFO upload started; runId=e66a52e7-f6c8-4db5-ab83-f0441d55db24; mode=OPTIMIZED; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T06:01:39.240698Z INFO upload finished; runId=e66a52e7-f6c8-4db5-ab83-f0441d55db24; mode=OPTIMIZED; status=SUCCESS; durationMs=195013; throughputMbps=21.508
+2026-11-29T06:04:09.300223Z INFO upload started; runId=dc145d33-04cf-48ec-af30-dfe4a1eab97d; mode=OPTIMIZED; file=3dicons-png-dynamic-1.0.0.zip; bytes=1358121652
+2026-11-29T06:12:48.682316Z INFO upload finished; runId=dc145d33-04cf-48ec-af30-dfe4a1eab97d; mode=OPTIMIZED; status=SUCCESS; durationMs=519382; throughputMbps=20.919
+2026-11-29T06:14:04.445549Z INFO upload started; runId=fc700354-0668-47a2-8781-5ae8c6c071e9; mode=NORMAL; file=one2one-test-file-500mb (1).bin; bytes=524288000
+2026-11-29T06:16:45.580565Z INFO upload finished; runId=fc700354-0668-47a2-8781-5ae8c6c071e9; mode=NORMAL; status=SUCCESS; durationMs=161133; throughputMbps=26.030
+2026-11-29T06:29:57.936098Z INFO upload started; runId=ecdc060c-8776-4aad-8a22-f15bc2568fbb; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:29:58.665858Z ERROR upload finished; runId=ecdc060c-8776-4aad-8a22-f15bc2568fbb; mode=NORMAL; status=FAILED; durationMs=652; throughputMbps=1286.596; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T06:30:13.346520Z INFO upload started; runId=4916e61b-bd4f-4c9d-9d87-e05f545713b7; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:30:13.650098Z ERROR upload finished; runId=4916e61b-bd4f-4c9d-9d87-e05f545713b7; mode=NORMAL; status=FAILED; durationMs=302; throughputMbps=2777.685; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T06:30:35.136079Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T06:31:02.478719Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T06:31:13.857598Z INFO upload started; runId=d4c9f938-dd80-4aeb-818d-b1a1c8ef9b12; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:32:39.432616Z INFO upload finished; runId=d4c9f938-dd80-4aeb-818d-b1a1c8ef9b12; mode=NORMAL; status=SUCCESS; durationMs=85523; throughputMbps=9.809
+2026-11-29T06:33:01.138365Z INFO upload started; runId=744da7ee-334f-4d0e-87d6-312f3b983e00; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:34:08.654110Z INFO upload finished; runId=744da7ee-334f-4d0e-87d6-312f3b983e00; mode=OPTIMIZED; status=SUCCESS; durationMs=67523; throughputMbps=12.423
+2026-11-29T06:36:02.644443Z INFO upload started; runId=545308cb-275d-4b1e-b5bf-17611ba17e35; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:36:36.452612Z INFO upload finished; runId=545308cb-275d-4b1e-b5bf-17611ba17e35; mode=NORMAL; status=SUCCESS; durationMs=33805; throughputMbps=24.815
+2026-11-29T06:40:56.240983Z INFO upload started; runId=09abe733-d24e-4d52-ad4d-264f17f39bc0; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:41:24.709894Z INFO upload finished; runId=09abe733-d24e-4d52-ad4d-264f17f39bc0; mode=NORMAL; status=SUCCESS; durationMs=28468; throughputMbps=29.467
+2026-11-29T06:41:38.913469Z INFO upload started; runId=526534a0-1342-438e-aa92-c7683ddb6eae; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T06:42:14.298305Z INFO upload finished; runId=526534a0-1342-438e-aa92-c7683ddb6eae; mode=OPTIMIZED; status=SUCCESS; durationMs=35386; throughputMbps=23.706
+2026-11-29T06:50:54.414845Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T06:55:38.637270Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T06:57:32.449213Z INFO upload started; runId=526c3635-deb2-4b89-af33-1e6769958630; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T07:06:12.461135Z INFO upload finished; runId=526c3635-deb2-4b89-af33-1e6769958630; mode=OPTIMIZED; status=SUCCESS; durationMs=519833; throughputMbps=1.614
+2026-11-29T07:11:09.747722Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T07:15:01.666327Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T07:18:17.821774Z INFO upload started; runId=f92cdf26-b146-4043-9feb-000a0150b16b; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T07:25:32.033445Z INFO upload finished; runId=f92cdf26-b146-4043-9feb-000a0150b16b; mode=OPTIMIZED; status=SUCCESS; durationMs=434147; throughputMbps=1.932
+2026-11-29T07:35:02.477859Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T07:55:11.040476Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T07:55:23.002851Z INFO upload started; runId=73604e57-d8a6-4ca9-8b52-45448b61a744; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T07:56:05.682739Z INFO upload finished; runId=73604e57-d8a6-4ca9-8b52-45448b61a744; mode=NORMAL; status=SUCCESS; durationMs=42714; throughputMbps=19.639
+2026-11-29T07:59:35.398600Z INFO upload started; runId=0db29a5a-7955-41c5-932d-a34c6070663d; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T08:00:34.428851Z INFO upload finished; runId=0db29a5a-7955-41c5-932d-a34c6070663d; mode=OPTIMIZED; status=SUCCESS; durationMs=59018; throughputMbps=14.214
+2026-11-29T08:39:57.386152Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T08:40:02.501915Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T08:40:22.046329Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T08:41:12.695310Z INFO upload started; runId=913e2faa-ede5-4bf6-8011-0cbae0dc8b01; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T08:42:07.623328Z INFO upload finished; runId=913e2faa-ede5-4bf6-8011-0cbae0dc8b01; mode=OPTIMIZED; status=SUCCESS; durationMs=54932; throughputMbps=15.271
+2026-11-29T08:43:41.535181Z INFO upload started; runId=4080df6e-0d80-459f-89d2-84d1fb8fb564; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T08:45:05.717992Z INFO upload finished; runId=4080df6e-0d80-459f-89d2-84d1fb8fb564; mode=OPTIMIZED; status=SUCCESS; durationMs=84194; throughputMbps=9.963
+2026-11-29T08:46:13.982114Z INFO upload started; runId=04270b7f-3fa4-46e2-ac51-ae86d14f0f26; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T08:47:06.454891Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T08:47:39.142695Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T08:47:39.463563Z INFO upload started; runId=2b9f1230-179c-4025-9ab8-22dca90a15fd; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T08:48:43.759465Z INFO upload finished; runId=2b9f1230-179c-4025-9ab8-22dca90a15fd; mode=OPTIMIZED; status=SUCCESS; durationMs=64299; throughputMbps=13.046
+2026-11-29T08:50:12.203598Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T08:51:03.623877Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T11:56:18.497356Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T11:56:42.147953Z INFO upload started; runId=ec8f19ba-9cc9-4bf4-92ce-5c91c70dc7a4; mode=NORMAL; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T11:57:01.295294Z ERROR upload finished; runId=ec8f19ba-9cc9-4bf4-92ce-5c91c70dc7a4; mode=NORMAL; status=FAILED; durationMs=19148; throughputMbps=0.000; exception=java.net.SocketException; detail=Broken pipe
+2026-11-29T11:57:23.725545Z INFO upload started; runId=61f4a657-d28a-46ba-bbc1-c5880ac18478; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T11:57:24.696073Z ERROR upload finished; runId=61f4a657-d28a-46ba-bbc1-c5880ac18478; mode=OPTIMIZED; status=FAILED; durationMs=964; throughputMbps=0.000; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T11:57:36.428614Z INFO upload started; runId=a6f08a24-1d3f-4b2c-b42b-2b3082a165fe; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T11:57:36.700481Z ERROR upload finished; runId=a6f08a24-1d3f-4b2c-b42b-2b3082a165fe; mode=OPTIMIZED; status=FAILED; durationMs=267; throughputMbps=0.000; exception=java.io.IOException; detail=Request failed (HTTP 401).
+2026-11-29T11:58:16.359068Z INFO diagnostics initialized; sdk=37; device=Google sdk_gphone64_x86_64; app=com.example.fluxio; files=/storage/emulated/0/Android/data/com.example.fluxio/files/logs
+2026-11-29T11:58:31.006033Z INFO sign in succeeded; backend=http://10.0.2.2:8080/; username=fluxio
+2026-11-29T11:58:31.235377Z INFO upload started; runId=afb3b719-03ae-48e2-9a9a-280a30b97a5f; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T11:59:40.626627Z INFO upload finished; runId=afb3b719-03ae-48e2-9a9a-280a30b97a5f; mode=OPTIMIZED; status=SUCCESS; durationMs=69434; throughputMbps=12.081
+2026-11-29T11:59:49.366276Z INFO upload started; runId=1aeb8c7b-c0ea-49fc-aae7-4fdaf476ccba; mode=OPTIMIZED; file=one2one-test-file-100mb.bin; bytes=104857600
+2026-11-29T12:01:15.958031Z INFO upload finished; runId=1aeb8c7b-c0ea-49fc-aae7-4fdaf476ccba; mode=OPTIMIZED; status=SUCCESS; durationMs=86584; throughputMbps=9.688

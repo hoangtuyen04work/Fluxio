@@ -29,6 +29,17 @@ class StreamingRangeDownloader(
             if (response.code != expectedStatus && !(startOffset == 0L && response.code == 206)) {
                 throw DownloadHttpException(response.code)
             }
+            if (response.code == 206) {
+                val range = response.header("Content-Range")
+                val match = range?.let { Regex("bytes (\\d+)-(\\d+)/(\\d+)").matchEntire(it) }
+                    ?: throw DownloadRangeException("Missing or invalid Content-Range")
+                val first = match.groupValues[1].toLong()
+                val last = match.groupValues[2].toLong()
+                val total = match.groupValues[3].toLong()
+                if (first != startOffset || last < first || last - first + 1 != expectedBytes || total != startOffset + expectedBytes) {
+                    throw DownloadRangeException("Content-Range does not match requested bytes")
+                }
+            }
             val body = response.body ?: throw IOException("Download response has no body")
             val buffer = ByteArray(bufferSize)
             var received = 0L
@@ -37,6 +48,7 @@ class StreamingRangeDownloader(
                     currentCoroutineContext().ensureActive()
                     val count = input.read(buffer)
                     if (count < 0) break
+                    if (received + count > expectedBytes) throw DownloadRangeException("Response exceeded expected length")
                     write(buffer, count)
                     received += count
                     progress(count.toLong())
@@ -51,3 +63,4 @@ class StreamingRangeDownloader(
 }
 
 class DownloadHttpException(val status: Int) : IOException("Download failed with HTTP $status")
+class DownloadRangeException(message: String) : IOException(message)

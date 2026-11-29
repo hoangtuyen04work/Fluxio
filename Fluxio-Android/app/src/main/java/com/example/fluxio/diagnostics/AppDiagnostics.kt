@@ -20,6 +20,7 @@ class AppDiagnostics(private val context: Context) {
         .apply { mkdirs() }
     val systemLogFile = File(directory, "android-system.log")
     val performanceLogFile = File(directory, "upload-performance.csv")
+    val traceLogFile = File(directory, "upload-trace.csv")
 
     init {
         system(
@@ -50,9 +51,10 @@ class AppDiagnostics(private val context: Context) {
         }
     }
 
-    suspend fun <T> recordUpload(mode: String, source: Uri, upload: suspend () -> T): T {
+    suspend fun <T> recordUpload(mode: String, source: Uri, upload: suspend (UploadTrace) -> T): T {
         val sourceInfo = sourceInfo(source)
         val runId = UUID.randomUUID().toString()
+        val trace = UploadTrace(traceLogFile, runId, mode)
         val startedAt = Instant.now()
         val startedNanos = System.nanoTime()
         val startedCpuMillis = Process.getElapsedCpuTime()
@@ -70,12 +72,13 @@ class AppDiagnostics(private val context: Context) {
             TimeUnit.MILLISECONDS
         )
         system("INFO", "upload started; runId=$runId; mode=$mode; file=${sourceInfo.name}; bytes=${sourceInfo.size}")
+        trace.event("run_start", bytes = sourceInfo.size, detail = "file=${sourceInfo.name}")
 
         var status = "SUCCESS"
         var resultText = ""
         var failure: Throwable? = null
         try {
-            return upload().also { resultText = it.toString() }
+            return upload(trace).also { resultText = it.toString() }
         } catch (error: Throwable) {
             status = "FAILED"
             failure = error
@@ -88,10 +91,14 @@ class AppDiagnostics(private val context: Context) {
             peakHeap.accumulateAndGet(heapEnd, ::maxOf)
             val endingTxBytes = TrafficStats.getUidTxBytes(Process.myUid())
             val transmittedBytes = counterDelta(startedTxBytes, endingTxBytes)
-            val throughputMbps = if (durationMillis > 0 && sourceInfo.size > 0) {
+            // A failed transfer has no completed-file throughput; reporting the full source size
+            // over a short failed attempt produces misleadingly large benchmark numbers.
+            val throughputMbps = if (status == "SUCCESS" && durationMillis > 0 && sourceInfo.size > 0) {
                 sourceInfo.size * 8.0 / durationMillis / 1_000.0
             } else 0.0
             val cpuPercent = if (durationMillis > 0) cpuMillis * 100.0 / durationMillis else 0.0
+            trace.event("run_end", bytes = sourceInfo.size, durationMillis = durationMillis,
+                detail = "status=$status;fileId=$resultText;cpuMs=$cpuMillis;uidTxBytes=$transmittedBytes;peakHeapBytes=${peakHeap.get()};error=${failure?.javaClass?.simpleName.orEmpty()}")
             appendPerformance(
                 listOf(
                     startedAt.toString(), runId, mode, sourceInfo.name, sourceInfo.size.toString(),

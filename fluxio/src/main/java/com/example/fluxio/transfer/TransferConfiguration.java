@@ -57,7 +57,7 @@ class TransferConfiguration {
             UploadRepository uploads,
             MultipartObjectStore storage,
             Clock transferClock) {
-        return new UploadApplicationService(uploads, storage, transferClock, 8L * 1024 * 1024);
+        return new UploadApplicationService(uploads, storage, transferClock, 32L * 1024 * 1024);
     }
 
     @Bean

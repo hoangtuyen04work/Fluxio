@@ -21,7 +21,7 @@ Không sử dụng tài liệu ngoài `openspec/` để quyết định hành vi
 ### Code hiện tại
 
 - Backend Java 21/Spring Boot 4 đã có PostgreSQL, quota, multipart control plane, cleanup/reconciliation, download ticket và presigned MinIO URL.
-- Android đã có Room transfer state, multipart upload engine, ranged resumable download, WorkManager primitives và benchmark harness, nhưng giao diện hiện vẫn gọi luồng FXM1 cũ nên các engine mới chưa được nối end-to-end.
+- Android đã có Room transfer state, multipart upload, ranged resumable download, WorkManager primitives và benchmark harness. Giao diện hiện dùng upload single PUT hoặc multipart và dùng HTTP Range để tiếp tục download sau gián đoạn.
 - Flow B1 đang được bổ sung để người dùng chọn **Upload bình thường** (direct single PUT, không cache toàn file, không resume) hoặc **Upload tối ưu** (multipart + resume) và đo cùng một bộ chỉ số.
 
 Canonical spec dưới [`openspec/specs/`](./openspec/specs/) mô tả trạng thái hiện tại cho tới khi active change được triển khai và archive. Không xóa code/spec FXM1 trước khi luồng mới thay thế nó.
@@ -76,7 +76,7 @@ Mỗi lần upload, app ghi nối tiếp hai file trong thư mục app-specific 
 - `android-system.log`: sự kiện app, đăng nhập, bắt đầu/kết thúc upload và lỗi.
 - `upload-performance.csv`: mỗi upload là một dòng gồm mode, kích thước file, thời gian, throughput, CPU, heap, network bytes và trạng thái.
 
-`NORMAL` dùng single PUT tuần tự với streaming 64 KiB. `OPTIMIZED` cũng giữ streaming 64 KiB nhưng chia multipart và upload tối đa bốn part đồng thời.
+`NORMAL` dùng single PUT tuần tự với streaming 64 KiB. `OPTIMIZED` cũng giữ streaming 64 KiB, chia part 32 MiB và upload tối đa bốn part đồng thời. Download dùng HTTP Range từ độ dài tệp đích đã lưu; sau khi app mở lại và đăng nhập, phần còn thiếu được tiếp tục nếu phiên bản tệp không đổi.
 
 Lấy log về máy Windows sau khi chạy:
 

@@ -51,12 +51,17 @@ class ResumableDownloadEngine(
             val ticket = controlPlane.ticket(work.fileId)
             require(ticket.rangeSupported) { "Server does not support ranged downloads" }
             val metadata = ticket.file
-            var offset = work.transferredBytes.coerceIn(0, metadata.sizeBytes)
-            if (work.objectVersion != metadata.objectVersion || work.totalBytes != metadata.sizeBytes) {
+            var offset = work.transferredBytes
+            if (work.objectVersion != metadata.objectVersion || work.totalBytes != metadata.sizeBytes ||
+                offset < 0 || offset > metadata.sizeBytes) {
                 store.reset(metadata.objectVersion, metadata.sizeBytes)
                 offset = 0
             }
             store.setState(TransferState.RUNNING)
+            if (offset == metadata.sizeBytes) {
+                store.setState(TransferState.COMPLETED)
+                return
+            }
             val initialOffset = offset
             val transferred = downloader.transfer(
                 ticket.url,

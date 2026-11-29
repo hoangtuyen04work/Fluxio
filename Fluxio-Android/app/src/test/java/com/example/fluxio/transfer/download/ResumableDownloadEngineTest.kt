@@ -6,10 +6,46 @@ import com.example.fluxio.transfer.upload.TransferState
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
+import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ResumableDownloadEngineTest {
+    @Test
+    fun resumesOnlyRemainingBytesAfterInterruptedTransfer() = runBlocking {
+        val store = MemoryStore(DownloadWork("file-1", 0, 0, null))
+        var attempts = 0
+        val downloader = RangeDownloader { _, start, _, _, progress ->
+            attempts++
+            if (attempts == 1) {
+                assertEquals(0, start)
+                progress(4)
+                throw IOException("connection reset")
+            }
+            assertEquals(4, start)
+            progress(6)
+            6
+        }
+        val engine = ResumableDownloadEngine(store, { ticket("v1") }, downloader)
+
+        try { engine.run(UUID.randomUUID()) } catch (_: IOException) {}
+        engine.run(UUID.randomUUID())
+
+        assertEquals(2, attempts)
+        assertEquals(10, store.progress)
+        assertEquals(TransferState.COMPLETED, store.state)
+    }
+
+    @Test
+    fun completedBytesDoNotTriggerAnotherGet() = runBlocking {
+        val store = MemoryStore(DownloadWork("file-1", 10, 10, "v1"))
+        val downloader = RangeDownloader { _, _, _, _, _ -> error("Unexpected GET") }
+
+        ResumableDownloadEngine(store, { ticket("v1") }, downloader).run(UUID.randomUUID())
+
+        assertEquals(TransferState.COMPLETED, store.state)
+    }
+
     @Test
     fun resumesFromPersistedOffsetWhenObjectVersionMatches() = runBlocking {
         val store = MemoryStore(DownloadWork("file-1", 10, 4, "v1"))
@@ -72,12 +108,14 @@ class ResumableDownloadEngineTest {
         var state = TransferState.QUEUED
         var progress = work.transferredBytes
         var version = work.objectVersion
+        var total = work.totalBytes
         var resetCount = 0
-        override suspend fun load(id: UUID) = work.copy(transferredBytes = progress, objectVersion = version)
+        override suspend fun load(id: UUID) = work.copy(totalBytes = total, transferredBytes = progress, objectVersion = version)
         override suspend fun reset(objectVersion: String, totalBytes: Long) {
             resetCount++
             progress = 0
             version = objectVersion
+            total = totalBytes
         }
         override suspend fun recordProgress(transferredBytes: Long) { progress = transferredBytes }
         override suspend fun write(bytes: ByteArray, count: Int) = Unit

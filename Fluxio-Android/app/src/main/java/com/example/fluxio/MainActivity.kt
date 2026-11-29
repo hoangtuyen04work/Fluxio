@@ -99,6 +99,8 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
     private var pendingDownload: UUID? = null
     private var pendingDownloadName: String = "restored-file"
     private var currentJob: Job? = null
+    private var pendingResume: Uri? = null
+    private var pendingDownloadResume: FluxioClient.PendingDownload? = null
     private val diagnostics = AppDiagnostics(application)
 
     var endpoint by mutableStateOf(if (debug) "http://10.0.2.2:8080/" else "")
@@ -154,10 +156,12 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
         }
         val account = username.trim()
         val secret = password
-        val api = FluxioClient(getApplication(), url)
+        val api = FluxioClient(getApplication(), url, account)
         val session = withContext(Dispatchers.IO) { api.login(account, secret) }
         client = api
         token = session
+        pendingResume = api.pendingMultipartUri()
+        pendingDownloadResume = api.pendingDownload()
         password = ""
         historyKey = "$url\n$account"
         fileId = preferences.getString(historyKey, "").orEmpty()
@@ -175,15 +179,20 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
         activeTransfer = null
         token = null
         client = null
+        pendingDownloadResume = null
         storedFiles = emptyList()
         transferHistory = emptyList()
         isError = false
         status = ""
     }
 
-    fun upload(source: Uri) {
+    fun upload(source: Uri, resume: Boolean = false) {
         if (busy) return
         val mode = uploadMode
+        if (mode == UploadMode.OPTIMIZED && !resume) {
+            getApplication<Application>().contentResolver.takePersistableUriPermission(
+                source, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
         val modeLabel = if (mode == UploadMode.NORMAL) "Single PUT" else "Multipart"
         val meta = readLocalMetadata(source)
         val startedAt = System.currentTimeMillis()
@@ -200,9 +209,9 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
                 val api = checkNotNull(client)
                 val session = checkNotNull(token)
                 val id = withContext(Dispatchers.IO) {
-                    diagnostics.recordUpload(mode.name, source) {
-                        if (mode == UploadMode.NORMAL) api.uploadSingle(session, source)
-                        else api.uploadMultipart(session, source)
+                    diagnostics.recordUpload(mode.name, source) { trace ->
+                        if (mode == UploadMode.NORMAL) api.uploadSingle(session, source, trace)
+                        else api.uploadMultipart(session, source, trace)
                     }
                 }
                 val idStr = id.toString()
@@ -291,11 +300,21 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
 
     fun suggestedDownloadName(): String = pendingDownloadName
 
+    fun preparedDownloadDestination(): Uri? = pendingDownload?.let { id ->
+        client?.pendingDownload()?.takeIf { it.fileId == id }?.destination
+    }
+
     fun download(destination: Uri?) {
+        if (busy) return
         val id = pendingDownload
         val fileName = pendingDownloadName
         pendingDownload = null
         if (id == null || destination == null) return
+        val api = checkNotNull(client)
+        if (api.pendingDownload()?.destination != destination) {
+            getApplication<Application>().contentResolver.takePersistableUriPermission(
+                destination, android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        }
         val startedAt = System.currentTimeMillis()
         val knownSize = storedFiles.firstOrNull { it.fileId.equals(id.toString(), ignoreCase = true) }?.sizeBytes ?: 0L
         activeTransfer = ActiveTransferUi(
@@ -303,14 +322,13 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
             direction = TransferDirectionUi.DOWNLOAD,
             modeLabel = "Restore",
             sizeBytes = knownSize,
-            message = "Downloading and verifying...",
+            message = "Downloading with resume...",
             startedAtMillis = startedAt
         )
-        runTask("Downloading and verifying...") {
+        runTask("Downloading with resume...") {
             try {
-                val api = checkNotNull(client)
                 val session = checkNotNull(token)
-                withContext(Dispatchers.IO) { api.download(session, id, destination) }
+                withContext(Dispatchers.IO) { api.downloadResumable(session, id, destination, fileName) }
                 recordHistory(
                     fileName = fileName,
                     fileId = id.toString(),
@@ -358,6 +376,10 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun cancelCurrentTransfer() {
+        if (activeTransfer?.direction == TransferDirectionUi.UPLOAD && uploadMode == UploadMode.OPTIMIZED) {
+            client?.discardPendingMultipart()
+        }
+        if (activeTransfer?.direction == TransferDirectionUi.DOWNLOAD) client?.discardPendingDownload()
         currentJob?.cancel()
     }
 
@@ -388,6 +410,19 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
             } finally {
                 busy = false
                 currentJob = null
+                val source = pendingResume
+                if (source != null) {
+                    pendingResume = null
+                    uploadMode = UploadMode.OPTIMIZED
+                    upload(source, resume = true)
+                } else {
+                    pendingDownloadResume?.let { saved ->
+                        pendingDownloadResume = null
+                        pendingDownload = saved.fileId
+                        pendingDownloadName = saved.fileName
+                        download(saved.destination)
+                    }
+                }
             }
         }
     }
@@ -485,7 +520,7 @@ private fun FluxioApp(model: TransferViewModel) {
     val context = LocalContext.current
 
     val uploadLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let(model::upload)
+        uri?.let { model.upload(it) }
     }
     val downloadLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream"),
@@ -519,12 +554,14 @@ private fun FluxioApp(model: TransferViewModel) {
             onPickFileToUpload = { uploadLauncher.launch(arrayOf("*/*")) },
             onDownloadStoredFile = { item ->
                 if (model.prepareDownloadFor(item)) {
-                    downloadLauncher.launch(model.suggestedDownloadName())
+                    model.preparedDownloadDestination()?.let(model::download)
+                        ?: downloadLauncher.launch(model.suggestedDownloadName())
                 }
             },
             onManualDownload = {
                 if (model.prepareDownload()) {
-                    downloadLauncher.launch(model.suggestedDownloadName())
+                    model.preparedDownloadDestination()?.let(model::download)
+                        ?: downloadLauncher.launch(model.suggestedDownloadName())
                 }
             },
             onCopyFileId = copyFileId

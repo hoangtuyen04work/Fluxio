@@ -22,6 +22,7 @@ class StreamingRangeDownloaderTest {
             Response.Builder()
                 .request(chain.request()).protocol(Protocol.HTTP_1_1)
                 .code(206).message("Partial Content")
+                .header("Content-Range", "bytes 50-100049/100050")
                 .body(payload.toResponseBody("application/octet-stream".toMediaType()))
                 .build()
         }.build()
@@ -37,5 +38,23 @@ class StreamingRangeDownloaderTest {
         assertEquals(payload.size.toLong(), count)
         assertEquals(payload.size.toLong(), progress)
         assertArrayEquals(payload, output.toByteArray())
+    }
+
+    @Test
+    fun rejectsResponseForDifferentRange() = runBlocking {
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(206).message("Partial Content")
+                .header("Content-Range", "bytes 0-9/100")
+                .body(ByteArray(10).toResponseBody("application/octet-stream".toMediaType()))
+                .build()
+        }.build()
+
+        try {
+            StreamingRangeDownloader(client).transfer("https://storage.test/file", 50, 50, { _, _ -> }, {})
+            throw AssertionError("Expected range validation to fail")
+        } catch (expected: DownloadRangeException) {
+            assertEquals(true, expected.message!!.contains("Content-Range"))
+        }
     }
 }
