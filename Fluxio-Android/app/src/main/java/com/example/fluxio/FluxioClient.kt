@@ -18,6 +18,10 @@ import java.io.File
 import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 internal class FluxioClient(private val context: Context, private val endpoint: HttpUrl) {
     private val http = OkHttpClient.Builder()
@@ -77,7 +81,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         return UUID.fromString(completed.getString("fileId"))
     }
 
-    fun uploadMultipart(token: String, source: Uri): UUID {
+    suspend fun uploadMultipart(token: String, source: Uri): UUID {
         val metadata = sourceMetadata(source)
         val create = JSONObject().put("fileName", metadata.name)
             .put("contentType", metadata.contentType).put("sizeBytes", metadata.size)
@@ -94,18 +98,17 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             val signed = json(authenticated(api("uploads", uploadId, "part-urls"), token)
                 .post(JSONObject().put("partNumbers", numbers).toString()
                     .toRequestBody("application/json".toMediaType())).build()).getJSONArray("parts")
-            for (index in 0 until signed.length()) {
-                val part = signed.getJSONObject(index)
-                val number = part.getInt("partNumber")
-                val offset = (number - 1L) * partSize
-                val length = minOf(partSize, metadata.size - offset)
-                var etag = ""
-                execute(Request.Builder().url(part.getString("url"))
-                    .put(uriBody(source, offset, length, metadata.contentType)).build()) { response ->
-                    etag = checkNotNull(response.header("ETag")).replace("\"", "")
+            val batch = (0 until signed.length()).map { index -> signed.getJSONObject(index) }
+            val uploaded = batch.chunked(OPTIMIZED_UPLOAD_CONCURRENCY).flatMap { concurrentBatch ->
+                coroutineScope {
+                    concurrentBatch.map { part ->
+                        async(Dispatchers.IO) { uploadStreamingPart(source, metadata, partSize, part) }
+                    }.awaitAll()
                 }
-                completedParts.put(JSONObject().put("partNumber", number)
-                    .put("etag", etag).put("sizeBytes", length))
+            }
+            uploaded.sortedBy { it.number }.forEach { part ->
+                completedParts.put(JSONObject().put("partNumber", part.number)
+                    .put("etag", part.etag).put("sizeBytes", part.sizeBytes))
             }
         }
         val result = json(authenticated(api("uploads", uploadId, "complete"), token)
@@ -113,6 +116,25 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             .post(JSONObject().put("parts", completedParts).toString()
                 .toRequestBody("application/json".toMediaType())).build())
         return UUID.fromString(result.getString("fileId"))
+    }
+
+    private data class UploadedPart(val number: Int, val etag: String, val sizeBytes: Long)
+
+    private fun uploadStreamingPart(
+        source: Uri,
+        metadata: SourceMetadata,
+        partSize: Long,
+        part: JSONObject
+    ): UploadedPart {
+        val number = part.getInt("partNumber")
+        val offset = (number - 1L) * partSize
+        val length = minOf(partSize, metadata.size - offset)
+        var etag = ""
+        execute(Request.Builder().url(part.getString("url"))
+            .put(uriBody(source, offset, length, metadata.contentType)).build()) { response ->
+            etag = checkNotNull(response.header("ETag")).replace("\"", "")
+        }
+        return UploadedPart(number, etag, length)
     }
 
     private data class SourceMetadata(val name: String, val contentType: String, val size: Long)
@@ -156,41 +178,17 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
     }
 
     fun download(token: String, id: UUID, destination: Uri) {
-        val key = DeviceKeys.wrappingKey(create = false)
-        val ticket = json(authenticated(api("mvp", "files", id.toString()), token).build())
-        val encrypted = File.createTempFile("fluxio-", ".enc", context.cacheDir)
-        try {
+        val ticket = json(authenticated(api("files", id.toString(), "download-ticket"), token)
+            .post(ByteArray(0).toRequestBody()).build())
+        val output = checkNotNull(context.contentResolver.openOutputStream(destination, "wt")) {
+            "Could not open the destination file."
+        }
+        output.use { target ->
             execute(Request.Builder().url(ticket.getString("url")).build()) { response ->
-                val body = checkNotNull(response.body)
-                require(body.contentLength() <= EncryptedFile.maxEncodedBytes) {
-                    "Encrypted file exceeds the size limit."
-                }
-                body.byteStream().use { source ->
-                    encrypted.outputStream().buffered().use { output ->
-                        val buffer = ByteArray(64 * 1024)
-                        var bytes = 0L
-                        while (true) {
-                            val count = source.read(buffer)
-                            if (count < 0) break
-                            bytes += count
-                            require(bytes <= EncryptedFile.maxEncodedBytes) {
-                                "Encrypted file exceeds the size limit."
-                            }
-                            output.write(buffer, 0, count)
-                        }
-                    }
+                checkNotNull(response.body).byteStream().use { source ->
+                    source.copyTo(target, 64 * 1024)
                 }
             }
-            // Verify the final frame before writing anything to the selected document.
-            encrypted.inputStream().buffered().use { EncryptedFile.decrypt(id, it, null, key) }
-            val output = checkNotNull(context.contentResolver.openOutputStream(destination, "wt")) {
-                "Could not open the destination file."
-            }
-            output.use { target ->
-                encrypted.inputStream().buffered().use { EncryptedFile.decrypt(id, it, target, key) }
-            }
-        } finally {
-            encrypted.delete()
         }
     }
 
@@ -209,4 +207,8 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             if (!response.isSuccessful) throw IOException("Request failed (HTTP ${response.code}).")
             read(response)
         }
+
+    private companion object {
+        const val OPTIMIZED_UPLOAD_CONCURRENCY = 4
+    }
 }

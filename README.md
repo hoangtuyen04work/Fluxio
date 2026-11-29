@@ -76,6 +76,8 @@ Mỗi lần upload, app ghi nối tiếp hai file trong thư mục app-specific 
 - `android-system.log`: sự kiện app, đăng nhập, bắt đầu/kết thúc upload và lỗi.
 - `upload-performance.csv`: mỗi upload là một dòng gồm mode, kích thước file, thời gian, throughput, CPU, heap, network bytes và trạng thái.
 
+`NORMAL` dùng single PUT tuần tự với streaming 64 KiB. `OPTIMIZED` cũng giữ streaming 64 KiB nhưng chia multipart và upload tối đa bốn part đồng thời.
+
 Lấy log về máy Windows sau khi chạy:
 
 ```powershell

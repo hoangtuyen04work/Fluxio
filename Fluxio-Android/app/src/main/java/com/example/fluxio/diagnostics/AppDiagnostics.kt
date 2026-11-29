@@ -50,7 +50,7 @@ class AppDiagnostics(private val context: Context) {
         }
     }
 
-    fun <T> recordUpload(mode: String, source: Uri, upload: () -> T): T {
+    suspend fun <T> recordUpload(mode: String, source: Uri, upload: suspend () -> T): T {
         val sourceInfo = sourceInfo(source)
         val runId = UUID.randomUUID().toString()
         val startedAt = Instant.now()
