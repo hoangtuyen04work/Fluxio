@@ -15,7 +15,7 @@ fluxio:
   password: ${FLUXIO_PASSWORD:fluxio-local-password}
   storage:
     endpoint: http://127.0.0.1:${FLUXIO_STORAGE_PORT:9000}
-    public-endpoint: http://10.0.2.2:${FLUXIO_STORAGE_PORT:9000}
+    public-endpoint: ${FLUXIO_STORAGE_PUBLIC_ENDPOINT:http://10.0.2.2:${FLUXIO_STORAGE_PORT:9000}}
     access-key: ${FLUXIO_STORAGE_ACCESS_KEY:local-access}
     secret-key: ${FLUXIO_STORAGE_SECRET_KEY:local-secret}
     bucket: ${FLUXIO_STORAGE_BUCKET:fluxio}

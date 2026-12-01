@@ -15,23 +15,29 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const I = n => Math.round(n * E);
 const put = (p, s) => { const f = path.join(work, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s, 'utf8'); };
 const performance = fs.readFileSync(path.join(root, 'benchmark-logs', 'upload-performance.csv'), 'utf8').trim().split(/\r?\n/).slice(1).map(line => {
-  const v = line.split(','); return { runId: v[1], mode: v[2], name: v[3], bytes: +v[4], ms: +v[5], cpu: +v[7], heap: +v[11], status: v[13] };
-});
+  const v = line.split(','); return { startedAt: v[0], runId: v[1], mode: v[2], name: v[3], bytes: +v[4], ms: +v[5], cpu: +v[7], heap: +v[11], status: v[13] };
+}).filter(r => r.startedAt >= '2026-11-30T02:27:00Z' && r.startedAt < '2026-11-30T03:03:00Z'
+  // This run selected the 1.36 GB file during the scheduled 500 MiB test.
+  && r.runId !== '4edcfd30-ec74-4b16-b8b7-f61107d05352');
+if (performance.length !== 50 || performance.some(r => r.status !== 'SUCCESS')) {
+  throw new Error('The presentation requires the 50 successful paired benchmark runs from 30 November.');
+}
 const fileGroups = [
   { label: '10 MiB', bytes: 10485760 },
   { label: '50 MiB', bytes: 52428800 },
   { label: '100 MiB', bytes: 104857600 },
   { label: '500 MiB', bytes: 524288000 },
-  { label: '1,3 GB', bytes: 1358121652 }
+  { label: '1,36 GB', bytes: 1358121652 }
 ];
 const median = values => {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = (sorted.length - 1) / 2;
   return (sorted[Math.floor(mid)] + sorted[Math.ceil(mid)]) / 2;
 };
+const fixed = (value, digits = 2) => (Math.round(value * 10 ** digits) / 10 ** digits).toFixed(digits);
 const summary = (bytes, mode) => {
   const rows = performance.filter(r => r.bytes === bytes && r.mode === mode && r.status === 'SUCCESS');
-  if (!rows.length) throw new Error(`Missing ${bytes} ${mode} results`);
+  if (rows.length !== 5) throw new Error(`Expected five ${bytes} ${mode} results`);
   return { n: rows.length, duration: median(rows.map(r => r.ms / 1000)), cpu: median(rows.map(r => r.cpu / 1000)), heap: median(rows.map(r => r.heap / 1048576)) };
 };
 
@@ -63,7 +69,7 @@ function bullet(s, n, head, body, y) {
   text(s, head, 1.35, y - 0.03, 10.6, 0.43, 20, C.ink, true);
   text(s, body, 1.35, y + 0.46, 10.4, 0.56, 14, C.muted);
 }
-function resultPair(s, group, metric, max, y, suffix, digits = 1) {
+function resultPair(s, group, metric, max, y, suffix, digits = 2) {
   const normal = summary(group.bytes, 'NORMAL');
   const optimized = summary(group.bytes, 'OPTIMIZED');
   text(s, group.label, 0.78, y + 0.24, 1.35, 0.4, 17, C.navy, true);
@@ -71,7 +77,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
     text(s, `${label} (n=${data.n})`, 2.18, yy - 0.02, 2.0, 0.35, 13, color, true);
     rect(s, 4.15, yy + 0.05, 5.85, 0.23, C.pale);
     rect(s, 4.15, yy + 0.05, Math.max(0.035, 5.85 * data[metric] / max), 0.23, color);
-    text(s, `${data[metric].toFixed(digits)} ${suffix}`, 10.2, yy - 0.04, 2.1, 0.41, 16, color, true);
+    text(s, `${fixed(data[metric], digits)} ${suffix}`, 10.2, yy - 0.04, 2.1, 0.41, 16, color, true);
   };
   draw('NORMAL', normal, C.blue, y);
   draw('OPTIMIZED', optimized, C.green, y + 0.45);
@@ -85,7 +91,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   text(s, 'FLUXIO', 0.83, 1.03, 9.8, 0.72, 39, C.white, true);
   text(s, 'Tối ưu truyền tệp lớn\ntrên Android', 0.83, 2.13, 11.5, 1.78, 35, C.white, true);
   text(s, 'Streaming  •  Multipart upload  •  Download Range', 0.86, 4.57, 11, 0.52, 20, '8CE1E4');
-  text(s, 'Đồ án môn Tối ưu phần mềm di động  |  29.11.2026', 0.86, 6.35, 11, 0.32, 13, 'B9CBDD');
+  text(s, 'Đồ án môn Tối ưu phần mềm di động  |  Số liệu 30.11.2026', 0.86, 6.35, 11, 0.32, 13, 'B9CBDD');
 }
 // 2. Problem
 {
@@ -103,13 +109,13 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   text(s, 'OPTIMIZED', xs[2], 1.74, 3.8, 0.42, 19, C.green, true);
   line(s, 0.75, 2.26, 11.8);
   const rows = [
-    ['Cách gửi', 'Một PUT cho cả tệp', 'Multipart, từng part 32 MiB'],
+    ['Cách gửi', 'Một PUT cho cả tệp', 'Multipart, part tối đa 32 MiB'],
     ['Đọc tệp', 'Streaming 64 KiB', 'Streaming 64 KiB mỗi part'],
     ['Đồng thời', 'Một request', 'Tối đa 4 part'],
     ['Sau gián đoạn', 'Gửi lại từ đầu', 'Kiểm tra và gửi part còn thiếu']
   ];
   rows.forEach((r, i) => { const y = 2.55 + i * 0.93; text(s, r[0], xs[0], y, 3, 0.5, 16, C.ink, true); text(s, r[1], xs[1], y, 3.7, 0.64, 16); text(s, r[2], xs[2], y, 4.1, 0.64, 16); if (i < 3) line(s, 0.75, y + 0.75, 11.8); });
-  footer(s, 'Nguồn: FluxioClient.kt, StreamingPartUploader.kt; cấu hình chạy hiện tại.');
+  footer(s, 'Nguồn: FluxioClient.kt và UploadApplicationService.java; kích thước part theo tệp.');
 }
 // 4. Architecture
 {
@@ -142,9 +148,9 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
 {
   const s = slide('Kỹ thuật đã triển khai', 'Tối ưu phía Android');
   bullet(s, 1, 'Streaming', 'Mỗi luồng dùng bộ đệm 64 KiB để đọc và ghi tệp.', 1.8);
-  bullet(s, 2, 'Chunking', 'Tệp được chia thành các part 32 MiB; mỗi part có trạng thái riêng.', 3.14);
+  bullet(s, 2, 'Chunking', 'Part được tính theo kích thước tệp, tối đa 32 MiB. Tệp 100 MiB có 4 part 25 MiB.', 3.14);
   bullet(s, 3, 'Bất đồng bộ có giới hạn', 'Coroutine và Semaphore giới hạn tối đa 4 part đồng thời.', 4.48);
-  footer(s, 'Nguồn: FluxioClient.kt, StreamingPartUploader.kt.');
+  footer(s, 'Nguồn: FluxioClient.kt và UploadApplicationService.java.');
 }
 // 7. Methods
 {
@@ -165,7 +171,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   text(s, 'Thời gian toàn lượt', 0.8, 4.28, 4.1, 0.4, 16);
   text(s, 'CPU time của process', 4.87, 4.28, 4.1, 0.4, 16);
   text(s, 'Peak Java heap', 8.93, 4.28, 3.25, 0.4, 16);
-  text(s, 'Trace theo part ghi request, lỗi, đối soát và kết quả tiếp tục.', 0.8, 5.36, 11.5, 0.65, 17, C.muted);
+  text(s, '50 lượt qua ADB ngày 30/11: 5 lượt mỗi chế độ × 5 kích thước, chạy theo cặp và đảo thứ tự.', 0.8, 5.36, 11.5, 0.65, 17, C.muted);
   footer(s, 'Chỉ số heap là Java heap được lấy mẫu, không phải tổng RAM/RSS.');
 }
 // 9. Emulator and backend setup
@@ -179,8 +185,8 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   text(s, 'Màn hình 1080 × 2400, 420 dpi', 0.8, 3.79, 11.5, 0.43, 18, C.ink);
   line(s, 0.8, 4.45, 11.5);
   text(s, 'Backend chạy trên máy host; PostgreSQL và MinIO chạy trong Docker.', 0.8, 4.81, 11.5, 0.6, 17, C.navy, true);
-  text(s, 'Các lượt đo lịch sử chưa cố định cùng một điều kiện mạng và cùng bản APK.', 0.8, 5.67, 11.5, 0.59, 15, C.muted);
-  footer(s, 'Nguồn: AVD Medium_Phone config.ini, adb và docker-compose.e2e.yml; kiểm tra ngày 29.11.2026.');
+  text(s, 'MinIO qua adb reverse: emulator 127.0.0.1:9000 → host. Kết quả đo trong môi trường nội bộ.', 0.8, 5.67, 11.5, 0.59, 15, C.muted);
+  footer(s, 'Nguồn: cấu hình AVD, docker-compose.e2e.yml và 50 lượt đo ngày 30.11.2026.');
 }
 // 10. All five file sizes
 {
@@ -192,33 +198,33 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   fileGroups.forEach((g, i) => {
     const y = 2.35 + i * 0.77;
     const n = summary(g.bytes, 'NORMAL'), o = summary(g.bytes, 'OPTIMIZED');
-    const label = x => `n=${x.n}   ${x.duration.toFixed(1)} s   ${x.cpu.toFixed(1)} s   ${x.heap.toFixed(1)} MiB`;
+    const label = x => `n=${x.n}   ${fixed(x.duration)} s   ${fixed(x.cpu)} s   ${fixed(x.heap)} MiB`;
     text(s, g.label, 0.77, y, 1.55, 0.48, 16, C.navy, true);
     text(s, label(n), 2.37, y, 4.8, 0.48, 14, C.ink);
     text(s, label(o), 7.29, y, 5.0, 0.48, 14, C.ink);
     if (i < 4) line(s, 0.77, y + 0.61, 11.7);
   });
-  text(s, 'Giá trị giữa (median) của các lượt SUCCESS; n là số lượt. 1,3 GB = 1.358.121.652 byte.', 0.79, 6.32, 11.5, 0.35, 12, C.muted);
-  footer(s, 'Nguồn: benchmark-logs/upload-performance.csv; các lượt lịch sử có điều kiện đo khác nhau.');
+  text(s, 'Trung vị của 5 lượt mỗi chế độ/kích thước. 1,36 GB = 1.358.121.652 byte ≈ 1,26 GiB.', 0.79, 6.32, 11.5, 0.35, 12, C.muted);
+  footer(s, 'Nguồn: upload-performance.csv. 50 lượt ghép cặp qua ADB ngày 30.11.2026.');
 }
 // 11. Duration of smaller files
 {
   const s = slide('Thời gian: tệp 10–100 MiB', 'NORMAL và OPTIMIZED');
-  text(s, 'Median thời gian toàn lượt, thang 0–100 giây', 0.79, 1.61, 11.4, 0.42, 17, C.navy, true);
-  resultPair(s, fileGroups[0], 'duration', 100, 2.30, 's');
-  resultPair(s, fileGroups[1], 'duration', 100, 3.55, 's');
-  resultPair(s, fileGroups[2], 'duration', 100, 4.80, 's');
-  text(s, '100 MiB OPTIMIZED còn có hai lượt mạng chậm 434–520 s; median trên không thể hiện hết độ biến động.', 0.79, 6.26, 11.5, 0.44, 12, C.muted);
-  footer(s, 'Nguồn: upload-performance.csv. 10 và 50 MiB chỉ có 1 lượt OPTIMIZED thành công.');
+  text(s, 'Median thời gian toàn lượt, thang 0–6 giây', 0.79, 1.61, 11.4, 0.42, 17, C.navy, true);
+  resultPair(s, fileGroups[0], 'duration', 6, 2.30, 's');
+  resultPair(s, fileGroups[1], 'duration', 6, 3.55, 's');
+  resultPair(s, fileGroups[2], 'duration', 6, 4.80, 's');
+  text(s, 'Ở 10–100 MiB, median OPTIMIZED cao hơn 0,04–0,18 giây trong bộ đo này.', 0.79, 6.26, 11.5, 0.44, 12, C.muted);
+  footer(s, 'Nguồn: upload-performance.csv. 5 lượt mỗi chế độ/kích thước qua ADB ngày 30.11.2026.');
 }
 // 12. Duration of larger files
 {
-  const s = slide('Thời gian: tệp 500 MiB–1,3 GB', 'NORMAL và OPTIMIZED');
-  text(s, 'Median thời gian toàn lượt, thang 0–1000 giây', 0.79, 1.61, 11.4, 0.42, 17, C.navy, true);
-  resultPair(s, fileGroups[3], 'duration', 1000, 2.43, 's');
-  resultPair(s, fileGroups[4], 'duration', 1000, 4.20, 's');
-  text(s, '500 MiB có 2 lượt NORMAL và 6 lượt OPTIMIZED; 1,3 GB chỉ có một lượt mỗi chế độ.', 0.79, 6.13, 11.5, 0.43, 14, C.muted);
-  footer(s, 'Nguồn: upload-performance.csv; khác thời điểm và điều kiện đo nên không kết luận tốc độ tổng quát.');
+  const s = slide('Thời gian: tệp 500 MiB–1,36 GB', 'NORMAL và OPTIMIZED');
+  text(s, 'Median thời gian toàn lượt, thang 0–70 giây', 0.79, 1.61, 11.4, 0.42, 17, C.navy, true);
+  resultPair(s, fileGroups[3], 'duration', 70, 2.43, 's');
+  resultPair(s, fileGroups[4], 'duration', 70, 4.20, 's');
+  text(s, 'Median OPTIMIZED giảm 2,7% ở 500 MiB và 10,5% ở 1,36 GB trong bộ đo này.', 0.79, 6.13, 11.5, 0.43, 14, C.muted);
+  footer(s, 'Nguồn: upload-performance.csv. 5 lượt mỗi chế độ/kích thước qua ADB ngày 30.11.2026.');
 }
 // 13. CPU across all sizes
 {
@@ -228,7 +234,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
     const n = summary(g.bytes, 'NORMAL'), o = summary(g.bytes, 'OPTIMIZED');
     resultPair(s, g, 'cpu', Math.max(n.cpu, o.cpu) * 1.05, 2.26 + i * 0.82, 's');
   });
-  footer(s, 'Nguồn: upload-performance.csv; 50 MiB NORMAL có một lượt bản cũ CPU cao. CPU là thời gian tích lũy.');
+  footer(s, 'Nguồn: 50 lượt qua ADB ngày 30.11.2026. CPU là thời gian tích lũy của tiến trình Android.');
 }
 // 14. Heap across all sizes
 {
@@ -238,7 +244,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
     const n = summary(g.bytes, 'NORMAL'), o = summary(g.bytes, 'OPTIMIZED');
     resultPair(s, g, 'heap', Math.max(n.heap, o.heap) * 1.05, 2.26 + i * 0.82, 'MiB');
   });
-  footer(s, '50 MiB NORMAL gồm một lượt bản cũ heap cao; peak Java heap không phải tổng RAM tiến trình.');
+  footer(s, 'Nguồn: 50 lượt qua ADB ngày 30.11.2026. Peak Java heap được lấy mẫu mỗi 100 ms.');
 }
 // 15. Recovery
 {
@@ -253,7 +259,7 @@ function resultPair(s, group, metric, max, y, suffix, digits = 1) {
   const s = slide('Kết luận và giới hạn', 'Tổng kết');
   bullet(s, 1, 'Đã triển khai các kỹ thuật cốt lõi', 'Streaming, multipart bất đồng bộ và Download Range có resume trên giao diện.', 1.78);
   bullet(s, 2, 'Đã thử phục hồi upload và download', 'Upload tệp ~1,26 GiB thành công; download 100 MiB tiếp tục sau force-stop và mất mạng.', 3.12);
-  bullet(s, 3, 'Median CPU của các lượt OPTIMIZED thấp hơn', 'Thời gian truyền và heap thay đổi theo kích thước, mạng và bản APK; cần đo có kiểm soát để kết luận.', 4.46);
+  bullet(s, 3, 'Thời gian tệp 1,36 GB giảm trong bộ đo qua ADB', 'Median 62,79 → 56,18 giây, giảm 10,5%. Kết quả được đo trên Android Emulator.', 4.46);
   footer(s, 'Nguồn: benchmark-logs, 2026-11-29-multipart-recovery.md và 2026-11-29-resumable-download.md.');
 }
 

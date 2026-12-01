@@ -51,7 +51,11 @@ public final class UploadApplicationService {
         UUID fileId = UUID.randomUUID();
         String objectKey = objectKey(ownerId, fileId);
         Instant now = clock.instant();
-        int partCount = Math.toIntExact((sizeBytes + partSizeBytes - 1) / partSizeBytes);
+        // Balance up to four concurrent PUTs while respecting the S3 minimum
+        // for non-final parts and the configured part size for large files.
+        long plannedPartSize = Math.min(partSizeBytes,
+                Math.max(5L * 1024 * 1024, Math.ceilDiv(sizeBytes, 4L)));
+        int partCount = Math.toIntExact(Math.ceilDiv(sizeBytes, plannedPartSize));
         var command = new CreateUploadRecord(
                 uploadId,
                 fileId,
@@ -61,7 +65,7 @@ public final class UploadApplicationService {
                 fileName,
                 contentType,
                 sizeBytes,
-                partSizeBytes,
+                plannedPartSize,
                 partCount,
                 now.plus(INITIALIZATION_DEADLINE));
         long started = System.nanoTime();

@@ -67,7 +67,9 @@ class UploadApplicationServiceTest {
 
         assertThatThrownBy(() -> service.signParts("alice", session.id(), List.of(1, 1)))
                 .isInstanceOf(InvalidPartRequestException.class);
-        assertThatThrownBy(() -> service.signParts("alice", session.id(), List.of(4)))
+        assertThat(session.partCount()).isEqualTo(4);
+        assertThat(session.partSizeBytes()).isEqualTo(5L * 1024 * 1024);
+        assertThatThrownBy(() -> service.signParts("alice", session.id(), List.of(5)))
                 .isInstanceOf(InvalidPartRequestException.class);
         assertThatThrownBy(() -> service.signParts(
                         "alice", session.id(), java.util.stream.IntStream.rangeClosed(1, 33).boxed().toList()))

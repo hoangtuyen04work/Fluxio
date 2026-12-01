@@ -26,8 +26,8 @@ SECTIONS = [
     (
         "Slide 3  Hai chế độ upload",
         [
-            "Để có điểm đối chiếu, giao diện cho chọn hai chế độ. Chế độ NORMAL gửi cả tệp bằng một request PUT. Tuy nhiên, bản NORMAL hiện tại vẫn đọc tệp theo luồng với buffer 64 KiB. Nó không nạp toàn bộ tệp vào RAM. Điều quan trọng cần phân biệt là NORMAL có một request lớn và không có cơ chế tiếp tục upload từ phần đã gửi. Nếu request bị hỏng, người dùng phải bắt đầu lượt upload mới.",
-            "Chế độ OPTIMIZED cũng đọc theo luồng, nhưng chia tệp thành các part 32 MiB. Ứng dụng có thể gửi tối đa bốn part đồng thời và quản lý trạng thái của từng part. Sau khi có sự cố, ứng dụng lấy danh sách part đã được server xác nhận rồi gửi những part còn thiếu. Như vậy, giá trị của phương án này nằm ở khả năng kiểm soát công việc và phục hồi. Bốn part chạy cùng lúc không có nghĩa tốc độ sẽ gấp bốn, vì chúng vẫn chia sẻ cùng đường truyền và cùng tài nguyên của emulator, host và MinIO.",
+            "Để có điểm đối chiếu, giao diện cho chọn hai chế độ. Chế độ NORMAL gửi cả tệp bằng một request PUT và đọc tệp theo luồng với buffer 64 KiB. Nếu request bị lỗi, người dùng bắt đầu một lượt upload mới.",
+            "Chế độ OPTIMIZED cũng đọc theo luồng, nhưng chia tệp thành nhiều part và gửi tối đa bốn part đồng thời. Backend tính kích thước part theo dung lượng tệp, tối đa 32 MiB. Chẳng hạn, tệp 100 MiB được chia đều thành bốn part 25 MiB. Sau gián đoạn, ứng dụng lấy danh sách part được server xác nhận và gửi tiếp phần còn thiếu. Bốn part cùng hoạt động vẫn chia sẻ băng thông và tài nguyên của emulator, host và MinIO.",
         ],
     ),
     (
@@ -47,8 +47,8 @@ SECTIONS = [
     (
         "Slide 6  Kỹ thuật đã triển khai",
         [
-            "Kỹ thuật đầu tiên là streaming. Thay vì tạo một mảng byte có kích thước bằng tệp, ứng dụng mở nguồn dữ liệu và đọc dần bằng buffer 64 KiB. Kỹ thuật thứ hai là chunking: ứng dụng tính offset và độ dài của từng part 32 MiB. Đây là ranh giới logic của công việc upload; nó không có nghĩa mỗi part được giữ nguyên 32 MiB trong RAM. Bên trong một part, dữ liệu vẫn được đọc và gửi qua buffer nhỏ.",
-            "Kỹ thuật thứ ba là xử lý bất đồng bộ có giới hạn. Coroutine cho phép nhiều part có thời gian chờ mạng chồng lấp nhau. Semaphore chỉ cho tối đa bốn part hoạt động cùng lúc. Nếu không có giới hạn, ứng dụng có thể tạo quá nhiều request và tài nguyên đi kèm. Nếu giới hạn quá thấp, khả năng tận dụng kết nối có thể giảm. Cấu hình bốn part là cấu hình của bản demo hiện tại; để kết luận đó là giá trị tốt nhất cần thêm một thí nghiệm đối chứng cùng điều kiện giữa các mức concurrency.",
+            "Kỹ thuật đầu tiên là streaming. Ứng dụng mở nguồn dữ liệu và đọc dần bằng buffer 64 KiB. Kỹ thuật thứ hai là chunking. Backend tính kích thước part theo tệp, dùng tối thiểu 5 MiB cho part chưa phải part cuối và tối đa 32 MiB trong cấu hình hiện tại. Tệp 100 MiB có bốn part 25 MiB. Android tính offset và độ dài của từng part rồi đọc và gửi qua buffer nhỏ, nên kích thước part không phải lượng dữ liệu được giữ cùng lúc trong Java heap.",
+            "Kỹ thuật thứ ba là xử lý bất đồng bộ có giới hạn. Coroutine cho phép thời gian chờ mạng của các part chồng lấp nhau. Semaphore giới hạn tối đa bốn part đang gửi. Khi mọi PUT thành công, ứng dụng dùng ETag trả về để hoàn tất phiên upload. Nếu gặp gián đoạn, ứng dụng đối soát lại các part trên server trước khi tiếp tục. Cấu hình bốn part là cấu hình của bộ đo này. Muốn xác định mức concurrency tốt nhất cần thêm các phép đo giữa nhiều mức trong cùng điều kiện.",
         ],
     ),
     (
@@ -61,50 +61,55 @@ SECTIONS = [
     (
         "Slide 8  Môi trường và chỉ số đo",
         [
-            "Để đánh giá upload, ứng dụng ghi một dòng CSV cho mỗi lượt chạy. Dòng này có chế độ upload, kích thước tệp, thời gian toàn lượt, thời gian CPU của tiến trình, peak Java heap và trạng thái kết thúc. Một file trace khác ghi chi tiết các bước như gửi part, nhận lỗi và đối soát sau sự cố. Trong phần biểu đồ, em chỉ lấy các lượt có trạng thái thành công. Các lượt thất bại được dùng để nghiên cứu phục hồi nhưng không đưa thời gian thất bại vào median của lượt hoàn tất.",
-            "Em xin giải thích ba chỉ số dễ bị nhầm. Thời gian toàn lượt là thời gian thực từ khi bắt đầu đến khi hoàn tất, nên bao gồm cả chờ mạng và các request điều khiển. CPU process là tổng thời gian CPU mà tiến trình Android dùng; nó không phải phần trăm CPU. Peak Java heap là mức heap Java cao nhất trong các lần lấy mẫu, không phải tổng RAM hay RSS của tiến trình. Khi có nhiều lượt trong một nhóm, slide dùng median, tức giá trị ở giữa sau khi sắp xếp. Median giảm ảnh hưởng của một giá trị quá lớn, nhưng không thể biến những lượt chạy khác điều kiện thành phép thử đối chứng hoàn toàn công bằng.",
+            "Ứng dụng ghi một dòng CSV cho mỗi lượt upload, gồm chế độ, kích thước tệp, thời gian toàn lượt, CPU time của tiến trình, peak Java heap và trạng thái kết thúc. Bài trình bày dùng bộ 50 lượt thành công ngày 30 tháng 11, gồm năm kích thước và năm lượt cho mỗi chế độ ở mỗi kích thước. NORMAL và OPTIMIZED được chạy theo cặp, có đảo thứ tự. Cả hai cùng dùng adb reverse tới MinIO. Các lượt thử khác trong CSV được giữ làm log tham khảo.",
+            "Thời gian toàn lượt tính từ khi app bắt đầu upload đến khi backend xác nhận hoàn tất, bao gồm các request điều khiển và thời gian chờ. CPU process được lấy từ Process.getElapsedCpuTime và là thời gian CPU tích lũy của tiến trình Android. Peak Java heap là giá trị cao nhất trong các lần lấy mẫu cách nhau 100 mili giây, cùng các mẫu ở đầu và cuối lượt. Các bảng và biểu đồ dùng trung vị của năm lượt cho từng nhóm. Khi nhắc một kết quả trung bình, em sẽ nói rõ để tránh nhầm với trung vị trên slide.",
         ],
     ),
     (
         "Slide 9  Cấu hình máy ảo để đo",
         [
-            "Các phép đo trong bài dùng Android Emulator tên Medium_Phone, chạy Android API 37 trên kiến trúc x86_64. Cấu hình máy ảo có bốn lõi CPU và RAM 4096 MiB. Màn hình 1080 nhân 2400 pixel, mật độ 420 dpi. Backend chạy trên máy host; PostgreSQL và MinIO chạy trong Docker. Trong emulator, địa chỉ 10.0.2.2 được dùng để truy cập dịch vụ trên host.",
-            "Em trình bày cấu hình này để mọi người biết số liệu đến từ đâu. Emulator không phải một điện thoại vật lý: nó dùng chung tài nguyên với máy host, và mạng từ emulator tới MinIO có thể chịu ảnh hưởng bởi các lớp ảo hóa và tải hệ thống. Các lượt trong CSV được ghi ở nhiều thời điểm, không phải tất cả đều chạy trên cùng bản APK và một cấu hình mạng được khóa cố định. Vì vậy em dùng số liệu để mô tả những gì đã quan sát, chứ không khẳng định mức tăng tốc sẽ giống nhau trên điện thoại thật.",
+            "Các phép đo dùng Android Emulator Medium_Phone, API 37, kiến trúc x86_64. Máy ảo được cấu hình bốn lõi CPU, RAM 4096 MiB, màn hình 1080 nhân 2400 pixel và mật độ 420 dpi. Backend chạy trên máy Windows, còn PostgreSQL và MinIO chạy trong Docker. Android gọi API backend qua địa chỉ 10.0.2.2.",
+            "Riêng dữ liệu upload tới MinIO đi qua adb reverse. Backend cấp URL đã ký dùng 127.0.0.1 cổng 9000, rồi ADB chuyển kết nối từ emulator về cổng 9000 trên Windows. Cả NORMAL và OPTIMIZED đều dùng đường này trong 50 lượt đo. Kết quả mô tả hiệu năng trong môi trường thử nội bộ trên cùng máy. Mức cải thiện quan sát được cần được đo lại khi triển khai qua Wi-Fi hoặc Internet tới máy chủ từ xa.",
         ],
     ),
     (
         "Slide 10  Số đo theo năm kích thước tệp",
         [
-            "Slide này tổng hợp năm kích thước: 10, 50, 100 và 500 MiB, cùng một tệp có 1.358.121.652 byte, xấp xỉ 1,3 GB. Mỗi bên của bảng là một chế độ upload. Chữ n là số lượt thành công, sau đó lần lượt là median thời gian hoàn thành, median CPU process và median peak Java heap. Ở 10 MiB, NORMAL có ba lượt còn OPTIMIZED chỉ có một. Ở 100 MiB, số lượt lần lượt là năm và mười ba. Với tệp lớn nhất, mỗi chế độ chỉ có một lượt. Số mẫu không cân bằng là giới hạn quan trọng của bảng này.",
-            "Nếu nhìn vào toàn bộ bảng, ta thấy thời gian không đổi theo một hướng duy nhất. Có nhóm OPTIMIZED nhanh hơn và có nhóm chậm hơn. Median CPU process của OPTIMIZED thấp hơn ở cả năm nhóm, nhưng đây vẫn là kết quả quan sát từ các lượt lịch sử khác điều kiện. Riêng số heap 63,2 MiB của NORMAL ở 50 MiB cần đọc cẩn thận. Nó là median của đúng hai lượt: một lượt bản cũ khoảng 119,3 MiB và một lượt sau khoảng 7,1 MiB. Em không lấy giá trị đó để khẳng định OPTIMIZED luôn tiết kiệm RAM hơn.",
+            "Slide tổng hợp năm kích thước là 10, 50, 100 và 500 MiB, cùng một tệp 1.358.121.652 byte, xấp xỉ 1,36 GB hay 1,26 GiB. Mỗi nhóm có năm lượt NORMAL và năm lượt OPTIMIZED. Sau số lượt n, bảng lần lượt ghi trung vị thời gian hoàn tất, CPU time và peak Java heap.",
+            "Trong bộ đo này, trung vị thời gian OPTIMIZED cao hơn một chút ở nhóm 10 đến 100 MiB, rồi thấp hơn ở 500 MiB và 1,36 GB. CPU time của OPTIMIZED cao hơn ở bốn nhóm từ 10 đến 500 MiB và gần tương đương ở tệp lớn nhất. Cả hai chế độ đều dùng streaming, vì vậy heap của NORMAL cũng nhỏ so với kích thước tệp. Các slide tiếp theo phân tích riêng từng chỉ số.",
         ],
     ),
     (
         "Slide 11  Thời gian với tệp nhỏ và vừa",
         [
-            "Ở nhóm 10 MiB, thời gian median của NORMAL là 10,4 giây, còn OPTIMIZED là 10,0 giây. Hai con số khá gần nhau và OPTIMIZED chỉ có một lượt, nên em xem như chưa có chênh lệch đáng kết luận. Với 50 MiB, số liệu hiện có là 50,4 giây cho NORMAL và 43,5 giây cho OPTIMIZED. Một lần nữa, phía OPTIMIZED chỉ có một lượt nên cần đo thêm trước khi nói phương án nào nhanh hơn.",
-            "Đến 100 MiB, bức tranh đổi chiều. Median NORMAL là 42,7 giây, còn OPTIMIZED là 71,9 giây. Trong nhóm OPTIMIZED còn có hai lượt ở điều kiện mạng chậm kéo dài khoảng 434 và 520 giây. Điều này cho thấy thời gian hoàn thành chịu ảnh hưởng rất lớn bởi đường truyền và điều kiện thử. Nhiều part cùng chạy không bảo đảm một tệp sẽ xong nhanh hơn. Vì thế, khi đọc biểu đồ, em chỉ so sánh các số đang có và không đưa ra kết luận rằng OPTIMIZED luôn tăng tốc độ tải lên.",
+            "Với tệp 10 MiB, trung vị thời gian NORMAL là 1,474 giây và OPTIMIZED là 1,511 giây. Với 50 MiB, hai giá trị là 3,037 và 3,192 giây. Với 100 MiB, NORMAL mất 5,325 giây và OPTIMIZED mất 5,505 giây. Mỗi giá trị được tính từ năm lượt. Như vậy, chênh lệch trung vị ở ba kích thước này nằm trong khoảng 0,04 đến 0,18 giây và nghiêng về NORMAL.",
+            "Multipart có thêm công việc tạo phiên, xin URL cho các part và hoàn tất phiên. Ở tệp nhỏ, phần thời gian tiết kiệm nhờ gửi đồng thời có thể chưa bù được chi phí này. Biểu đồ trình bày kết quả đo tổng thể, nên để quy chính xác bao nhiêu thời gian cho từng bước cần phân tích trace. Với nhóm 10 đến 100 MiB, bộ đo hiện tại chưa cho thấy lợi ích rút ngắn thời gian ổn định của OPTIMIZED.",
         ],
     ),
     (
         "Slide 12  Thời gian với tệp lớn",
         [
-            "Ở tệp 500 MiB, median thời gian là 262,5 giây cho NORMAL và 382,3 giây cho OPTIMIZED. Nếu chỉ nhìn cặp median này, multipart chậm hơn. Nhưng NORMAL ở nhóm đó mới có hai lượt, một lượt khoảng 161 giây và lượt kia khoảng 364 giây. Biên độ khác nhau lớn như vậy cho thấy kết quả có thể bị tác động mạnh bởi thời điểm và điều kiện chạy.",
-            "Với tệp khoảng 1,3 GB, một lượt NORMAL hoàn thành trong 942,3 giây, còn một lượt OPTIMIZED hoàn thành trong 519,4 giây. Kết quả đó đáng chú ý vì cho thấy ứng dụng có thể xử lý tệp rất lớn, đồng thời trong cặp này OPTIMIZED nhanh hơn. Tuy nhiên, mỗi chế độ chỉ có đúng một lượt. Em không biến một cặp đó thành tuyên bố rằng multipart luôn nhanh hơn ở tệp lớn. Để nói về tốc độ một cách đáng tin hơn, cần chạy lặp nhiều lần trong cùng điều kiện và xen kẽ thứ tự hai chế độ.",
+            "Với 500 MiB, trung vị thời gian giảm từ 22,095 giây của NORMAL xuống 21,497 giây của OPTIMIZED, tiết kiệm khoảng 0,60 giây hay 2,7%. Với tệp 1,36 GB, trung vị giảm từ 62,791 xuống 56,178 giây, tiết kiệm 6,61 giây hay 10,5%. Đây đều là trung vị của năm lượt mỗi chế độ, cùng một đường ADB.",
+            "Nếu xét theo từng cặp chạy, OPTIMIZED nhanh hơn ở ba trên năm cặp 500 MiB và bốn trên năm cặp 1,36 GB. Với tệp 1,36 GB, thời gian trung bình của NORMAL là 63,792 giây, còn OPTIMIZED là 56,929 giây, giảm khoảng 10,76%. Con số 10,76% dùng trung bình, còn 10,5% trên slide dùng trung vị. Kết quả cho thấy lợi ích rõ hơn ở tệp lớn trong môi trường đã đo, còn mức cải thiện trên thiết bị và đường truyền khác cần được kiểm tra riêng.",
         ],
     ),
     (
         "Slide 13  CPU process theo kích thước tệp",
         [
-            "Biểu đồ này chuyển từ câu hỏi tệp xong nhanh đến câu hỏi ứng dụng đã dùng bao nhiêu thời gian CPU. Trong các nhóm đã ghi nhận, median CPU process của OPTIMIZED đều thấp hơn NORMAL. Ở 100 MiB là 15,5 so với 22,8 giây. Ở 500 MiB là 44,0 so với 109,9 giây. Với tệp khoảng 1,3 GB là 129,3 so với 221,3 giây. Đây là xu hướng có lợi cho mục tiêu giảm chi phí xử lý phía ứng dụng khi tệp tăng kích thước.",
-            "Tuy vậy, CPU process không được nhầm với tỷ lệ sử dụng CPU theo thời gian thực. Một lượt upload có thể kéo dài vì chờ mạng nhưng dùng CPU ít. Mỗi hàng trên slide dùng thang bar riêng để dễ so sánh NORMAL với OPTIMIZED ở cùng kích thước; không được dùng độ dài bar để so sánh giữa hai hàng kích thước khác nhau. Vì điều kiện thử và bản ứng dụng chưa được giữ cố định ở mọi lượt, em gọi đây là xu hướng trong bộ log hiện tại, chưa phải mức giảm CPU đã được xác nhận cho mọi thiết bị.",
+            "Biểu đồ này thể hiện CPU time tích lũy của tiến trình Android. Ở 10 MiB, trung vị NORMAL là 1,25 giây và OPTIMIZED là 1,35 giây. Với 50 MiB là 3,04 và 3,48 giây. Với 100 MiB là 5,79 và 6,51 giây. Với 500 MiB là 25,12 và 27,41 giây. Với tệp 1,36 GB, hai chế độ gần tương đương, lần lượt 67,50 và 67,31 giây. Vì thế, bộ đo này cho thấy OPTIMIZED dùng nhiều CPU time hơn ở nhóm 10 đến 500 MiB, còn mức chênh ở tệp lớn nhất rất nhỏ.",
+            "Khi gửi nhiều part đồng thời, ứng dụng quản lý nhiều request, kết nối và tác vụ hơn. Việc lập lịch, đồng bộ, xử lý header, ETag và các API điều khiển có thể làm tăng chi phí CPU. Công việc đọc và truyền toàn bộ số byte của tệp vẫn phải thực hiện. Gửi song song giúp chồng lấp thời gian chờ và có thể rút ngắn thời gian người dùng đợi, trong khi tổng thời gian CPU vẫn có thể tăng. Đây là đánh đổi cần xem cùng lợi ích về thời gian hoàn tất và khả năng tiếp tục sau gián đoạn.",
+            "Nhiều luồng không bắt buộc CPU time luôn tăng. Kết quả còn phụ thuộc cách triển khai, tải hệ thống và kích thước tệp. Với 1,36 GB trong bộ đo này, OPTIMIZED có trung vị thời gian hoàn tất thấp hơn 10,5% trong khi CPU time gần như tương đương. Vì vậy, mục tiêu mà kết quả hiện tại hỗ trợ là rút ngắn thời gian gửi tệp lớn và phục hồi upload. Số liệu hiện tại chưa xác nhận lợi ích giảm CPU time trên mọi kích thước.",
+            "CPU time cộng dồn công việc của các luồng trong tiến trình, nên có thể lớn hơn thời gian thực của lượt upload khi nhiều lõi cùng xử lý. Chỉ số này khác phần trăm sử dụng CPU tức thời và cũng chưa đủ để suy ra lượng pin tiêu thụ. Mỗi cặp thanh trên slide có thang riêng, vì vậy em đọc con số để so sánh giữa các kích thước. Logger đo toàn tiến trình Android trong khoảng upload, bao gồm cả công việc giao diện và ghi log.",
         ],
     ),
     (
         "Slide 14  Java heap theo kích thước tệp",
         [
-            "Ở biểu đồ bộ nhớ, điều em muốn chứng minh là ứng dụng có thể xử lý tệp lớn mà heap Java không tăng theo đúng kích thước tệp. Một lượt OPTIMIZED đã tải lên tệp khoảng 1,3 GB với peak Java heap đo được 12,8 MiB. Tệp 500 MiB có median heap OPTIMIZED khoảng 9,4 MiB. Những giá trị này phù hợp với thiết kế streaming, vì ứng dụng đọc những buffer nhỏ thay vì giữ nguyên tệp trong heap.",
-            "Tuy nhiên, không nên nói OPTIMIZED giảm RAM so với NORMAL. Bản NORMAL hiện tại cũng dùng streaming. Ở 100 MiB, median heap là 7,5 MiB cho NORMAL và 9,2 MiB cho OPTIMIZED. Ở 500 MiB là 8,6 và 9,4 MiB. Riêng hàng 50 MiB có một lượt NORMAL bản cũ dùng heap cao, khiến median của hai lượt thành 63,2 MiB; con số đó không đại diện tốt cho bản hiện tại. Ngoài ra, peak Java heap không bao gồm toàn bộ bộ nhớ native hay RAM hệ thống, nên kết luận của em chỉ giới hạn ở chỉ số đã đo.",
+            "Ban đầu, nhóm đã thử cách đọc toàn bộ nội dung tệp vào bộ nhớ rồi mới đưa dữ liệu vào request HTTP PUT, nhưng lượng bộ nhớ cần dùng tăng theo kích thước tệp. Trong log thử nghiệm của nhóm, phiên bản NORMAL cũ đã gặp lỗi OutOfMemoryError khi tải lên tệp 100 MiB.",
+            "Để xử lý vấn đề đó, cả hai chế độ hiện tại đều dùng streaming. Ứng dụng tạo một buffer 64 KiB, đọc một phần dữ liệu vào buffer, ghi phần đó vào request, rồi tiếp tục dùng lại buffer cho đến khi hết tệp. Vì vậy, NORMAL hiện tại cũng có thể gửi tệp lớn mà không cần nạp toàn bộ tệp vào Java heap. Nó gửi bằng một request PUT duy nhất.",
+            "OPTIMIZED dùng cách đọc theo luồng tương tự, nhưng chia tệp thành nhiều part và có thể gửi tối đa bốn part đồng thời. Điểm khác biệt chính của chế độ này là có thể đối soát với server và chỉ gửi tiếp các part còn thiếu sau khi bị gián đoạn.",
+            "Do cả hai chế độ hiện tại đều đã dùng streaming, chúng em không kỳ vọng OPTIMIZED luôn có Java heap thấp hơn NORMAL. Số liệu đo cũng cho thấy heap của hai chế độ ở nhiều nhóm tệp khá gần nhau. Vì vậy, kết quả về bộ nhớ chứng minh lợi ích của streaming so với cách nạp toàn bộ tệp vào RAM.",
+            "Trong bộ 50 lượt, trung vị peak Java heap OPTIMIZED ở tệp 50 MiB là 12,90 MiB và ở tệp 1,36 GB là 13,20 MiB. NORMAL ở hai kích thước đó lần lượt là 7,25 và 10,31 MiB. Những con số này minh họa việc xử lý tệp lớn với Java heap được kiểm soát. Peak Java heap là số được lấy mẫu và chưa bao gồm toàn bộ bộ nhớ native hay tổng RAM của tiến trình.",
         ],
     ),
     (
@@ -117,8 +122,8 @@ SECTIONS = [
     (
         "Slide 16  Kết luận và giới hạn",
         [
-            "Tóm lại, Fluxio đã triển khai streaming với buffer có giới hạn, multipart upload có concurrency giới hạn và cơ chế đối soát part để tiếp tục sau gián đoạn. Download theo HTTP Range cũng đã được tích hợp vào nút Download. Hai bài thử download 100 MiB sau force-stop và sau ngắt mạng đều hoàn tất đúng dữ liệu. Về upload, log ghi nhận ứng dụng hoàn thành cả tệp khoảng 1,3 GB, và median CPU process của OPTIMIZED thấp hơn NORMAL trong năm nhóm kích thước đang có.",
-            "Kết luận cần giữ đúng phạm vi dữ liệu: OPTIMIZED không luôn hoàn thành nhanh hơn và cũng không luôn có peak Java heap thấp hơn NORMAL. Các lượt đo khác nhau về số mẫu, thời điểm và có thể khác điều kiện mạng. Vì vậy, bước tiếp theo là chạy các cặp thử có kiểm soát trên cùng APK, cùng file, cùng cấu hình mạng, rồi lặp đủ số lần. Nhóm cũng cần đo hiệu năng download resume và thử trên điện thoại thật nếu muốn khái quát ra ngoài emulator. Em xin kết thúc phần trình bày và sẵn sàng trả lời câu hỏi của thầy cô.",
+            "Fluxio đã triển khai streaming với buffer 64 KiB, multipart upload giới hạn tối đa bốn part đồng thời và cơ chế đối soát để tiếp tục sau gián đoạn. Download theo HTTP Range cũng đã được tích hợp vào nút Download. Hai bài thử download 100 MiB sau force-stop và ngắt mạng đều hoàn tất với SHA-256 khớp tệp nguồn.",
+            "Về hiệu năng upload, bộ 50 lượt qua ADB cho thấy lợi ích về thời gian rõ nhất ở tệp 1,36 GB. Trung vị giảm từ 62,79 xuống 56,18 giây, tương đương 10,5%, trong khi CPU time gần tương đương. Ở nhóm 10 đến 100 MiB, chênh lệch thời gian nhỏ và nghiêng về NORMAL. CPU time và peak Java heap của OPTIMIZED không có lợi thế nhất quán ở mọi kích thước. Kết quả này gắn với emulator và đường ADB nội bộ. Bước tiếp theo là đo trên đường mạng tới máy chủ từ xa, thử trên điện thoại thật và đo hiệu năng download resume. Em xin kết thúc phần trình bày và sẵn sàng trả lời câu hỏi của thầy cô.",
         ],
     ),
 ]
@@ -165,6 +170,7 @@ def main():
         for content in paragraphs:
             p = doc.add_paragraph(content)
             p.paragraph_format.widow_control = True
+            p.paragraph_format.keep_together = True
 
     footer = sec.footer.paragraphs[0]
     footer.alignment = 2

@@ -208,6 +208,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                     completed = plan.confirmed
                     break
                 }
+                val acknowledged = plan.confirmed.toMutableList()
                 for (batch in plan.missing.chunked(32)) {
                     val numbers = JSONArray().also { array -> batch.forEach { array.put(it.partNumber) } }
                     val signed = tracedJson(trace, "sign_parts", authenticated(api("uploads", uploadId, "part-urls"), token)
@@ -217,7 +218,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                         signed.getJSONObject(index).let { it.getInt("partNumber") to it }
                     }
                     val uploadSlots = Semaphore(OPTIMIZED_UPLOAD_CONCURRENCY)
-                    coroutineScope {
+                    acknowledged += coroutineScope {
                         batch.map { range -> async(Dispatchers.IO) {
                             uploadSlots.withPermit {
                                 uploadStreamingPart(source, metadata, partSize,
@@ -226,6 +227,8 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                         } }.awaitAll()
                     }
                 }
+                completed = acknowledged.sortedBy { it.partNumber }
+                break
             } catch (error: IOException) {
                 if (!OutageRetry.shouldRetry(error.message)) {
                     discardExpiredSession(error)
@@ -272,15 +275,13 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             error.message?.contains("HTTP 410") == true) discardPendingMultipart()
     }
 
-    private data class UploadedPart(val number: Int, val etag: String, val sizeBytes: Long)
-
     private fun uploadStreamingPart(
         source: Uri,
         metadata: SourceMetadata,
         partSize: Long,
         part: JSONObject,
         trace: UploadTrace?
-    ): UploadedPart {
+    ): CompletedPart {
         val number = part.getInt("partNumber")
         val offset = (number - 1L) * partSize
         val length = minOf(partSize, metadata.size - offset)
@@ -300,7 +301,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                 detail = failureDetail(error))
             throw error
         }
-        return UploadedPart(number, etag, length)
+        return CompletedPart(number, etag, length)
     }
 
     private data class SourceMetadata(val name: String, val contentType: String, val size: Long)
