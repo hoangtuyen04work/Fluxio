@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "measuredRuns": 20,
+  "sizes": 6,
+  "samplesPerMode": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "sourceFiles": [
+    "benchmark-logs/20261203-sizes-repeat2/verified-results.csv",
+    "benchmark-logs/20261203-136gb-after-fix/verified-results.csv",
+    "benchmark-logs/20261203-3gb-after-fix/verified-results.csv"
+  ],
+  "verifiedMetrics": [
+    "upload wall time",
+    "process CPU time",
+    "mean CPU percent",
+    "sampled peak Java heap",
+    "payload throughput"
+  ],
+  "reportTables": 13,
+  "presentationSlides": 18,
+  "allRawRowsSuccessfulAndChecksumVerified": true,
+  "fakeRowsAdded": 0
+}

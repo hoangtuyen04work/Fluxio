@@ -1,0 +1,26 @@
+﻿[
+    {
+        "fileName":  "one2one-test-file-10mb.bin",
+        "fileSizeBytes":  10485760,
+        "sizeMiB":  10,
+        "sha256":  "e5b844cc57f57094ea4585e235f36c78c1cd222262bb89d53c94dcb4d6b3e55d"
+    },
+    {
+        "fileName":  "one2one-test-file-50mb.bin",
+        "fileSizeBytes":  52428800,
+        "sizeMiB":  50,
+        "sha256":  "8565a714dca840f8652c5bae9249ab05f5fb5a4f9f13fbe23304b10f68252da2"
+    },
+    {
+        "fileName":  "one2one-test-file-100mb.bin",
+        "fileSizeBytes":  104857600,
+        "sizeMiB":  100,
+        "sha256":  "20492a4d0d84f8beb1767f6616229f85d44c2827b64bdbfb260ee12fa1109e0e"
+    },
+    {
+        "fileName":  "one2one-test-file-500mb (1).bin",
+        "fileSizeBytes":  524288000,
+        "sizeMiB":  500,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170"
+    }
+]

@@ -1,0 +1,9 @@
+﻿{
+    "normalDurationSeconds":  85.251,
+    "optimizedDurationSeconds":  78.137,
+    "timeSavedSeconds":  7.114,
+    "durationReductionPercent":  8.3447701493237663,
+    "speedupFactor":  1.0910452154549062,
+    "throughputIncreasePercent":  9.10441243606963,
+    "processCpuTimeReductionPercent":  68.5544687523333
+}

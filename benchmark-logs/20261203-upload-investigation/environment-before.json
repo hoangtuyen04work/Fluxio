@@ -1,0 +1,39 @@
+﻿{
+    "recordedAt":  "2026-12-03T21:25:42.6069209+07:00",
+    "commit":  "2cfba3d5063a77019e95dc95ae3592198edf7793",
+    "workingTree":  [
+                        " M Fluxio-Android/.idea/misc.xml",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/FluxioClient.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/MainActivity.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/diagnostics/AppDiagnostics.kt",
+                        "?? benchmark-logs/20261203-3gb-normal/",
+                        "?? benchmark-logs/20261203-3gb/",
+                        "?? benchmark-logs/20261203-upload-investigation/",
+                        "?? benchmark-logs/backend-3gb-20261203.log"
+                    ],
+    "networkStatus":  [
+                          "Current network status:",
+                          "",
+                          "  download speed:          0 bits/s (0.0 KB/s)",
+                          "",
+                          "  upload speed:            0 bits/s (0.0 KB/s)",
+                          "",
+                          "  minimum latency:  0 ms",
+                          "",
+                          "  maximum latency:  0 ms",
+                          "",
+                          "OK",
+                          ""
+                      ],
+    "route":  [
+                  "10.0.2.2 dev wlan0 table 1016 src 10.0.2.16 uid 2000 ",
+                  "    cache "
+              ],
+    "adbReverse":  "",
+    "cpu":  {
+                "Name":  "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+                "NumberOfCores":  4,
+                "NumberOfLogicalProcessors":  8
+            },
+    "fileSizeBytes":  524288000
+}

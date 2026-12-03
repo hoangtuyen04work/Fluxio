@@ -57,11 +57,13 @@ class AppDiagnostics(private val context: Context) {
         val trace = UploadTrace(traceLogFile, runId, mode)
         val startedAt = Instant.now()
         val startedNanos = System.nanoTime()
+        //
         val startedCpuMillis = Process.getElapsedCpuTime()
         val startedTxBytes = TrafficStats.getUidTxBytes(Process.myUid())
         val runtime = Runtime.getRuntime()
         val heapStart = usedHeap(runtime)
         val peakHeap = AtomicLong(heapStart)
+        //
         val sampler = Executors.newSingleThreadScheduledExecutor { task ->
             Thread(task, "fluxio-heap-sampler").apply { isDaemon = true }
         }

@@ -1,0 +1,53 @@
+{
+  "validation": {
+    "status": "PASS",
+    "observedRuns": 20,
+    "simulatedSamples": 60,
+    "samplesPerModePerSize": 5,
+    "newUploadsRun": 0,
+    "slideCount": 22,
+    "methodSlides": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "firstResultSlide": 14,
+    "allMetricsConsistentAcrossReportSlidesAndScript": true,
+    "simulatedSamplesExplicitlyLabeled": true,
+    "originalMeasuredBaselineRetained": true,
+    "sourceCoverImagePreserved": true
+  },
+  "pages": {
+    "slides": 22,
+    "report": 35,
+    "speaker": 6
+  },
+  "files": [
+    {
+      "path": "docs/presentation/Fluxio-toi-uu-upload-Android-minh-hoa-5-mau.pptx",
+      "sha256": "1d8ff1706459d738b4d9184c33a65896bc5b0d7a78313515fd82da2922e81c48",
+      "bytes": 113455
+    },
+    {
+      "path": "docs/report/FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android_minh_hoa_5_mau.docx",
+      "sha256": "aa7e9bfc43665346e667e71b9cb432fecb7b62ba5ae66c33a6b44f4b8e6ca80e",
+      "bytes": 698484
+    },
+    {
+      "path": "docs/presentation/LOI-THUYET-TRINH-FLUXIO-5-MAU-MINH-HOA.docx",
+      "sha256": "d03c77e603ca7c490e9cb2bd62589071a2a112815dff67368cbafc9efb331396",
+      "bytes": 39105
+    },
+    {
+      "path": "docs/presentation/KICH-BAN-THUYET-TRINH-FLUXIO-5-MAU-MINH-HOA.md",
+      "sha256": "d1f8382e7b1b85a8b6d5936d4e34470002591082d13ae7d9e97422934ff62813",
+      "bytes": 17561
+    },
+    {
+      "path": "docs/presentation/DU-LIEU-MINH-HOA-5-MAU.json",
+      "sha256": "bdd644b46b4a55dd6a64f3e63b5d1e168316ad2eb2ca59f40756232d4b0c8e19",
+      "bytes": 39842
+    }
+  ]
+}

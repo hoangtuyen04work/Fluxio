@@ -157,6 +157,7 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
         val account = username.trim()
         val secret = password
         val api = FluxioClient(getApplication(), url, account)
+        //
         val session = withContext(Dispatchers.IO) { api.login(account, secret) }
         client = api
         token = session

@@ -1,0 +1,2 @@
+READY
+{"connections": 8, "receivedBytes": 524288000, "bytesPerConnection": [65536000, 65536000, 65536000, 65536000, 65536000, 65536000, 65536000, 65536000], "payloadSeconds": 8.534077600001183, "socketLifetimeSeconds": 8.534527200001321, "eofDelaySeconds": 0.0004496000001381617, "payloadMbps": 491.47713397865266}

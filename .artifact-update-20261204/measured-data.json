@@ -1,0 +1,234 @@
+[
+  {
+    "label": "10 MiB",
+    "bytes": 10485760,
+    "n": 2,
+    "storage": "D: bind mount",
+    "NORMAL": {
+      "n": 2,
+      "duration": 1.056,
+      "cpu": 0.2565,
+      "cpuPercent": 24.24,
+      "heap": 7.266487121582031,
+      "mbps": 79.4405,
+      "runs": [
+        1.05,
+        1.062
+      ],
+      "runIds": [
+        "4ce3f819-16f6-4e0f-a8ed-70e1fea35609",
+        "0c7e1f65-f4c8-419e-9d65-2221f89c45d7"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 2,
+      "duration": 1.2865,
+      "cpu": 0.204,
+      "cpuPercent": 15.8355,
+      "heap": 7.827445983886719,
+      "mbps": 65.21,
+      "runs": [
+        1.275,
+        1.298
+      ],
+      "runIds": [
+        "fe28a02e-ca46-4c66-9e91-71211d6f9d96",
+        "98f06f56-bc6f-4155-a34d-ec51ca880cc1"
+      ]
+    },
+    "reduction": -21.82765151515151,
+    "cpuReduction": 20.467836257309948
+  },
+  {
+    "label": "50 MiB",
+    "bytes": 52428800,
+    "n": 2,
+    "storage": "D: bind mount",
+    "NORMAL": {
+      "n": 2,
+      "duration": 2.1495,
+      "cpu": 0.6065,
+      "cpuPercent": 28.432,
+      "heap": 7.845100402832031,
+      "mbps": 195.4385,
+      "runs": [
+        2.064,
+        2.235
+      ],
+      "runIds": [
+        "11b0879b-599b-4d15-9b93-462caae68985",
+        "0e6998e1-32b8-49c6-b109-2fd687030ba4"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 2,
+      "duration": 2.289,
+      "cpu": 0.303,
+      "cpuPercent": 13.2345,
+      "heap": 8.798507690429688,
+      "mbps": 183.2395,
+      "runs": [
+        2.281,
+        2.297
+      ],
+      "runIds": [
+        "f9aaf42d-2227-4b6e-b0cc-1bd5ee0c096a",
+        "ab5df0c9-5f63-4364-b0b8-dc1cad931c93"
+      ]
+    },
+    "reduction": -6.489881367759942,
+    "cpuReduction": 50.04122011541633
+  },
+  {
+    "label": "100 MiB",
+    "bytes": 104857600,
+    "n": 2,
+    "storage": "D: bind mount",
+    "NORMAL": {
+      "n": 2,
+      "duration": 3.5985,
+      "cpu": 1.267,
+      "cpuPercent": 35.001,
+      "heap": 7.9310455322265625,
+      "mbps": 233.2305,
+      "runs": [
+        3.679,
+        3.518
+      ],
+      "runIds": [
+        "78d15ec0-420c-4633-974b-947ba9b20d7f",
+        "7693939f-213a-4c1c-b5af-4c938098c0b8"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 2,
+      "duration": 3.93,
+      "cpu": 0.4625,
+      "cpuPercent": 11.7175,
+      "heap": 8.872634887695312,
+      "mbps": 214.9755,
+      "runs": [
+        4.261,
+        3.599
+      ],
+      "runIds": [
+        "2c6d9197-0a51-4c77-9607-302aedd86467",
+        "970b12ac-bebf-4c2e-a786-49253ad62069"
+      ]
+    },
+    "reduction": -9.212171738224264,
+    "cpuReduction": 63.49644830307813
+  },
+  {
+    "label": "500 MiB",
+    "bytes": 524288000,
+    "n": 2,
+    "storage": "D: bind mount",
+    "NORMAL": {
+      "n": 2,
+      "duration": 15.7415,
+      "cpu": 7.2905,
+      "cpuPercent": 45.277,
+      "heap": 7.800254821777344,
+      "mbps": 267.5645,
+      "runs": [
+        16.758,
+        14.725
+      ],
+      "runIds": [
+        "9e02d844-05e8-41d4-aa3c-e6bb5105dfb3",
+        "4eb45fbd-662f-457f-9845-63db43e740a5"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 2,
+      "duration": 14.837,
+      "cpu": 1.4045,
+      "cpuPercent": 9.4715,
+      "heap": 13.034942626953125,
+      "mbps": 282.7,
+      "runs": [
+        14.759,
+        14.915
+      ],
+      "runIds": [
+        "94ca7055-62a6-4a44-9d6b-68cc19b32b97",
+        "257bf4e2-7048-4d38-a3dc-77b3e96af526"
+      ]
+    },
+    "reduction": 5.745958136136966,
+    "cpuReduction": 80.7352033468212
+  },
+  {
+    "label": "1,36 GB",
+    "bytes": 1358121652,
+    "n": 1,
+    "storage": "D: bind mount",
+    "NORMAL": {
+      "n": 1,
+      "duration": 43.275,
+      "cpu": 26.352,
+      "cpuPercent": 60.894,
+      "heap": 8.872955322265625,
+      "mbps": 251.068,
+      "runs": [
+        43.275
+      ],
+      "runIds": [
+        "bf4f6034-9307-4ddd-a8cf-45f2296e0b49"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 1,
+      "duration": 37.771,
+      "cpu": 3.303,
+      "cpuPercent": 8.745,
+      "heap": 12.6268310546875,
+      "mbps": 287.654,
+      "runs": [
+        37.771
+      ],
+      "runIds": [
+        "b412941e-c23b-461d-bff9-2aa1d39144ed"
+      ]
+    },
+    "reduction": 12.71865973425765,
+    "cpuReduction": 87.46584699453551
+  },
+  {
+    "label": "3 GiB",
+    "bytes": 3221225472,
+    "n": 1,
+    "storage": "C: Docker volume",
+    "NORMAL": {
+      "n": 1,
+      "duration": 85.251,
+      "cpu": 53.572,
+      "cpuPercent": 62.84,
+      "heap": 10.58935546875,
+      "mbps": 302.282,
+      "runs": [
+        85.251
+      ],
+      "runIds": [
+        "fc5af443-5f44-4087-817d-d811e8bfcc16"
+      ]
+    },
+    "OPTIMIZED": {
+      "n": 1,
+      "duration": 78.137,
+      "cpu": 16.846,
+      "cpuPercent": 21.56,
+      "heap": 12.907958984375,
+      "mbps": 329.803,
+      "runs": [
+        78.137
+      ],
+      "runIds": [
+        "bf41ccd8-a611-41ac-a2f2-5dbd626943af"
+      ]
+    },
+    "reduction": 8.344770149323766,
+    "cpuReduction": 68.5544687523333
+  }
+]

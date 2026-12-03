@@ -169,6 +169,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             saved.getLong("size") == metadata.size && saved.getString("name") == metadata.name)) {
             "Another multipart upload is pending recovery. Sign in and resume it first."
         }
+
         val draft = saved ?: JSONObject().put("uri", source.toString())
             .put("endpoint", endpoint.toString()).put("name", metadata.name)
             .put("size", metadata.size).put("createKey", UUID.randomUUID().toString())
@@ -186,6 +187,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                 .put("partCount", created.getInt("partCount"))
                 .also { check(recovery.edit().putString("pending", it.toString()).commit()) }
         }
+
         val uploadId = session.getString("uploadId")
         trace?.uploadId = uploadId
         val partSize = session.getLong("partSizeBytes")
@@ -193,6 +195,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         trace?.event("multipart_plan", bytes = metadata.size, detail = "partSizeBytes=$partSize;partCount=$partCount;concurrency=$OPTIMIZED_UPLOAD_CONCURRENCY")
         check(partCount.toLong() == (metadata.size + partSize - 1) / partSize)
         var completed: List<CompletedPart>
+
         while (true) {
             currentCoroutineContext().ensureActive()
             try {
@@ -202,6 +205,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                     val part = listed.getJSONObject(index)
                     CompletedPart(part.getInt("partNumber"), part.getString("etag"), part.getLong("sizeBytes"))
                 }
+
                 val plan = MultipartResumePlanner.plan(metadata.size, partSize, serverParts)
                 trace?.event("reconcile", detail = "confirmed=${plan.confirmed.size};missing=${plan.missing.size}")
                 if (plan.missing.isEmpty()) {
@@ -209,6 +213,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                     break
                 }
                 val acknowledged = plan.confirmed.toMutableList()
+
                 for (batch in plan.missing.chunked(32)) {
                     val numbers = JSONArray().also { array -> batch.forEach { array.put(it.partNumber) } }
                     val signed = tracedJson(trace, "sign_parts", authenticated(api("uploads", uploadId, "part-urls"), token)
@@ -217,6 +222,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                     val partsByNumber = (0 until signed.length()).associate { index ->
                         signed.getJSONObject(index).let { it.getInt("partNumber") to it }
                     }
+
                     val uploadSlots = Semaphore(OPTIMIZED_UPLOAD_CONCURRENCY)
                     acknowledged += coroutineScope {
                         batch.map { range -> async(Dispatchers.IO) {
@@ -238,6 +244,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                 delay(5_000)
             }
         }
+
         val completedParts = JSONArray().also { array -> completed.forEach { part ->
             array.put(JSONObject().put("partNumber", part.partNumber)
                 .put("etag", part.etag).put("sizeBytes", part.sizeBytes))
@@ -329,6 +336,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             var readNanos = 0L
             var writeNanos = 0L
             var transferred = 0L
+            //
             val input = checkNotNull(context.contentResolver.openInputStream(source))
             input.use {
                 var skipped = 0L
@@ -337,6 +345,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                     check(count > 0) { "Source cannot seek to upload offset" }
                     skipped += count
                 }
+                //
                 val buffer = ByteArray(64 * 1024)
                 var remaining = length
                 while (remaining > 0) {

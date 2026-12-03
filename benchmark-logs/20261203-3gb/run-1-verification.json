@@ -1,0 +1,15 @@
+﻿{
+    "runId":  "d7e313b5-1c33-47a6-884a-6f4209219db0",
+    "fileId":  "98bcdd2c-8232-4c82-ad89-bc086541f362",
+    "status":  "SUCCESS",
+    "expectedSizeBytes":  3221225472,
+    "actualObjectSizeBytes":  3221225472,
+    "expectedSha256":  "305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97",
+    "actualObjectSha256":  "305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97",
+    "successfulParts":  96,
+    "failedPartAttempts":  0,
+    "recoveryWaits":  0,
+    "peakHeapMiB":  13.689208984375,
+    "durationSeconds":  668.4,
+    "throughputMbps":  38.554
+}

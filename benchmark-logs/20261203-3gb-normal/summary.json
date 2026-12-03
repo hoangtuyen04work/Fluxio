@@ -1,0 +1,66 @@
+﻿{
+    "date":  "2026-12-03",
+    "timezone":  "Asia/Saigon",
+    "file":  "fluxio-benchmark-3gib.bin",
+    "source":  "Synthetic all-zero file retained from the preceding two multipart tests",
+    "fileSizeBytes":  3221225472,
+    "sha256":  "305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97",
+    "mode":  "NORMAL single PUT",
+    "plannedRuns":  1,
+    "successfulRuns":  1,
+    "run":  {
+                "run":  1,
+                "runId":  "8c3c32c8-427e-42e4-8097-2f56209b7a02",
+                "fileId":  "06918eee-88e6-4738-8f19-7b56eab5f8e6",
+                "startedAtUtc":  "2026-12-03T14:04:43.055998Z",
+                "mode":  "NORMAL",
+                "strategy":  "SINGLE_PUT",
+                "status":  "SUCCESS",
+                "fileSizeBytes":  3221225472,
+                "durationMillis":  731613,
+                "throughputMbps":  35.223,
+                "processCpuMillis":  55377,
+                "approxCpuPercent":  7.569,
+                "heapStartBytes":  6866688,
+                "peakHeapBytes":  13270432,
+                "peakHeapMiB":  12.655670166015625,
+                "heapIncreaseBytes":  6403744,
+                "uidTxBytes":  3335046394,
+                "successfulPutRequests":  1,
+                "failedEvents":  0,
+                "sha256":  "305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97",
+                "sha256Matches":  true,
+                "objectSizeMatches":  true
+            },
+    "comparison":  {
+                       "normalRuns":  1,
+                       "optimizedRuns":  2,
+                       "normalDurationMillis":  731613,
+                       "optimizedMeanDurationMillis":  668214.5,
+                       "normalExtraDurationMillis":  63398.5,
+                       "normalExtraDurationPercent":  9.487746823811814918712479300,
+                       "optimizedDurationReductionPercent":  8.665578659755909203362980150,
+                       "normalThroughputMbps":  35.223,
+                       "optimizedMeanThroughputMbps":  38.565,
+                       "normalPeakHeapMiB":  12.655670166015625,
+                       "optimizedMeanPeakHeapMiB":  13.837646484375,
+                       "note":  "One NORMAL sample versus two earlier OPTIMIZED samples; exploratory comparison on the same emulator/APK/backend/file/network path, at different times. Not a general performance conclusion."
+                   },
+    "limitations":  [
+                        "One measured NORMAL run with no additional warm-up",
+                        "Same emulator, installed APK, backend, and Wi-Fi route; preceding optimized measurements ran about two hours earlier",
+                        "No physical-device, battery, forced-interruption, or resume measurement",
+                        "Peak heap is sampled Java heap, not total process RAM",
+                        "Intermediate network progress includes protocol overhead and other interface traffic; final upload metrics come from app diagnostics"
+                    ],
+    "storage":  {
+                    "deletedPreviousMeasuredObjects":  [
+                                                           "98bcdd2c-8232-4c82-ad89-bc086541f362",
+                                                           "ea85d4c3-78ec-4791-8616-68f757e24262"
+                                                       ],
+                    "deletedTestObjectBytes":  6442450944,
+                    "previousMeasurementsPreserved":  "benchmark-logs/20261203-3gb",
+                    "finalCFreeBytes":  8400457728,
+                    "finalDFreeBytes":  12741861376
+                }
+}

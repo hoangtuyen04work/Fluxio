@@ -1,0 +1,61 @@
+﻿{
+    "date":  "2026-12-03",
+    "timezone":  "Asia/Saigon",
+    "path":  "Android emulator -\u003e ADB reverse on emulator 127.0.0.1:18081 -\u003e host Python TCP receiver",
+    "source":  "/dev/zero generated in memory",
+    "sink":  "recv_into bounded 1MiB buffer per connection, payload discarded",
+    "totalBytesPerSample":  524288000,
+    "samples":  9,
+    "connectionOrder":  [
+                            1,
+                            4,
+                            8,
+                            8,
+                            4,
+                            1,
+                            4,
+                            1,
+                            8
+                        ],
+    "timing":  "First accepted connection until last nonempty payload receive, excluding socket close delay",
+    "groups":  [
+                   {
+                       "connections":  1,
+                       "sampleCount":  3,
+                       "medianMbps":  482.2620179256805,
+                       "minMbps":  411.52400735438573,
+                       "maxMbps":  492.38921121242345,
+                       "meanMbps":  462.0584121641632
+                   },
+                   {
+                       "connections":  4,
+                       "sampleCount":  3,
+                       "medianMbps":  505.7185825810759,
+                       "minMbps":  486.9865245013617,
+                       "maxMbps":  513.1835671885594,
+                       "meanMbps":  501.96289142366567
+                   },
+                   {
+                       "connections":  8,
+                       "sampleCount":  3,
+                       "medianMbps":  508.0167751598813,
+                       "minMbps":  491.47713397865266,
+                       "maxMbps":  510.5756609399255,
+                       "meanMbps":  503.35652335948652
+                   }
+               ],
+    "effectiveThroughputEstimateMbps":  500,
+    "observedPeakMbps":  513.18356718855944,
+    "fourVsOneMedianIncreasePercent":  4.8638631663939578144319375900,
+    "eightVsFourMedianIncreasePercent":  0.4544409989990743261035913200,
+    "estimated500MiBPayloadSecondsAt500Mbps":  8.388608,
+    "interpretation":  "Aggregate throughput plateaus near 500Mbps for 4 and 8 flows in this local emulator/ADB/host setup. This is observed effective capacity, not a proven absolute or physical link limit.",
+    "limitations":  [
+                        "Only three 500MiB samples per setting; traffic duration around 8-10 seconds",
+                        "Includes sender, emulator, ADB tunnel, receiver CPU and TCP stack costs",
+                        "Excludes Android app, HTTP, Docker forwarding, MinIO and storage overhead",
+                        "Not an Internet speed, Wi-Fi hardware rate or ISP measurement",
+                        "First two samples were recovered from valid completed receiver logs after PowerShell process-status checks failed; payload bytes and timing remained intact"
+                    ],
+    "temporaryForwardRemoved":  true
+}

@@ -1,0 +1,43 @@
+﻿{
+    "recordedAt":  "2026-12-03T19:26:58.2574395+07:00",
+    "commit":  "2cfba3d5063a77019e95dc95ae3592198edf7793",
+    "workingTree":  [
+                        " M Fluxio-Android/.idea/misc.xml",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/FluxioClient.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/MainActivity.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/diagnostics/AppDiagnostics.kt",
+                        "?? benchmark-logs/20261203-3gb/",
+                        "?? benchmark-logs/backend-3gb-20261203.log"
+                    ],
+    "cpu":  {
+                "Name":  "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+                "NumberOfCores":  4,
+                "NumberOfLogicalProcessors":  8
+            },
+    "os":  {
+               "Caption":  "Microsoft Windows 11 Home Single Language",
+               "Version":  "10.0.26300",
+               "TotalVisibleMemorySize":  24860784
+           },
+    "emulatorConfig":  [
+                           "disk.dataPartition.size=10G",
+                           "hw.cpu.arch=x86_64",
+                           "hw.cpu.ncore=4",
+                           "hw.ramSize=4096",
+                           "image.sysdir.1=system-images\\android-37.0\\google_apis_playstore\\x86_64\\",
+                           "vm.heapSize=512"
+                       ],
+    "containers":  [
+                       "mestis-postgres-d postgres:16 Up 39 minutes",
+                       "fluxio-e2e-postgres-1 5ff3b3b5252d Up 39 minutes (healthy)",
+                       "fluxio-e2e-minio-1 f121c0032fe9 Up 39 minutes (healthy)"
+                   ],
+    "source":  "Generated with adb shell dd if=/dev/zero bs=4194304 count=768",
+    "fileName":  "fluxio-benchmark-3gib.bin",
+    "fileSizeBytes":  3221225472,
+    "mode":  "OPTIMIZED",
+    "warmupRuns":  0,
+    "requestedMeasuredRuns":  2,
+    "network":  "Emulator default Wi-Fi; no shaping or intentional interruptions",
+    "notes":  "Original Chrome dummy-3GB.bin download failed at 607715280 bytes. Cancelled failed transfer, removed two old 100MiB restored test copies. Raw logs backed up before cleanup."
+}

@@ -1,0 +1,418 @@
+P0 [Normal] 
+P1 [Normal] BAN CƠ YẾU CHÍNH PHỦ
+P2 [Normal] HỌC VIỆN KỸ THUẬT MẬT MÃ
+P3 [Normal] ~~~~~~*~~~~~~
+P4 [Normal] 
+P5 [Normal] 
+P6 [Normal] 
+P7 [Normal] 
+P8 [Normal] 
+P9 [Normal] Báo cáo môn học
+P10 [Title] TỐI ƯU PHẦN MỀM DI ĐỘNG
+P11 [Normal] ĐỀ TÀI: 
+P12 [Title] NGHIÊN CỨU VÀ ÁP DỤNG CÁC KỸ THUẬT
+STREAMING, CHUNKING VÀ XỬ LÝ BẤT ĐỒNG BỘ
+ĐỂ TỐI ƯU QUÁ TRÌNH TẢI LÊN TỆP TIN
+TRONG ỨNG DỤNG ANDROID
+FLUXIO
+P13 [Normal] Giảng viên hướng dẫn: [Họ tên giảng viên]
+P14 [Normal] Thực hiện: Nhóm 9
+P15 [Normal] Hoàng Hữu Tuyền – CT070261
+P16 [Normal] Hứa Đức Sáng – CT070246
+P17 [Normal] Bùi Thanh Quân – CT070242
+P18 [Normal] Hoàng Phong – CT070239
+P19 [Normal] 
+P20 [Normal] HÀ NỘI – 2026
+P21 [Heading 1] MỤC LỤC
+P22 [toc 1] MỤC LỤC	ii
+P23 [toc 1] DANH MỤC BẢNG BIỂU	iv
+P24 [toc 1] LỜI MỞ ĐẦU	1
+P25 [toc 1] CHƯƠNG 1: CƠ SỞ LÝ THUYẾT	2
+P26 [toc 2] 1.1 Đặt vấn đề	2
+P27 [toc 2] 1.2 Những hạn chế khi xử lý tệp lớn trên Android	2
+P28 [toc 3] 1.2.1 Giới hạn bộ nhớ của tiến trình	2
+P29 [toc 3] 1.2.2 Kết nối chậm, gián đoạn và độ trễ	2
+P30 [toc 3] 1.2.3 Vòng đời ứng dụng và quyền truy cập tệp	3
+P31 [toc 2] 1.3 Mục tiêu và phạm vi nghiên cứu	3
+P32 [toc 2] 1.4 Các kỹ thuật tối ưu được áp dụng	3
+P33 [toc 3] 1.4.1 Streaming với bộ đệm cố định	3
+P34 [toc 3] 1.4.2 Chunking và multipart upload	4
+P35 [toc 3] 1.4.3 Coroutine và xử lý bất đồng bộ	4
+P36 [toc 3] 1.4.4 Thử lại, đối soát và tiếp tục	4
+P37 [toc 2] 1.5 Mô hình hoạt động tổng thể của Fluxio	5
+P38 [toc 3] 1.5.1 Phân tách điều khiển và nội dung tệp	5
+P39 [toc 3] 1.5.2 Chế độ NORMAL	5
+P40 [toc 3] 1.5.3 Chế độ OPTIMIZED	5
+P41 [toc 2] 1.6 Tổng kết chương 1	5
+P42 [toc 1] CHƯƠNG 2: CÁC GIẢI PHÁP TỐI ƯU TẢI LÊN TRONG FLUXIO	6
+P43 [toc 2] 2.1 Tối ưu bộ nhớ bằng streaming	6
+P44 [toc 3] 2.1.1 Mở nguồn dữ liệu từ URI	6
+P45 [toc 3] 2.1.2 Vòng lặp đọc và ghi có giới hạn	6
+P46 [toc 3] 2.1.3 Quan hệ giữa buffer, part và bộ nhớ	7
+P47 [toc 2] 2.2 Chia tệp và phục hồi bằng multipart upload	7
+P48 [toc 3] 2.2.1 Lập kế hoạch kích thước part	7
+P49 [toc 3] 2.2.2 Gửi part và hoàn tất object	7
+P50 [toc 3] 2.2.3 Đối soát khi tiếp tục	8
+P51 [toc 2] 2.3 Xử lý bất đồng bộ và kiểm soát tài nguyên	8
+P52 [toc 3] 2.3.1 Tách I/O khỏi luồng giao diện	8
+P53 [toc 3] 2.3.2 Giới hạn tối đa bốn part đang truyền	9
+P54 [toc 3] 2.3.3 Phân loại lỗi, chờ và hủy	9
+P55 [toc 3] 2.3.4 Trạng thái bền vững và phạm vi WorkManager	9
+P56 [toc 2] 2.4 Backend điều khiển phiên và quản lý quota	10
+P57 [toc 3] 2.4.1 Các bước trao đổi API	10
+P58 [toc 3] 2.4.2 Quota, idempotency và dọn dẹp phiên	10
+P59 [toc 2] 2.5 Tổng kết chương 2	11
+P60 [toc 1] CHƯƠNG 3: KẾT QUẢ THỰC NGHIỆM	12
+P61 [toc 2] 3.1 Môi trường và dữ liệu kiểm thử	12
+P62 [toc 3] 3.1.1 Thiết bị và phần mềm	12
+P63 [toc 3] 3.1.2 Các bộ dữ liệu sử dụng	13
+P64 [toc 2] 3.2 Phương pháp đo và lựa chọn mẫu	13
+P65 [toc 3] 3.2.1 Ghi chỉ số trong ứng dụng	13
+P66 [toc 3] 3.2.2 Chọn bộ 50 lượt có đối chứng	14
+P67 [toc 3] 3.2.3 Nguyên tắc so sánh các bộ bổ sung	14
+P68 [toc 2] 3.3 Kết quả trên năm kích thước tệp	15
+P69 [toc 3] 3.3.1 Thời gian hoàn tất	15
+P70 [toc 3] 3.3.2 Chi phí CPU của tiến trình	16
+P71 [toc 3] 3.3.3 Peak Java heap và ý nghĩa đối với mục tiêu RAM	16
+P72 [toc 2] 3.4 Kiểm chứng tải tệp 3 GiB	17
+P73 [toc 3] 3.4.1 Kết quả từng lượt	17
+P74 [toc 3] 3.4.2 So sánh thăm dò và giới hạn	17
+P75 [toc 2] 3.5 Ảnh hưởng của đường mạng trong emulator	18
+P76 [toc 3] 3.5.1 So sánh NAT và ADB reverse với tệp 500 MiB	18
+P77 [toc 3] 3.5.2 Ý nghĩa khi đánh giá thuật toán	18
+P78 [toc 2] 3.6 Khả năng phục hồi và tính đúng đắn	19
+P79 [toc 3] 3.6.1 Upload sau force-stop và khi database hồi phục	19
+P80 [toc 3] 3.6.2 Tải xuống tiếp tục bằng HTTP Range	19
+P81 [toc 3] 3.6.3 Vai trò của kiểm thử mức thành phần	20
+P82 [toc 2] 3.7 Giới hạn thực nghiệm và mức đáp ứng mục tiêu	20
+P83 [toc 2] 3.8 Tổng kết chương 3	21
+P84 [toc 1] KẾT LUẬN	22
+P85 [toc 1] TÀI LIỆU THAM KHẢO	23
+P86 [toc 1] PHỤ LỤC	24
+P87 [toc 2] A. Các tệp triển khai và kiểm thử đối chiếu	24
+P88 [toc 2] B. Dữ liệu gốc và quy tắc tổng hợp	25
+P89 [toc 3] B.1 Bộ 50 lượt ngày 30/11/2026	25
+P90 [toc 3] B.2 Các lượt 3 GiB ngày 03/12/2026	25
+P91 [toc 3] B.3 Khảo sát đường mạng và phục hồi	25
+P92 [toc 2] C. Hướng dẫn tái hiện và bổ sung phép đo	26
+P93 [toc 3] C.1 Chuẩn bị môi trường	26
+P94 [toc 3] C.2 Chạy và thu kết quả	26
+P95 [toc 3] C.3 Thử mất mạng và đóng tiến trình	26
+P96 [toc 2] D. Mô tả đăng ký và phạm vi thực hiện	27
+P97 [Normal] 
+P98 [Heading 1] DANH MỤC BẢNG BIỂU
+P99 [toc 1] Bảng 2.1. Ví dụ lập kế hoạch part theo mã nguồn hiện tại	7
+P100 [toc 1] Bảng 2.2. Các nhóm API điều khiển tải lên	10
+P101 [toc 1] Bảng 3.1. Môi trường ghi nhận và cách kết nối	12
+P102 [toc 1] Bảng 3.2. Các bộ bằng chứng được phân tích riêng	13
+P103 [toc 1] Bảng 3.3. Thời gian hoàn tất ở năm kích thước; trung vị (min–max), giây	15
+P104 [toc 1] Bảng 3.4. CPU time tiến trình; trung vị, giây	16
+P105 [toc 1] Bảng 3.5. Peak Java heap; trung vị, MiB	16
+P106 [toc 1] Bảng 3.6. Các lượt tải 3 GiB ngày 03/12/2026	17
+P107 [toc 1] Bảng 3.7. Tệp 500 MiB trên hai đường truyền; giá trị trung bình	18
+P108 [toc 1] Bảng 3.8. Các quan sát phục hồi lịch sử	20
+P109 [toc 1] Bảng 3.9. Đối chiếu mục tiêu với bằng chứng hiện có	20
+P110 [Normal] 
+P111 [Normal] 
+P112 [Heading 1] LỜI MỞ ĐẦU
+P113 [Normal] Tệp video, bản ghi âm, tài liệu học tập và dữ liệu sao lưu ngày càng lớn, trong khi ứng dụng Android phải chia sẻ tài nguyên với nhiều tiến trình khác. Một thao tác tải lên tưởng đơn giản có thể gây tăng bộ nhớ, chặn giao diện hoặc buộc người dùng gửi lại toàn bộ dữ liệu khi kết nối bị gián đoạn. Vì vậy, tối ưu tải lên cần giải quyết đồng thời cách đọc tệp, cách chia công việc truyền tải và cách tổ chức thực thi.
+P114 [Normal] Nhóm 9 thực hiện chuyên đề trên ứng dụng Fluxio với định hướng: “Chuyên đề tập trung nghiên cứu và áp dụng các kỹ thuật Streaming, Chunking và xử lý bất đồng bộ để tối ưu quá trình tải lên tệp tin trong ứng dụng Android. Mục tiêu là giảm mức sử dụng RAM, đồng thời đảm bảo ứng dụng hoạt động ổn định khi xử lý tệp lớn hoặc kết nối mạng không ổn định.” Đây là mô tả đề tài được sử dụng xuyên suốt báo cáo.
+P115 [Normal] Giải pháp kết hợp đọc dữ liệu theo luồng bằng bộ đệm có kích thước cố định, chia tệp thành các phần có thể xác nhận độc lập và điều phối coroutine với số tác vụ đồng thời được giới hạn. Android trao đổi thông tin điều khiển với backend Spring Boot, còn nội dung tệp đi trực tiếp tới MinIO. Trạng thái phiên giúp ứng dụng đối soát và tiếp tục phần còn thiếu sau sự cố, thay vì mặc định gửi lại mọi byte. [8]
+P116 [Normal] Để đánh giá đúng đóng góp của từng kỹ thuật, báo cáo so sánh chế độ NORMAL dùng một yêu cầu PUT nhưng vẫn streaming với chế độ OPTIMIZED dùng multipart, streaming và phục hồi phiên. Các kết quả chính gồm 50 lượt đo có đối chứng ngày 30/11/2026, ba lượt tải tệp 3 GiB ngày 03/12/2026 và các bài thử phục hồi. Kết quả được tổng hợp lại từ log hiện có; báo cáo không coi việc đọc tài liệu hay kiểm tra mã nguồn là một lần chạy thực nghiệm mới. [9]–[13]
+P117 [Normal] Báo cáo gồm ba chương. Chương 1 trình bày bài toán và cơ sở lý thuyết. Chương 2 phân tích cách áp dụng các kỹ thuật vào Fluxio. Chương 3 mô tả môi trường, cách đo, kết quả và giới hạn suy luận. Phần cuối tổng kết kết quả đạt được, hướng phát triển và các nguồn có thể dùng để đối chiếu, tái hiện.
+P118 [Heading 1] CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+P119 [Heading 2] 1.1 Đặt vấn đề
+P120 [Normal] Trong cách triển khai tải lên thiếu kiểm soát, ứng dụng có thể đọc toàn bộ tệp thành một mảng byte rồi mới gửi. Bộ nhớ cho dữ liệu khi đó tăng theo kích thước tệp. Nếu cùng lúc tồn tại bản gốc, bản sao trung gian và bộ đệm mạng, chi phí thực tế còn lớn hơn dung lượng một mảng. Với tệp hàng GiB, cách tổ chức này không phù hợp với giới hạn tài nguyên của ứng dụng di động.
+P121 [Normal] Một vấn đề độc lập là đơn vị khôi phục. Khi toàn bộ tệp nằm trong một yêu cầu PUT, kết nối bị đứt gần cuối có thể khiến lần thử tiếp theo phải bắt đầu từ byte 0. Giảm bộ nhớ bằng streaming chưa tự tạo ra khả năng tiếp tục. Ngược lại, chia tệp thành part nhưng nạp đồng thời mọi part vào RAM vẫn có thể làm tăng bộ nhớ. Do đó, ba kỹ thuật trong đề tài cần phối hợp với nhau và được đánh giá theo vai trò riêng.
+P122 [Normal] Fluxio đặt ra ba câu hỏi nghiên cứu: cách nào truyền tệp lớn mà không giữ toàn bộ nội dung trong Java heap; cách nào giữ được phần đã gửi khi kết nối hoặc tiến trình gián đoạn; và mức đồng thời có giới hạn ảnh hưởng thế nào đến thời gian hoàn tất, CPU và bộ nhớ. Câu trả lời phải dựa trên cả thiết kế và bằng chứng, vì một cấu hình nhanh hơn chưa chắc tiêu tốn ít tài nguyên hơn.
+P123 [Heading 2] 1.2 Những hạn chế khi xử lý tệp lớn trên Android
+P124 [Heading 3] 1.2.1 Giới hạn bộ nhớ của tiến trình
+P125 [Normal] Android giới hạn heap của mỗi ứng dụng; cấp phát vượt khả năng đáp ứng có thể dẫn tới OutOfMemoryError. Bộ nhớ được cấp phát và giữ tham chiếu còn tạo áp lực lên quá trình thu gom rác. Vì vậy, giảm lượng dữ liệu sống cùng lúc là một yêu cầu thiết kế, thay vì chỉ chờ bộ thu gom rác giải phóng sau khi truyền xong. [1]
+P126 [Normal] Báo cáo phân biệt bộ đệm đọc tệp, Java heap được lấy mẫu và tổng bộ nhớ tiến trình. Bộ đệm 64 KiB chỉ là một thành phần. OkHttp, đối tượng phiên, giao diện, thread, bộ nhớ native và các thành phần khác đều có chi phí riêng. Do đó, không được đồng nhất “bộ đệm 64 KiB” với “ứng dụng chỉ dùng 64 KiB RAM”, hoặc coi peak Java heap là toàn bộ RAM của ứng dụng.
+P127 [Heading 3] 1.2.2 Kết nối chậm, gián đoạn và độ trễ
+P128 [Normal] Thời gian tải lên phụ thuộc vào băng thông hữu dụng, độ trễ của API điều khiển, tốc độ đọc nguồn và khả năng tiếp nhận của máy chủ. Nếu đường truyền là nút thắt, mở thêm nhiều kết nối vẫn phải chia sẻ cùng băng thông tổng. Chi phí tạo phiên và xác nhận part cũng có thể làm multipart kém hiệu quả với tệp nhỏ.
+P129 [Normal] Kết nối có thể đóng trước khi client nhận được phản hồi dù máy chủ đã lưu dữ liệu. Vì thế, trạng thái “client chưa nhận thành công” không luôn tương đương “server chưa có part”. Khi tiếp tục, ứng dụng cần kiểm tra trạng thái trên máy chủ để tránh gửi lại part đã được lưu hoặc hoàn tất phiên dựa trên một danh sách cục bộ chưa đầy đủ.
+P130 [Heading 3] 1.2.3 Vòng đời ứng dụng và quyền truy cập tệp
+P131 [Normal] Coroutine trong tiến trình chỉ tiếp tục khi tiến trình còn tồn tại và scope chưa bị hủy. Dữ liệu trong RAM mất đi khi ứng dụng bị force-stop. Để phục hồi, cần lưu định danh phiên và thông tin nguồn ở bộ nhớ bền vững, đồng thời còn quyền truy cập tài liệu do người dùng chọn.
+P132 [Normal] Storage Access Framework cho phép chọn tài liệu thông qua trình chọn của hệ thống và truy cập bằng URI. Quyền URI có thể được giữ lại cho những lần mở ứng dụng sau, nhưng ứng dụng vẫn phải xử lý trường hợp tài liệu bị di chuyển, bị xóa hoặc provider không còn cấp quyền. [5]
+P133 [Heading 2] 1.3 Mục tiêu và phạm vi nghiên cứu
+P134 [Normal] Mục tiêu về bộ nhớ là tránh cấp phát nội dung có kích thước tỷ lệ với toàn bộ tệp và giới hạn số bộ đệm hoạt động đồng thời. Mục tiêu về độ ổn định là giữ được thông tin phiên, chỉ gửi các part còn thiếu sau đối soát và phân biệt lỗi tạm thời với lỗi cần người dùng xử lý. Mục tiêu về hiệu năng là đo cùng bộ chỉ số cho hai chế độ để nhận diện lợi ích và đánh đổi.
+P135 [Normal] Ứng dụng dùng Kotlin, Jetpack Compose, coroutine và OkHttp. Backend Java 21/Spring Boot 4 quản lý tài khoản, quota và phiên; PostgreSQL lưu metadata; MinIO lưu nội dung. Giới hạn thiết kế là 5 GiB mỗi tệp và 20 GiB mỗi người dùng. Đây là giới hạn của hệ thống, không phải khẳng định đã thử nghiệm thành công mọi kích thước tới 5 GiB. [8], [14]
+P136 [Normal] Trọng tâm thực nghiệm là tải lên. Tải xuống theo HTTP Range được trình bày như chức năng hỗ trợ kiểm tra khả năng phục hồi và tính đúng đắn của dữ liệu. Mã hóa đầu cuối, đo pin, kiểm tra nhiệt độ thiết bị, đánh giá FPS và triển khai production không thuộc kết quả đã xác nhận trong báo cáo này.
+P137 [Heading 2] 1.4 Các kỹ thuật tối ưu được áp dụng
+P138 [Heading 3] 1.4.1 Streaming với bộ đệm cố định
+P139 [Normal] Streaming là tổ chức đọc và chuyển dữ liệu dần trong quá trình truyền, thay vì yêu cầu toàn bộ nội dung phải có sẵn trong bộ nhớ. Trong Fluxio, request body mở nguồn, đọc tối đa 64 KiB vào một mảng tái sử dụng rồi ghi sang sink mạng. Vòng lặp tiếp tục cho tới khi đủ số byte đã khai báo. [8]
+P140 [Normal] Gọi S là kích thước tệp, B là bộ đệm mỗi tác vụ và C là số tác vụ đang truyền. Nếu nạp toàn tệp, riêng nội dung cần bộ nhớ bậc O(S). Với streaming có giới hạn đồng thời, riêng các mảng dữ liệu đọc có chi phí xấp xỉ C × B; các chi phí khác phải cộng riêng. Đây là mô hình phân tích cấu trúc chương trình, không phải kết quả đo RAM toàn tiến trình.
+P141 [Normal] Streaming cũng tạo cơ chế điều tiết tự nhiên: khi sink mạng chưa nhận thêm dữ liệu, vòng lặp ghi bị chậm lại và ứng dụng chưa đọc tiếp một lượng nội dung không giới hạn. Tuy nhiên, các thư viện hoặc tầng trung gian vẫn có thể giữ bộ đệm riêng, nên cần đọc mã request body và quan sát số đo thay vì chỉ căn cứ vào tên API.
+P142 [Heading 3] 1.4.2 Chunking và multipart upload
+P143 [Normal] Chunking chia tệp thành các vùng byte liên tiếp. Khi dùng multipart upload của hệ lưu trữ tương thích S3, mỗi vùng được gửi như một part độc lập; sau đó các part được ghép thành một object. Một part lỗi có thể được gửi lại mà không phải làm lại các part khác. [4]
+P144 [Normal] Với kích thước part P, số part là N = ceil(S/P). Part i có offset (i − 1) × P và độ dài min(P, S − offset), với i bắt đầu từ 1. Các công thức này bảo đảm bao phủ đúng S byte nếu kế hoạch được kiểm tra hợp lệ. Part cuối có thể ngắn hơn các part còn lại.
+P145 [Normal] Cần phân biệt part ở tầng ứng dụng với buffer đọc, gói TCP và cơ chế HTTP chunked transfer encoding. Một part 32 MiB vẫn được đọc qua buffer 64 KiB. Chia tệp thành part để xác nhận và khôi phục không đồng nghĩa tạo một mảng 32 MiB cho mỗi request, cũng không đồng nghĩa bật chunked encoding của HTTP.
+P146 [Heading 3] 1.4.3 Coroutine và xử lý bất đồng bộ
+P147 [Normal] Coroutine là đơn vị tính toán có thể tạm dừng và tiếp tục; structured concurrency tổ chức các tác vụ con theo vòng đời của scope. Dispatcher quyết định ngữ cảnh thực thi. Từ khóa suspend không tự động chuyển công việc sang một luồng nền, vì vậy phải lựa chọn ngữ cảnh phù hợp cho thao tác I/O. [2], [3]
+P148 [Normal] Trong Fluxio, các lời gọi OkHttp đồng bộ và thao tác đọc tệp được đặt trong Dispatchers.IO. Coroutine giúp tổ chức chờ và phối hợp kết quả; Semaphore giới hạn tối đa bốn part đi vào vùng truyền cùng lúc. Số coroutine được tạo để chờ có thể lớn hơn bốn, nhưng số part đang giữ quyền truyền không vượt giới hạn cấu hình. [8]
+P149 [Normal] Tăng mức đồng thời có thể chồng lấp thời gian chờ giữa các request, đồng thời làm tăng chi phí kết nối, lập lịch và dữ liệu quản lý. Vì vậy, xử lý bất đồng bộ phục vụ khả năng đáp ứng và điều phối; hiệu quả CPU hay tốc độ phải được đánh giá riêng qua thực nghiệm.
+P150 [Heading 3] 1.4.4 Thử lại, đối soát và tiếp tục
+P151 [Normal] Retry là thử lại một thao tác lỗi. Resume là tiếp tục công việc dựa trên phần đã hoàn tất. Reconciliation, hay đối soát, là so sánh kế hoạch với trạng thái máy chủ để quyết định phần nào còn thiếu. Ba cơ chế có quan hệ nhưng không thay thế nhau: thử lại toàn bộ tệp vẫn là retry, chưa tạo ra multipart resume.
+P152 [Normal] Một thiết kế ổn định cần lưu uploadId, URI nguồn, kích thước part và khóa idempotency. Khi kết nối trở lại, client lấy danh sách part máy chủ xác nhận, kiểm tra số thứ tự và kích thước, rồi gửi phần thiếu. Với thao tác hoàn tất có khả năng được gọi lặp, idempotency giúp tránh tạo nhiều kết quả logic cho cùng một yêu cầu. [8]
+P153 [Heading 2] 1.5 Mô hình hoạt động tổng thể của Fluxio
+P154 [Heading 3] 1.5.1 Phân tách điều khiển và nội dung tệp
+P155 [Normal] Android dùng API backend để đăng nhập, tạo phiên, xin URL có chữ ký, đối soát và hoàn tất. Backend kiểm tra quyền sở hữu, giới hạn tệp và quota trước khi cấp quyền truyền. Nội dung tệp đi trực tiếp từ Android tới MinIO theo URL đã ký; PostgreSQL giữ metadata và trạng thái, không chứa toàn bộ nội dung tệp. [8]
+P156 [Normal] Cách phân tách này tránh việc backend phải nhận rồi chuyển tiếp cùng một body lớn. Tuy nhiên, backend vẫn cần sẵn sàng cho các bước tạo phiên và xác nhận. Nếu database hoặc backend gián đoạn, client phải chờ hạ tầng hồi phục và dữ liệu phiên còn nguyên mới có thể đối soát, thay vì coi presigned URL là đủ cho mọi bước.
+P157 [Heading 3] 1.5.2 Chế độ NORMAL
+P158 [Normal] NORMAL tạo phiên single upload, nhận một URL PUT, đọc toàn bộ tệp theo luồng vào request duy nhất rồi yêu cầu backend xác nhận. Chế độ này đã có streaming và không tạo cache toàn tệp cho luồng upload đang được so sánh. Nếu PUT bị gián đoạn, nó không tiếp tục từ byte còn thiếu; người dùng bắt đầu lại một lượt tải lên. [8]
+P159 [Normal] NORMAL là điểm đối chiếu để đánh giá phần đóng góp thêm của multipart và giới hạn đồng thời. Nó không đại diện cho cách nạp toàn bộ tệp vào RAM, vì vậy chênh lệch heap giữa hai chế độ không thể được diễn giải là mức tiết kiệm do streaming.
+P160 [Heading 3] 1.5.3 Chế độ OPTIMIZED
+P161 [Normal] OPTIMIZED lưu phiên multipart, đối soát part hiện có rồi xin URL cho phần thiếu. Ứng dụng gửi tối đa bốn part đồng thời; ETag và số thứ tự được dùng để hoàn tất phiên.
+P162 [Normal] Sau khi tiến trình đóng, người dùng mở lại và đăng nhập để tiếp tục từ phiên còn hiệu lực. Part máy chủ đã xác nhận được giữ lại; upload chưa tự chạy khi app chưa được mở lại.
+P163 [Heading 2] 1.6 Tổng kết chương 1
+P164 [Normal] Streaming giới hạn bộ đệm; chunking tạo đơn vị khôi phục; coroutine điều phối truyền tải. Các kỹ thuật được kết hợp với trạng thái phiên và đối soát. Hiệu quả cần được đánh giá bằng thời gian, CPU, Java heap và tính đúng đắn sau sự cố.
+P165 [Heading 1] CHƯƠNG 2: CÁC GIẢI PHÁP TỐI ƯU TẢI LÊN TRONG FLUXIO
+P166 [Heading 2] 2.1 Tối ưu bộ nhớ bằng streaming
+P167 [Heading 3] 2.1.1 Mở nguồn dữ liệu từ URI
+P168 [Normal] Người dùng chọn tệp bằng ActivityResultContracts.OpenDocument. Ứng dụng lấy tên, kiểu nội dung và kích thước từ ContentResolver; kích thước phải là số dương xác định được. Luồng OPTIMIZED giữ quyền đọc URI bằng takePersistableUriPermission để có thể mở lại tài liệu khi tiếp tục. [8]
+P169 [Normal] Nguồn được mở tại thời điểm request body ghi dữ liệu. NORMAL dùng InputStream cho cả tệp. Multipart dùng file descriptor riêng cho mỗi worker và đặt vị trí FileChannel theo offset của part. Việc không chia sẻ một vị trí đọc chung giúp tránh xung đột giữa các worker và không cần khóa toàn bộ quá trình đọc.
+P170 [Normal] Cách seek trực tiếp yêu cầu provider hỗ trợ truy cập phù hợp. Một URI từ nguồn chỉ cho đọc tuần tự không mặc nhiên có khả năng random access. Do đó, việc hỗ trợ tệp từ cloud provider hoặc nguồn không seek được cần được kiểm tra riêng; bộ đo hiện tại không xác nhận mọi provider đều tương thích.
+P171 [Heading 3] 2.1.2 Vòng lặp đọc và ghi có giới hạn
+P172 [Normal] Các lớp StreamingPutBody, StreamingPartUploader và request body trong FluxioClient sử dụng mảng 64 × 1024 byte. Biến remaining theo dõi số byte còn lại; mỗi lần đọc bị giới hạn bởi cả kích thước buffer và phần nội dung chưa gửi. Nếu nguồn kết thúc sớm hơn số byte khai báo, tác vụ báo lỗi thay vì im lặng xác nhận một part thiếu dữ liệu. [8]
+P173 [Normal] Đoạn dưới rút gọn từ cấu trúc StreamingPutBody.writeTo; phần khai báo kiểu và callback được lược bớt để tập trung vào cơ chế truyền:
+P174 [Meetio Code] open().use { input ->
+P175 [Meetio Code]     val buffer = ByteArray(64 * 1024)
+P176 [Meetio Code]     var remaining = length
+P177 [Meetio Code]     while (remaining > 0) {
+P178 [Meetio Code]         val count = input.read(
+P179 [Meetio Code]             buffer, 0,
+P180 [Meetio Code]             minOf(buffer.size.toLong(), remaining).toInt()
+P181 [Meetio Code]         )
+P182 [Meetio Code]         check(count >= 0) { "Source ended early" }
+P183 [Meetio Code]         sink.write(buffer, 0, count)
+P184 [Meetio Code]         remaining -= count
+P185 [Meetio Code]     }
+P186 [Meetio Code] }
+P187 [Normal] Mảng được cấp phát một lần cho một lần ghi body rồi tái sử dụng. Khối use đóng tài nguyên khi hoàn tất hoặc khi có lỗi. Nội dung không được nối vào một ByteArrayOutputStream có kích thước tăng theo tệp. Đây là đặc điểm mã nguồn tạo ra giới hạn về bộ đệm, còn mức heap thực tế được trình bày ở Chương 3.
+P188 [Heading 3] 2.1.3 Quan hệ giữa buffer, part và bộ nhớ
+P189 [Normal] Một part 32 MiB không được giữ trọn trong Java heap. Với bốn part đang hoạt động và buffer 64 KiB cho mỗi body, tổng các mảng đọc tương ứng là 256 KiB. Giá trị này chỉ mô tả bốn mảng dữ liệu; không bao gồm bộ đệm thư viện, đối tượng JSON, danh sách part, giao diện hoặc bộ nhớ native.
+P190 [Normal] Giới hạn đồng thời phải được áp dụng trước khi bắt đầu mở nguồn và gửi body. Nếu ứng dụng tạo sẵn nội dung cho mọi part rồi mới chờ Semaphore, lượng bộ nhớ vẫn có thể tăng lớn. Trong đường truyền hiện tại, việc mở nguồn và tạo buffer nằm trong quá trình ghi request của worker đã nhận permit, phù hợp với mục tiêu giới hạn số body hoạt động. [8]
+P191 [Heading 2] 2.2 Chia tệp và phục hồi bằng multipart upload
+P192 [Heading 3] 2.2.1 Lập kế hoạch kích thước part
+P193 [Normal] Backend chọn kích thước part theo công thức P = min(32 MiB, max(5 MiB, ceil(S/4))). Công thức cân bằng việc tạo đủ part cho tối đa bốn worker với ngưỡng cấu hình của hệ thống. Sau đó, partCount = ceil(S/P). Đây là quy tắc đang có trong UploadApplicationService; không phải kết luận rằng 32 MiB luôn là kích thước tối ưu trên mọi mạng. [8]
+P194 [Normal] Ví dụ, tệp 100 MiB theo quy tắc hiện tại được chia thành bốn part 25 MiB; tệp 500 MiB có 16 part, gồm 15 part 32 MiB và part cuối 20 MiB; tệp 3 GiB có 96 part 32 MiB. Vì vậy, báo cáo không áp dụng thông số part của lần thử 3 GiB cho tất cả dữ liệu lịch sử.
+P195 [Caption] Bảng 2.. Ví dụ lập kế hoạch part theo mã nguồn hiện tại
+P196 [Normal] Các ví dụ được tính theo mã nguồn hiện tại. Riêng các bài thử phục hồi ngày 29/11 ghi lại một tệp 100 MiB chia 32 + 32 + 32 + 4 MiB. Đây là cấu hình lịch sử ở thời điểm thử và được giữ nguyên khi phân tích log sự cố. [12]
+P197 [Heading 3] 2.2.2 Gửi part và hoàn tất object
+P198 [Normal] Sau khi có phiên ACTIVE, Android xin URL cho các part cần gửi qua API part-urls. Mỗi lô tối đa 32 part; ứng dụng ánh xạ URL theo số part thay vì dựa vào thứ tự phản hồi. Với mỗi part, client xác định offset, độ dài và mở một nguồn đọc độc lập, sau đó PUT nội dung trực tiếp tới MinIO. [8]
+P199 [Normal] Kết quả thành công phải có ETag. Client lưu số part, ETag và kích thước để xây dựng danh sách hoàn tất theo thứ tự partNumber. Backend phối hợp hoàn tất multipart và cập nhật metadata. Việc nhận thành công ở một PUT riêng chưa có nghĩa toàn bộ tệp đã xuất hiện dưới dạng object hoàn chỉnh.
+P200 [Normal] ETag được dùng như định danh kết quả part trong giao thức hoàn tất. Báo cáo không mặc định ETag là SHA-256 của toàn tệp. Các lần thử có xác minh tính toàn vẹn sử dụng checksum SHA-256 riêng, so sánh giữa nguồn và object hoặc tệp khôi phục.
+P201 [Heading 3] 2.2.3 Đối soát khi tiếp tục
+P202 [Normal] Trước một lần gửi hoặc sau gián đoạn, client gọi GET danh sách part. MultipartResumePlanner so sánh các part được máy chủ xác nhận với kế hoạch, kiểm tra số thứ tự và độ dài hợp lệ, rồi phân thành confirmed và missing. Chỉ các part thuộc missing mới được xin URL và gửi. [8]
+P203 [Normal] Quy trình này xử lý tình huống MinIO đã nhận một part nhưng phản hồi không tới client. Nếu chỉ dựa vào danh sách cục bộ, client dễ gửi trùng part đó. Trạng thái máy chủ được dùng làm căn cứ cho dữ liệu đã nhận, còn URI và kế hoạch cục bộ dùng để xác định chính xác phần nguồn cần đọc.
+P204 [Normal] Đối soát không bảo vệ được mọi thay đổi nguồn. Đường UI hiện kiểm tra URI, endpoint, tên và kích thước khi lấy lại phiên; chưa có fingerprint nội dung toàn tệp để phát hiện tệp bị sửa nhưng vẫn giữ cùng kích thước. Vì vậy, điều kiện sử dụng là giữ nguyên tài liệu nguồn trong suốt phiên tải lên.
+P205 [Heading 2] 2.3 Xử lý bất đồng bộ và kiểm soát tài nguyên
+P206 [Heading 3] 2.3.1 Tách I/O khỏi luồng giao diện
+P207 [Normal] MainActivity điều phối thao tác trong ViewModel và dùng withContext(Dispatchers.IO) cho lời gọi tải lên cùng bộ ghi chỉ số. Các request OkHttp execute là thao tác đồng bộ, nhưng được thực hiện trong ngữ cảnh I/O; phần hiển thị không trực tiếp đọc cả tệp hoặc chờ socket trên main thread. [8]
+P208 [Normal] Với multipart, coroutineScope quản lý tác vụ con và awaitAll chờ kết quả của lô part. Một lỗi có thể làm scope của lô kết thúc; ở lần đối soát tiếp theo, các part đã được máy chủ xác nhận vẫn được tận dụng. Không nên diễn giải “một coroutine cho mỗi part” thành “một thread riêng cho mỗi part” hoặc khẳng định toàn bộ I/O là non-blocking.
+P209 [Heading 3] 2.3.2 Giới hạn tối đa bốn part đang truyền
+P210 [Normal] FluxioClient khai báo OPTIMIZED_UPLOAD_CONCURRENCY = 4. Mỗi tác vụ phải nhận permit trước khi gọi uploadStreamingPart. Khung điều phối dưới đây được rút gọn từ mã nguồn, giữ nguyên vị trí giới hạn đồng thời:
+P211 [Meetio Code] val slots = Semaphore(4)
+P212 [Meetio Code] val results = coroutineScope {
+P213 [Meetio Code]     batch.map { range ->
+P214 [Meetio Code]         async(Dispatchers.IO) {
+P215 [Meetio Code]             slots.withPermit {
+P216 [Meetio Code]                 uploadStreamingPart(source, metadata,
+P217 [Meetio Code]                     partSize, urls[range.partNumber], trace)
+P218 [Meetio Code]             }
+P219 [Meetio Code]         }
+P220 [Meetio Code]     }.awaitAll()
+P221 [Meetio Code] }
+P222 [Normal] Giới hạn này kiểm soát số body, kết nối và nguồn đọc hoạt động cùng lúc. Nó không nhân băng thông vật lý lên bốn lần. Khi server, host hoặc đường emulator đã bão hòa, thêm worker có thể chỉ tăng tranh chấp tài nguyên. Việc chọn một, hai hay bốn worker cần được khảo sát trong cùng điều kiện; các số đo hiện có chưa hoàn tất toàn bộ ma trận lựa chọn cấu hình.
+P223 [Heading 3] 2.3.3 Phân loại lỗi, chờ và hủy
+P224 [Normal] Đường UI dùng OutageRetry để phân loại lỗi. Các lỗi kết nối chưa có HTTP status và HTTP 403/408/429/5xx được xem là có thể thử lại; HTTP 401 cần xác thực lại, còn các lỗi không thuộc nhóm tạm thời được đưa ra ngoài luồng chờ. Mã hiện chờ 5 giây giữa các vòng phục hồi. [8]
+P225 [Normal] HTTP 403 trong bước PUT có thể liên quan URL hết hạn, nhưng không được suy ra mọi 403 đều có cùng nguyên nhân. Khi gặp lỗi tạm thời, vòng ngoài trở lại đối soát và có thể xin URL mới cho phần thiếu. Với phiên 404 hoặc 410, ứng dụng gỡ thông tin phiên đã hết hiệu lực thay vì giữ một tác vụ không thể tiếp tục.
+P226 [Normal] Lời gọi ensureActive kiểm tra hủy tại các điểm điều phối; delay không tạo vòng lặp bận trong lúc chờ. Tuy nhiên, đường UI dùng OkHttp đồng bộ, nên không thể từ đó khẳng định mọi request đang ghi sẽ dừng ngay khi người dùng hủy. Cần phân biệt yêu cầu hủy coroutine, trạng thái pending cục bộ và việc abort tài nguyên multipart trên server.
+P227 [Heading 3] 2.3.4 Trạng thái bền vững và phạm vi WorkManager
+P228 [Normal] Kho mã có Room transfer entities, DAO, các engine upload/download và TransferScheduler/TransferWorker. Đây là nền tảng cho một luồng tác vụ có trạng thái và lịch thực thi. Theo tài liệu Android, WorkManager phục vụ công việc bền vững được lập lịch; việc chỉ thêm dependency chưa đủ chứng minh một tính năng đã đi qua worker. [6], [8]
+P229 [Normal] Đường giao diện được đo hiện gọi FluxioClient trực tiếp qua coroutine. Phiên multipart đang chờ được lưu trong SharedPreferences, gồm URI, endpoint, tên, kích thước, createKey, uploadId, partSizeBytes, partCount và completeKey khi phát sinh. Do đó, báo cáo không mô tả Room là nơi lưu trạng thái của chính đường UI này.
+P230 [Normal] Khi app mở lại và đăng nhập, UI kiểm tra phiên pending và khởi động tiếp tục. Token hoặc mật khẩu không được lưu vào bản ghi phục hồi của phiên multipart. Bài thử force-stop xác nhận khả năng tiếp tục sau khi người dùng mở và đăng nhập lại, chưa xác nhận worker tự tải lên độc lập khi app chưa được mở lại. [12]
+P231 [Heading 2] 2.4 Backend điều khiển phiên và quản lý quota
+P232 [Heading 3] 2.4.1 Các bước trao đổi API
+P233 [Normal] Backend cấp quyền theo tài khoản và trạng thái phiên. Upload multipart và single PUT có API khởi tạo riêng nhưng cùng mục tiêu quản lý metadata, quota và xác nhận kết quả. Bảng sau mô tả các nhóm API cần thiết cho luồng được nghiên cứu. [8]
+P234 [Caption] Bảng 2.. Các nhóm API điều khiển tải lên
+P235 [Normal] URL có chữ ký chỉ cấp quyền truyền trong phạm vi được ký và có thời hạn. Phần dữ liệu không đi qua body của API backend. Môi trường thử dùng HTTP cục bộ; báo cáo không dùng các số đo này để khẳng định hệ thống đã được triển khai HTTPS hoặc bảo vệ dữ liệu production.
+P236 [Heading 3] 2.4.2 Quota, idempotency và dọn dẹp phiên
+P237 [Normal] Khi khởi tạo, backend giữ chỗ quota cho kích thước tệp khai báo. Sau khi hoàn tất, phần giữ chỗ chuyển thành dung lượng đã dùng; hủy hoặc hết hạn phải giải phóng đúng phần giữ chỗ. Trạng thái COMPLETING cần được đối soát khi kết quả thao tác lưu trữ chưa rõ, tránh vừa đánh dấu hủy vừa bỏ sót một object đã được tạo. [8], [14]
+P238 [Normal] Idempotency-Key được dùng cho những thao tác có thể gọi lại. Trong đường UI, createKey và completeKey của phiên multipart được giữ qua phục hồi. Điều này giảm nguy cơ một yêu cầu lặp tạo nhiều phiên hoặc ghi nhận nhiều lần cùng kết quả. Tính đúng đắn của quota và cleanup cần được kiểm thử riêng, không thể suy ra chỉ từ một lần upload thành công.
+P239 [Normal] Hệ thống có cơ chế cleanup/reconciliation cho phiên hết hạn và tác vụ bị bỏ dở. Cần phân biệt việc xóa pending ở Android với việc giải phóng tài nguyên lưu trữ: xóa bản ghi cục bộ không tự chứng minh server đã abort ngay. Đối với đánh giá độ ổn định, trạng thái cuối phải được kiểm tra ở cả client, metadata và MinIO.
+P240 [Heading 2] 2.5 Tổng kết chương 2
+P241 [Normal] Fluxio kết hợp bộ đệm streaming 64 KiB, multipart với kế hoạch vùng byte, tối đa bốn part đang truyền và đối soát trước khi tiếp tục. Backend quản lý quyền, quota và kết quả; MinIO tiếp nhận nội dung trực tiếp. Phân tích mã nguồn cũng chỉ ra các giới hạn cần được phản ánh trong thực nghiệm: nguồn phải truy cập được, phiên phải còn hiệu lực, tệp nguồn phải giữ nguyên và phục hồi sau force-stop hiện cần mở app, đăng nhập lại.
+P242 [Heading 1] CHƯƠNG 3: KẾT QUẢ THỰC NGHIỆM
+P243 [Heading 2] 3.1 Môi trường và dữ liệu kiểm thử
+P244 [Heading 3] 3.1.1 Thiết bị và phần mềm
+P245 [Normal] Các kết quả được thu trên Android Studio Emulator, backend chạy trên Windows, PostgreSQL và MinIO chạy trong Docker. Cấu hình được ghi nhận cho đợt 03/12 gồm CPU host Intel Core i5-1155G7, 4 lõi/8 luồng; emulator x86_64 có 4 lõi, RAM 4096 MiB và vm.heapSize 512 MiB. Thiết bị thử dùng Android API 37; dự án Android khai báo compileSdk/targetSdk 36, minSdk 26. API của thiết bị thử và SDK biên dịch là hai thông tin khác nhau. [8], [10]
+P246 [Caption] Bảng 3.. Môi trường ghi nhận và cách kết nối
+P247 [Normal] Đường truyền được ghi rõ cho từng bộ đo. Bộ 50 lượt ngày 30/11 đi tới MinIO qua ADB reverse. Bộ 3 GiB ngày 03/12 dùng đường Wi-Fi mặc định của emulator tới host. Đợt điều tra 500 MiB ngày 03/12 khảo sát riêng hai đường emulator NAT và ADB reverse. Không gộp các đường này thành một tập “Wi-Fi tốt”. [9]–[11]
+P248 [Heading 3] 3.1.2 Các bộ dữ liệu sử dụng
+P249 [Caption] Bảng 3.. Các bộ bằng chứng được phân tích riêng
+P250 [Normal] Đơn vị nhị phân được dùng thống nhất: 1 KiB = 1024 byte, 1 MiB = 1.048.576 byte, 1 GiB = 1.073.741.824 byte. Tệp 1.358.121.652 byte được gọi ngắn là 1,36 GB, tương đương khoảng 1,265 GiB; tệp 3 GiB có đúng 3.221.225.472 byte. Các tên tệp cũ chứa “mb” hoặc “3gb” không thay thế số byte thực tế.
+P251 [Normal] Tệp 3 GiB là dữ liệu tổng hợp toàn byte 0, tạo trực tiếp trong Android và được giữ nguyên cho các lượt so sánh. Đây không phải tệp tải hoàn tất từ trình duyệt. Với mỗi bộ, báo cáo giữ đúng nguồn và điều kiện ban đầu, thay vì coi mọi lần đo là cùng một nội dung hoặc cùng cấu hình mạng. [10]
+P252 [Heading 2] 3.2 Phương pháp đo và lựa chọn mẫu
+P253 [Heading 3] 3.2.1 Ghi chỉ số trong ứng dụng
+P254 [Normal] AppDiagnostics.recordUpload bắt đầu đồng hồ trước khi gọi luồng tải lên và kết thúc khi luồng trả về hoặc báo lỗi. Thời gian này bao gồm đọc metadata, các API điều khiển, truyền nội dung và xác nhận hoàn tất; không phải chỉ thời gian socket đang gửi. Logger ghi một dòng upload-performance.csv cho mỗi lượt, liên kết với trace bằng runId. [8]
+P255 [Normal] CPU time lấy chênh lệch Process.getElapsedCpuTime(), là thời gian CPU tích lũy của tiến trình tính theo mili giây. [7] Chỉ số approxCpuPercent trong log được tính bằng CPU time / thời gian toàn lượt × 100%. Nó có thể vượt 100% khi nhiều luồng chạy trên nhiều lõi; không được xem trực tiếp là phần trăm của toàn bộ CPU host hoặc năng lượng tiêu thụ.
+P256 [Normal] Java heap sử dụng được lấy từ Runtime.totalMemory() − Runtime.freeMemory(), lấy mẫu mỗi 100 ms và bổ sung mẫu đầu/cuối. Peak heap là mẫu lớn nhất quan sát được, có thể bỏ lỡ đỉnh ngắn hơn chu kỳ lấy mẫu. Đây là bộ nhớ managed được ghi nhận bởi logger, chưa bao gồm đầy đủ native heap hoặc tổng PSS/RSS. [8]
+P257 [Normal] Thông lượng payload được tính theo S × 8 / (T_ms × 1000), đơn vị Mbps, với S là số byte của tệp hoàn tất. uidTxBytes lấy chênh lệch bộ đếm UID và có thể gồm overhead cùng traffic khác của UID. Do đó, không được dùng riêng uidTxBytes để kết luận chính xác số byte dư do retry nếu chưa đối chiếu trace.
+P258 [Heading 3] 3.2.2 Chọn bộ 50 lượt có đối chứng
+P259 [Normal] Bộ so sánh chính gồm các dòng SUCCESS bắt đầu trong khoảng 09:27–10:03 ngày 30/11/2026, múi giờ Việt Nam. Tương ứng trong CSV lưu UTC là từ 02:27 tới trước 03:04. Loại runId 4edcfd30-ec74-4b16-b8b7-f61107d05352 vì chọn nhầm tệp 1,36 GB trong lượt dự kiến 500 MiB. Sau lọc, mỗi kích thước có đúng 5 lượt NORMAL và 5 lượt OPTIMIZED, tổng cộng 50 lượt. [9]
+P260 [Normal] Các chế độ được chạy theo cặp và có đảo thứ tự. Báo cáo trình bày trung vị cùng khoảng nhỏ nhất–lớn nhất khi cần xem dao động. Đây là thống kê mô tả của số mẫu nhỏ; không tính một p95 ổn định hoặc tuyên bố ý nghĩa thống kê từ năm mẫu. Quy tắc lọc và số mẫu được ghi để người đọc có thể kiểm tra lại.
+P261 [Normal] Bộ được chọn gồm các lượt thành công, không phải thống kê tỷ lệ hoàn tất trên toàn bộ những lần thao tác lịch sử. CSV còn chứa các lượt đo khác và những lần lỗi ngoài cửa sổ này. Chỉ xét 50 dòng đã lọc không đủ để tuyên bố ứng dụng có tỷ lệ thành công 100% trong mọi điều kiện.
+P262 [Heading 3] 3.2.3 Nguyên tắc so sánh các bộ bổ sung
+P263 [Normal] Các lượt 3 GiB được so trong cùng emulator, APK được ghi nhận, backend, tài liệu nguồn và đường mạng, nhưng NORMAL chạy muộn hơn hai lượt OPTIMIZED khoảng hai giờ. Chỉ có một mẫu NORMAL và hai mẫu OPTIMIZED, không làm nóng bổ sung. Kết quả được gọi là so sánh thăm dò, không thay thế bộ đo cân bằng. [10]
+P264 [Normal] Đợt 500 MiB tách nhóm trước và sau thay đổi đường kết nối. Sau khi tạo tunnel, có một lượt OPTIMIZED làm nóng bị loại, rồi bốn lượt đo theo thứ tự NORMAL–OPTIMIZED–OPTIMIZED–NORMAL. Mỗi chế độ có hai mẫu sau làm nóng; kết quả dùng trung bình. Việc thay đường truyền không thay mã Android hay APK đã cài trong đợt này. [11]
+P265 [Heading 2] 3.3 Kết quả trên năm kích thước tệp
+P266 [Heading 3] 3.3.1 Thời gian hoàn tất
+P267 [Caption] Bảng 3.. Thời gian hoàn tất ở năm kích thước; trung vị (min–max), giây
+P268 [Normal] Nguồn: tổng hợp lại từ 50 lượt đã lọc trong upload-performance.csv. Mỗi ô thời gian là trung vị (nhỏ nhất–lớn nhất). Cột giảm thời gian tính bằng (T_NORMAL − T_OPTIMIZED) / T_NORMAL × 100%; giá trị âm nghĩa là OPTIMIZED mất nhiều thời gian hơn. [9]
+P269 [Normal] Ở ba nhóm 10, 50 và 100 MiB, trung vị của OPTIMIZED lần lượt cao hơn khoảng 0,037; 0,155 và 0,180 giây. Trong nhóm 500 MiB, trung vị giảm từ 22,095 xuống 21,497 giây, tương đương khoảng 2,7%. Với tệp 1,36 GB, trung vị giảm từ 62,791 xuống 56,178 giây, tương đương 10,5%.
+P270 [Normal] Các khoảng thời gian giữa hai chế độ có chồng lấn. Do vậy, bộ đo cho thấy lợi ích rõ hơn ở tệp lớn nhất trong thiết lập đã thử, nhưng chưa đủ để khẳng định một ngưỡng kích thước tối ưu áp dụng cho mọi thiết bị. Chi phí tạo phiên, xin URL và hoàn tất là nguyên nhân có thể giải thích một phần đánh đổi ở tệp nhỏ; muốn định lượng đóng góp từng bước cần phân tích trace theo pha.
+P271 [Normal] Với tệp 1,36 GB, trung bình thời gian là 63,792 giây ở NORMAL và 56,929 giây ở OPTIMIZED, giảm khoảng 10,76%. Con số này dùng trung bình, còn 10,5% ở bảng dùng trung vị. Báo cáo giữ riêng hai cách tổng hợp để tránh dùng lẫn khi trình bày.
+P272 [Heading 3] 3.3.2 Chi phí CPU của tiến trình
+P273 [Caption] Bảng 3.. CPU time tiến trình; trung vị, giây
+P274 [Normal] Nguồn: cùng bộ 50 lượt; các giá trị là trung vị CPU time, không phải thời gian hoàn tất. [9]
+P275 [Normal] OPTIMIZED có trung vị CPU time cao hơn ở các nhóm 10–500 MiB, trong khi hai chế độ gần tương đương ở tệp 1,36 GB. Như vậy, không có bằng chứng trong bộ này rằng multipart luôn tiết kiệm CPU. Truyền đồng thời có thể rút ngắn thời gian người dùng chờ nhưng vẫn phát sinh công việc quản lý nhiều request, kết nối và kết quả part.
+P276 [Normal] Với 500 MiB, thời gian hoàn tất giảm khoảng 2,7% nhưng CPU time trung vị tăng từ 25,121 lên 27,409 giây. Đây là một đánh đổi quan sát được. Không quy đổi sự khác biệt này thành lượng pin tăng hoặc giảm, vì thí nghiệm không đo năng lượng và emulator không đại diện trực tiếp cho phần cứng điện thoại.
+P277 [Heading 3] 3.3.3 Peak Java heap và ý nghĩa đối với mục tiêu RAM
+P278 [Caption] Bảng 3.. Peak Java heap; trung vị, MiB
+P279 [Normal] Nguồn: trung vị của peakHeapBytes từng lượt, quy đổi sang MiB; không phải peak của một chuỗi đo đã ghép và không phải tổng RAM tiến trình. [9]
+P280 [Normal] Peak Java heap của OPTIMIZED cao hơn NORMAL ở cả năm nhóm trong bộ 50 lượt. Tuy nhiên, cả hai đều dùng streaming, nên dung lượng Java heap quan sát được nhỏ hơn nhiều kích thước nội dung tệp. Ví dụ ở tệp 1,36 GB, trung vị peak heap là khoảng 10,311 MiB cho NORMAL và 13,196 MiB cho OPTIMIZED.
+P281 [Normal] Kết quả phù hợp với việc multipart phải giữ thêm các cấu trúc quản lý và nhiều body hoạt động. Mục tiêu giảm bộ nhớ so với nạp toàn bộ tệp được hỗ trợ bởi cấu trúc streaming trong mã nguồn, nhưng bộ đối chứng hiện tại không đo lại một chế độ full-buffer cùng điều kiện. Do đó, không công bố phần trăm giảm RAM so với full-buffer, cũng không dùng chênh lệch giữa NORMAL và OPTIMIZED để chứng minh riêng hiệu quả của streaming.
+P282 [Heading 2] 3.4 Kiểm chứng tải tệp 3 GiB
+P283 [Heading 3] 3.4.1 Kết quả từng lượt
+P284 [Caption] Bảng 3.. Các lượt tải 3 GiB ngày 03/12/2026
+P285 [Normal] Nguồn: summary.json trong hai thư mục 20261203-3gb và 20261203-3gb-normal. Cả ba lượt có trạng thái SUCCESS, kích thước object đúng 3.221.225.472 byte và SHA-256 khớp tệp nguồn. Hai lượt OPTIMIZED đều có 96 part thành công, không ghi nhận lần thử part lỗi hoặc recovery wait. [10]
+P286 [Normal] SHA-256 đối chiếu của tệp 3 GiB được ghi ở Phụ lục B. Kiểm tra checksum và độ dài giúp xác nhận object lưu trữ khớp nguồn trong các lượt đã thử. Những kết quả này hỗ trợ khả năng xử lý một tệp lớn hơn nhiều bộ đệm đọc, nhưng chưa kiểm thử giới hạn 5 GiB hoặc mọi loại dữ liệu đầu vào.
+P287 [Heading 3] 3.4.2 So sánh thăm dò và giới hạn
+P288 [Normal] Thời gian trung bình của hai lượt OPTIMIZED là 668,215 giây, còn lượt NORMAL là 731,613 giây, chênh 63,399 giây. Theo cách tính giảm so với NORMAL, mức giảm quan sát được là khoảng 8,67%. Thông lượng trung bình tương ứng là 38,565 và 35,223 Mbps. [10]
+P289 [Normal] Peak Java heap trung bình của hai lượt OPTIMIZED là 13,838 MiB, trong khi NORMAL là 12,656 MiB. Như vậy, lợi ích về thời gian trong bộ nhỏ này đi cùng peak Java heap cao hơn. Không gọi 13,838 MiB là peak RAM toàn bộ ứng dụng và không suy ra mức tăng bộ nhớ theo tuyến tính từ duy nhất tệp 3 GiB.
+P290 [Normal] Do số mẫu không cân bằng, thời điểm chạy khác nhau, không làm nóng bổ sung và chưa cưỡng bức mất mạng, phép thử này chưa đánh giá resume cho tệp 3 GiB. Nó xác nhận hoàn tất và tính toàn vẹn trong các lượt mạng không bị cố ý làm gián đoạn, đồng thời cung cấp dữ liệu tham khảo về tài nguyên.
+P291 [Heading 2] 3.5 Ảnh hưởng của đường mạng trong emulator
+P292 [Heading 3] 3.5.1 So sánh NAT và ADB reverse với tệp 500 MiB
+P293 [Caption] Bảng 3.. Tệp 500 MiB trên hai đường truyền; giá trị trung bình
+P294 [Normal] Nguồn: 20261203-upload-investigation/summary.json. Các giá trị trong bảng là trung bình; nhóm NAT có một mẫu mỗi chế độ, nhóm ADB reverse có hai mẫu mỗi chế độ sau khi loại một lượt làm nóng. [11]
+P295 [Normal] Trên NAT, OPTIMIZED mất 126,486 giây so với 122,655 giây của NORMAL; không có lợi thế về thời gian trong hai mẫu này. Sau khi chuyển sang ADB reverse, hai giá trị trung bình là 11,638 và 12,629 giây; mức giảm quan sát được khoảng 7,85%. Đường truyền nhanh hơn giúp cả hai chế độ, nên không thể gán toàn bộ mức cải thiện NAT → tunnel cho multipart.
+P296 [Normal] Trace ghi nhận bốn kết nối multipart hoạt động đồng thời. Trong lượt NORMAL qua NAT, phần ghi socket mất khoảng 119,150 giây trong khi phần đọc nguồn khoảng 2,061 giây. Một bài kiểm tra TCP riêng cũng ghi thời gian 500 MiB qua NAT là 108,828 giây và qua tunnel là 8,719 giây, mỗi giá trị gồm độ trễ kết thúc netcat khoảng một giây. Các quan sát này củng cố nhận định đường truyền emulator là nút thắt trong đợt điều tra. [11]
+P297 [Heading 3] 3.5.2 Ý nghĩa khi đánh giá thuật toán
+P298 [Normal] Mở bốn worker không bảo đảm tốc độ gấp bốn nếu các kết nối đi qua cùng một đường truyền bị giới hạn. Ngược lại, thay đổi đường kết nối có thể làm kết quả khác đáng kể dù APK và mã Android không đổi. Vì vậy, cùng kích thước tệp là điều kiện cần nhưng chưa đủ; phải ghi cả endpoint, đường truyền và cấu hình chạy.
+P299 [Normal] ADB reverse phù hợp với kiểm tra throughput nội bộ giữa emulator và host. Traffic qua tunnel có thể không bị cắt khi chỉ tắt Wi-Fi trong emulator. Phép thử mô phỏng mất mạng bằng Wi-Fi phải chọn đường dữ liệu có thể bị gián đoạn thực sự và xác nhận byte dừng tăng; báo cáo không coi một lần tắt Wi-Fi mà tunnel vẫn chạy là thử nghiệm mất mạng thành công.
+P300 [Heading 2] 3.6 Khả năng phục hồi và tính đúng đắn
+P301 [Heading 3] 3.6.1 Upload sau force-stop và khi database hồi phục
+P302 [Normal] Bài thử upload 100 MiB ngày 29/11 sử dụng kế hoạch lịch sử 32 + 32 + 32 + 4 MiB. Sau khi trace ghi part 4 thành công, ứng dụng bị force-stop. Bản ghi cục bộ vẫn giữ uploadId, URI và kế hoạch; khi mở lại và đăng nhập, client dùng đúng uploadId, ghi nhận reconcile confirmed=1;missing=3, chỉ gửi part 1, 2, 3 rồi complete thành công. [12]
+P303 [Normal] Một bài thử khác tạm dừng PostgreSQL khoảng 80 giây trong khi dữ liệu phiên được giữ nguyên. Sau khi database hồi phục, trace ghi confirmed=4;missing=0 rồi complete_ok và SUCCESS. Request list_parts đang chờ đã trả lời sau khi database mở lại; bài thử không ép một request thất bại hoàn toàn và không đại diện cho tình huống backend host bị tắt hẳn. [12]
+P304 [Normal] Hai quan sát xác nhận việc dùng lại part máy chủ đã có trong những tình huống được mô tả. Chúng chưa đo chính xác tổng byte truyền lại, thời gian phục hồi trong mọi trường hợp hoặc khả năng phục hồi khi metadata phiên bị xóa. Phiên hết hạn, bị abort hoặc tài liệu nguồn bị thay đổi vẫn cần được xử lý như các điều kiện riêng.
+P305 [Heading 3] 3.6.2 Tải xuống tiếp tục bằng HTTP Range
+P306 [Normal] Chức năng download dùng HTTP Range từ độ dài tệp đích hiện có, có kiểm tra objectVersion và kích thước trước khi nối dữ liệu. Nếu nguồn đổi phiên bản hoặc kích thước, engine đặt lại tệp đích và tải từ byte 0. Chức năng này tiếp tục theo offset, không phải tải nhiều part đồng thời. [8], [13]
+P307 [Normal] Trong bài thử force-stop với tệp 100 MiB, đích đã có 64.501.463 byte trước khi ứng dụng bị dừng. Sau mở và đăng nhập lại, tệp tiếp tục tăng tới 104.857.600 byte; SHA-256 khớp nguồn. Trong bài thử mất mạng, tệp dừng ở 39.799.575 byte, giữ nguyên sau 7 giây quan sát và tiếp tục hoàn tất khi mạng trở lại; checksum cuối cũng khớp. [13]
+P308 [Normal] Đây là bằng chứng tính đúng đắn của hai lần phục hồi download. Không sử dụng chúng để công bố mức tiết kiệm thời gian hoặc lưu lượng vì các phép thử không đo đối chứng những chỉ số đó.
+P309 [Caption] Bảng 3.. Các quan sát phục hồi lịch sử
+P310 [Heading 3] 3.6.3 Vai trò của kiểm thử mức thành phần
+P311 [Normal] Kho mã có các bộ kiểm thử cho StreamingPutBody, ChunkPlanner, MultipartResumePlanner, MultipartUploadEngine, UploadRetryPolicy, OutageRetry, SinglePutUploadEngine và các engine download. Chúng giúp đối chiếu cơ chế giới hạn đọc, tính vùng byte, xác định part thiếu, phân loại lỗi và phục hồi. Danh sách tệp liên quan được nêu ở Phụ lục A. [8]
+P312 [Normal] Báo cáo không cộng số test giữa các đợt lịch sử thành một tổng mới, không công bố rằng toàn bộ test hiện tại vừa được chạy lại và không lấy unit test thay cho benchmark thiết bị. Kiểm thử logic, bằng chứng E2E và phép đo hiệu năng trả lời các câu hỏi khác nhau, cần được xem cùng nhau.
+P313 [Heading 2] 3.7 Giới hạn thực nghiệm và mức đáp ứng mục tiêu
+P314 [Caption] Bảng 3.. Đối chiếu mục tiêu với bằng chứng hiện có
+P315 [Normal] Các số đo hiện có chưa tách biệt đầy đủ tác động của streaming, chunking và mức đồng thời. Bộ chính so NORMAL streaming với OPTIMIZED streaming + multipart + tối đa bốn part; muốn quy lợi ích riêng cho song song cần thêm multipart concurrency=1 trong cùng điều kiện. Muốn định lượng lợi ích streaming cần một baseline full-buffer được đo có kiểm soát trên kích thước phù hợp, không suy diễn từ một phiên bản cũ khác môi trường.
+P316 [Normal] Các ngưỡng trong benchmark-protocol.md là mục tiêu nghiệm thu. Bằng chứng ở đây chưa hoàn tất toàn bộ ma trận B0–B4, nhiều kích thước part và concurrency, tải hệ thống nhiều người dùng hoặc các ngưỡng p95, byte dư, thời gian phục hồi. Vì vậy, không đánh dấu toàn bộ giao thức nghiệm thu là đạt chỉ dựa trên các bảng đã trình bày. [14]
+P317 [Normal] Giới hạn chung gồm thử trên emulator cùng host, số mẫu còn nhỏ, chưa đo điện thoại thật, pin, nhiệt độ hoặc mạng Internet tới máy chủ từ xa. Bộ 3 GiB dùng dữ liệu toàn byte 0; bộ 500 MiB là khảo sát đường truyền riêng. Peak heap lấy mẫu chưa phải tổng RAM, và các lượt thành công đã lọc chưa đủ xác định tỷ lệ lỗi tổng thể.
+P318 [Heading 2] 3.8 Tổng kết chương 3
+P319 [Normal] Bộ 50 lượt cho thấy lợi ích thời gian của OPTIMIZED rõ hơn ở tệp lớn nhất: trung vị giảm khoảng 10,5% với tệp 1,36 GB, trong khi các tệp 10–100 MiB chưa có lợi thế về thời gian. CPU time và peak Java heap không giảm đồng đều; peak Java heap của multipart cao hơn trong cả năm nhóm. Các lượt 3 GiB hoàn tất đúng độ dài và checksum; kết quả so sánh thời gian chỉ mang tính thăm dò.
+P320 [Normal] Bằng chứng phục hồi xác nhận giữ lại part đã hoàn tất sau force-stop và tiếp tục download đúng dữ liệu trong hai bài thử. Khảo sát NAT/ADB reverse cho thấy đường truyền có thể chi phối kết quả mạnh hơn thay đổi cách chia part. Đánh giá hiệu quả của giải pháp cần giữ các điều kiện này đi kèm con số, thay vì rút ra một tỷ lệ tối ưu chung cho mọi trường hợp.
+P321 [Heading 1] KẾT LUẬN
+P322 [Normal] Chuyên đề đã phân tích và áp dụng ba kỹ thuật Streaming, Chunking và xử lý bất đồng bộ vào bài toán tải lên tệp lớn trên Android thông qua Fluxio. Streaming với buffer 64 KiB tránh giữ toàn bộ nội dung tệp trong Java heap. Multipart tạo đơn vị xác nhận riêng cho từng vùng byte và cho phép đối soát phần còn thiếu. Coroutine kết hợp Semaphore giới hạn tối đa bốn part đang truyền, tổ chức công việc I/O ngoài luồng giao diện. [8]
+P323 [Normal] Kết quả thực nghiệm cho thấy cần đánh giá nhiều mặt của tối ưu. Trong bộ 50 lượt có đối chứng, OPTIMIZED rút ngắn trung vị thời gian khoảng 10,5% ở tệp 1,36 GB; các nhóm nhỏ hơn không có lợi thế nhất quán. CPU time không luôn thấp hơn và peak Java heap của multipart cao hơn NORMAL, vốn cũng đã dùng streaming. Do đó, không kết luận multipart luôn giảm RAM hoặc tăng tốc mọi tệp. [9]
+P324 [Normal] Ba lượt tải 3 GiB đều hoàn tất với kích thước và SHA-256 khớp nguồn; so sánh một lượt NORMAL với hai lượt OPTIMIZED ghi nhận giảm thời gian trung bình khoảng 8,67% trong điều kiện cụ thể. Các bài thử phục hồi cho thấy app có thể dùng lại part đã lưu sau khi mở và đăng nhập lại, đồng thời tải xuống tiếp tục đúng dữ liệu sau force-stop hoặc mất mạng. [10], [12], [13]
+P325 [Normal] Hướng phát triển tiếp theo là hoàn thiện luồng worker có trạng thái bền vững và xác thực phù hợp, bổ sung fingerprint tệp nguồn khi resume, khảo sát part size và mức đồng thời bằng các lượt đo cân bằng. Cần thử trên thiết bị thật, mạng tới máy chủ từ xa và đo thêm tổng RAM, byte truyền lại, thời gian phục hồi, pin khi điều kiện cho phép. Các bước này giúp xác định cấu hình phù hợp và kiểm chứng đầy đủ các mục tiêu nghiệm thu.
+P326 [Heading 1] TÀI LIỆU THAM KHẢO
+P327 [Meetio Reference] [1]	Android Developers, “Overview of memory management”. Truy cập 03/12/2026.
+https://developer.android.com/topic/performance/memory-overview
+P328 [Meetio Reference] [2]	Kotlin Documentation, “Coroutines basics”. Truy cập 03/12/2026.
+https://kotlinlang.org/docs/coroutines-basics.html
+P329 [Meetio Reference] [3]	Kotlin Documentation, “Coroutine context and dispatchers”. Truy cập 03/12/2026.
+https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html
+P330 [Meetio Reference] [4]	Amazon Web Services, “Uploading and copying objects using multipart upload in Amazon S3”. Truy cập 03/12/2026.
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html
+P331 [Meetio Reference] [5]	Android Developers, “Access documents and other files from shared storage”. Truy cập 03/12/2026.
+https://developer.android.com/training/data-storage/shared/documents-files
+P332 [Meetio Reference] [6]	Android Developers, “Task scheduling” (WorkManager). Truy cập 03/12/2026.
+https://developer.android.com/develop/background-work/background-tasks/persistent
+P333 [Meetio Reference] [7]	Android Developers, “Process.getElapsedCpuTime()”. Truy cập 03/12/2026.
+https://developer.android.com/reference/android/os/Process
+P334 [Meetio Reference] [8]	Nhóm 9, Fluxio: mã Android/backend trong working tree ngày 03/12/2026. Điểm triển khai và giới hạn phiên bản: Phụ lục A.
+P335 [Meetio Reference] [9]	Fluxio, 50 lượt benchmark, 30/11/2026: benchmark-logs/upload-performance.csv và upload-trace.csv. Quy tắc lọc: Phụ lục B.1.
+P336 [Meetio Reference] [10]	Fluxio, phép thử 3 GiB, 03/12/2026: summary.json và verified-results.csv trong benchmark-logs/20261203-3gb/ và 20261203-3gb-normal/.
+P337 [Meetio Reference] [11]	Fluxio, khảo sát 500 MiB, 03/12/2026: benchmark-logs/20261203-upload-investigation/summary.json. Hồ sơ bổ sung: Phụ lục B.3.
+P338 [Meetio Reference] [12]	Fluxio, “Kiểm thử tiếp tục multipart sau sự cố”, ngày 29/11/2026. docs/testing/results/2026-11-29-multipart-recovery.md.
+P339 [Meetio Reference] [13]	Fluxio, “Kiểm thử download tiếp tục sau gián đoạn”, ngày 29/11/2026. docs/testing/results/2026-11-29-resumable-download.md.
+P340 [Meetio Reference] [14]	Fluxio, OpenSpec optimize-transfer-performance: design.md, contracts/benchmark-protocol.md và state-machines.md. Đặc tả thiết kế và nghiệm thu.
+P341 [Heading 1] PHỤ LỤC
+P342 [Heading 2] A. Các tệp triển khai và kiểm thử đối chiếu
+P343 [Meetio Appendix Text] Các đường dẫn dưới đây tính từ thư mục gốc kho Fluxio. Mã nguồn được đối chiếu theo working tree ngày 03/12/2026; một số tệp có thay đổi chưa commit. Commit được ghi trong môi trường đợt 3 GiB là 2cfba3d5063a77019e95dc95ae3592198edf7793, không đại diện đầy đủ cho các thay đổi working tree hoặc mọi APK lịch sử.
+P344 [Meetio Appendix Text] Các điểm triển khai chính
+P345 [Meetio Appendix Text] Các tệp Android trong bảng nằm dưới app/src/main/java/com/example/fluxio/ của Fluxio-Android. Tệp kiểm thử nằm dưới app/src/test/java/com/example/fluxio/. Phần backend tương ứng nằm dưới fluxio/src/main/java/com/example/fluxio/transfer/.
+P346 [Meetio Appendix Text] Các bộ kiểm thử liên quan gồm StreamingPutBodyTest.kt, ChunkPlannerTest.kt, MultipartResumePlannerTest.kt, MultipartUploadEngineTest.kt, UploadRetryPolicyTest.kt, OutageRetryTest.kt và SinglePutUploadEngineTest.kt trong transfer/upload; ResumableDownloadEngineTest.kt và StreamingRangeDownloaderTest.kt trong transfer/download. Liệt kê này là chỉ dẫn đối chiếu mã, không phải biên bản chạy test mới.
+P347 [Heading 2] B. Dữ liệu gốc và quy tắc tổng hợp
+P348 [Heading 3] B.1 Bộ 50 lượt ngày 30/11/2026
+P349 [Meetio Appendix Text] Nguồn gốc: benchmark-logs/upload-performance.csv; trace cùng runId ở benchmark-logs/upload-trace.csv. Lọc status=SUCCESS và startedAt từ 2026-11-30T02:27:00Z tới trước 2026-11-30T03:04:00Z. Loại runId 4edcfd30-ec74-4b16-b8b7-f61107d05352. Kiểm tra kết quả có 50 dòng, năm kích thước, hai chế độ, mỗi nhóm n=5.
+P350 [Meetio Appendix Text] Với thời gian và CPU, lấy median của số mili giây rồi chia 1000 để trình bày giây. Với heap, lấy median của peakHeapBytes rồi chia 1.048.576. Không lấy giá trị heap từ dòng cuối làm peak cho cả nhóm. Thời gian nhỏ nhất–lớn nhất trong bảng được tính trên đúng năm dòng của mỗi nhóm, không bổ sung những lượt ngoài cửa sổ đo.
+P351 [Meetio Appendix Text] Tỷ lệ giảm thời gian = (T_NORMAL − T_OPTIMIZED) / T_NORMAL × 100%. Phải ghi rõ T là trung vị hay trung bình. Thông lượng mỗi lượt = S × 8 / (T_ms × 1000) Mbps. Trung bình của throughput từng lượt không nhất thiết bằng throughput tính từ trung bình thời gian; các bảng dùng đúng đại lượng mà chúng nêu.
+P352 [Heading 3] B.2 Các lượt 3 GiB ngày 03/12/2026
+P353 [Meetio Appendix Text] Nguồn: benchmark-logs/20261203-3gb/summary.json và verified-results.csv; nhóm NORMAL ở benchmark-logs/20261203-3gb-normal/summary.json và verified-results.csv. Kích thước nguồn: 3.221.225.472 byte. Hai lượt OPTIMIZED có 96 part 32 MiB, tối đa bốn part đồng thời.
+P354 [Meetio Appendix Text] SHA-256 nguồn và các object đã xác minh:
+P355 [Meetio Command] 305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97
+P356 [Meetio Appendix Text] Trung bình hai lượt OPTIMIZED là 668.214,5 ms. Tỷ lệ giảm thời gian so với NORMAL = (731.613 − 668.214,5) / 731.613 × 100% ≈ 8,67%. Đây là phép so sánh một mẫu với hai mẫu ở khác thời điểm. Một số object thử đã được dọn dẹp sau khi lưu log, checksum và metadata; đường dẫn dữ liệu trong báo cáo là hồ sơ phép đo, không cam kết object thử vẫn còn trên hệ lưu trữ.
+P357 [Heading 3] B.3 Khảo sát đường mạng và phục hồi
+P358 [Meetio Appendix Text] Khảo sát 500 MiB: benchmark-logs/20261203-upload-investigation/summary.json, verified-results.csv, run-catalog.csv và object-verification.json. Chỉ gộp những mẫu cùng profile và có includedInComparison=true. Nhóm adb-reverse-warmup không tham gia tính trung bình đối chứng.
+P359 [Meetio Appendix Text] Phục hồi upload: docs/testing/results/2026-11-29-multipart-recovery.md. UploadId của bài force-stop là 611490c1-90b8-4c21-bd99-c95443fe7da8; trace sau phục hồi ghi confirmed=1;missing=3. Phục hồi download: docs/testing/results/2026-11-29-resumable-download.md.
+P360 [Meetio Appendix Text] Tệp 100 MiB trong bài download có SHA-256 nguồn sau:
+P361 [Meetio Command] 20492a4d0d84f8beb1767f6616229f85d44c2827b64bdbfb260ee12fa1109e0e
+P362 [Heading 2] C. Hướng dẫn tái hiện và bổ sung phép đo
+P363 [Heading 3] C.1 Chuẩn bị môi trường
+P364 [Meetio Appendix Text] Từ thư mục gốc dự án trên Windows, khởi tạo hạ tầng bằng các script có sẵn. Các lệnh dưới đây là hướng dẫn tái hiện; chúng không phải mô tả những lệnh đã được chạy lại trong quá trình tổng hợp báo cáo.
+P365 [Meetio Command] .\scripts\e2e\start-e2e.ps1
+P366 [Meetio Command] .\scripts\e2e\verify-e2e.ps1
+P367 [Meetio Appendix Text] Đối với phép đo tốc độ nội bộ qua ADB reverse, chạy helper để tạo tunnel và khởi động backend trong cùng môi trường cấu hình:
+P368 [Meetio Command] .\scripts\e2e\enable-fast-emulator-uplink.ps1 -RunBackend
+P369 [Meetio Appendix Text] Ghi lại fingerprint môi trường: host, emulator/API, RAM/CPU, APK hash, backend revision, endpoint MinIO, đường truyền và thời điểm. Cần bảo đảm NORMAL và OPTIMIZED dùng cùng nguồn, tài khoản, hạ tầng và profile mạng. Không trộn NAT với ADB reverse trong một nhóm thống kê.
+P370 [Heading 3] C.2 Chạy và thu kết quả
+P371 [Meetio Appendix Text] Chọn tệp trong giao diện, chạy làm nóng và các lượt đo theo thiết kế đã ghi trước; đảo thứ tự NORMAL/OPTIMIZED và giữ lại cả trạng thái lỗi. Ghi số mẫu, cấu hình part và concurrency cho từng đợt. Sau upload thành công, kiểm tra kích thước object, checksum và metadata ngoài cửa sổ đo nếu mục tiêu chỉ là thời gian upload.
+P372 [Meetio Command] adb pull /sdcard/Android/data/com.example.fluxio/files/logs/ .\benchmark-logs\new-run\
+P373 [Meetio Appendix Text] Các log được ghi nối tiếp, vì vậy cần lưu mốc thời gian hoặc danh sách runId để chọn đúng đợt. Không loại mẫu chậm chỉ vì kết quả không phù hợp kỳ vọng. Nếu phải loại một mẫu do chọn nhầm tệp hoặc điều kiện sai thiết kế, ghi rõ runId và lý do trước khi tổng hợp.
+P374 [Heading 3] C.3 Thử mất mạng và đóng tiến trình
+P375 [Meetio Appendix Text] Với upload multipart, chờ trace xác nhận ít nhất một part đã hoàn tất, ghi uploadId rồi tạo gián đoạn có kiểm soát. Sau khi phục hồi, kiểm tra uploadId không đổi, đối soát đúng danh sách confirmed/missing, không gửi lại các part đã xác nhận và object cuối khớp nguồn. Muốn đo byte dư hoặc thời gian phục hồi, phải thêm đồng hồ và trace tương ứng; không suy ra các chỉ số này chỉ từ trạng thái SUCCESS.
+P376 [Meetio Appendix Text] Đối với force-stop, ghi nhận việc người dùng mở app và đăng nhập lại trước khi tiếp tục. Với thử mất mạng bằng tắt Wi-Fi, dùng đường mạng thực sự chịu tác động và xác nhận dữ liệu ngừng tăng. Nếu dùng ADB reverse, cần thiết kế cách cắt đường dữ liệu tunnel riêng; thao tác tắt Wi-Fi đơn lẻ có thể không tạo gián đoạn.
+P377 [Heading 2] D. Mô tả đăng ký và phạm vi thực hiện
+P378 [Meetio Appendix Text] Mô tả đề tài do nhóm cung cấp được giữ nguyên:
+P379 [Meetio Appendix Text] “Chuyên đề tập trung nghiên cứu và áp dụng các kỹ thuật Streaming, Chunking và xử lý bất đồng bộ để tối ưu quá trình tải lên tệp tin trong ứng dụng Android. Mục tiêu là giảm mức sử dụng RAM, đồng thời đảm bảo ứng dụng hoạt động ổn định khi xử lý tệp lớn hoặc kết nối mạng không ổn định.”
+P380 [Meetio Appendix Text] Phạm vi đã thể hiện trong mã và bằng chứng gồm: đọc tệp qua buffer cố định, multipart và đối soát part, giới hạn đồng thời bằng coroutine/Semaphore, lưu thông tin phiên phục hồi, đo upload ở nhiều kích thước và kiểm tra một số tình huống gián đoạn. Bộ đo lớn nhất được trình bày là 3 GiB; giới hạn thiết kế 5 GiB chưa có kết quả thực nghiệm tương ứng trong hồ sơ này.
+P381 [Meetio Appendix Text] “Giảm RAM” là mục tiêu thiết kế thông qua không giữ toàn bộ tệp trong bộ nhớ. Chỉ số đã ghi là Java heap lấy mẫu; chưa đo tổng RAM trên điện thoại thật và chưa có baseline full-buffer đồng điều kiện để công bố phần trăm tiết kiệm. NORMAL hiện cũng streaming, nên multipart không được mô tả là luôn dùng ít bộ nhớ hơn NORMAL.
+P382 [Meetio Appendix Text] “Hoạt động ổn định khi mạng không ổn định” được hỗ trợ bởi đối soát phiên và các bài phục hồi đã mô tả, không phải bảo đảm cho mọi sự cố. Cần phiên server và dữ liệu còn nguyên, quyền URI hợp lệ, nguồn không thay đổi; sau force-stop hiện cần mở lại và đăng nhập. Room/WorkManager là nền tảng có trong kho mã, còn đường UI được đo dùng SharedPreferences và coroutine. E2EE, download song song, đo pin và nghiệm thu toàn bộ benchmark protocol chưa thuộc kết quả xác nhận.
+TABLE 0
+[["Tệp", "Part size", "Số part", "Part cuối"], ["100 MiB", "25 MiB", "4", "25 MiB"], ["500 MiB", "32 MiB", "16", "20 MiB"], ["3 GiB", "32 MiB", "96", "32 MiB"]]
+TABLE 1
+[["Thao tác", "API", "Vai trò"], ["Tạo single upload", "POST /api/v1/single-uploads", "Cấp URL PUT và quản lý phiên NORMAL."], ["Hoàn tất single", "POST /api/v1/single-uploads/{id}/complete", "Xác nhận object và metadata."], ["Tạo multipart", "POST /api/v1/uploads", "Giữ chỗ quota và tạo phiên."], ["Xin URL part", "POST /api/v1/uploads/{id}/part-urls", "Cấp quyền gửi các part cần thiết."], ["Đối soát", "GET /api/v1/uploads/{id}/parts", "Lấy danh sách part máy chủ đã nhận."], ["Hoàn tất", "POST /api/v1/uploads/{id}/complete", "Chốt object và metadata."], ["Hủy phiên", "DELETE /api/v1/uploads/{id}", "Abort multipart và xử lý quota."]]
+TABLE 2
+[["Thành phần", "Thông tin"], ["Android thử nghiệm", "Emulator x86_64, API 37; 4 vCPU, 4096 MiB RAM; heap cấu hình 512 MiB (đợt 03/12)."], ["Host ghi nhận 03/12", "Windows 11; Intel Core i5-1155G7, 4 lõi/8 luồng."], ["Ứng dụng", "Kotlin, Jetpack Compose, coroutine, OkHttp; bản debug."], ["Backend và lưu trữ", "Java 21/Spring Boot 4 trên host; PostgreSQL và MinIO trong Docker."], ["API backend từ emulator", "http://10.0.2.2:8080/"], ["MinIO data plane", "NAT: 10.0.2.2:9000; ADB reverse: 127.0.0.1:9000 trong emulator."]]
+TABLE 3
+[["Bộ", "Dữ liệu", "Mẫu và điều kiện"], ["30/11: đối chứng", "10, 50, 100, 500 MiB và 1.358.121.652 byte", "5 lượt mỗi chế độ/mỗi kích thước; 50 lượt; ADB reverse."], ["03/12: tệp lớn", "3.221.225.472 byte (3 GiB)", "NORMAL n=1; OPTIMIZED n=2; Wi-Fi emulator mặc định."], ["03/12: đường mạng", "524.288.000 byte (500 MiB)", "NAT n=1 mỗi chế độ; ADB reverse n=2 mỗi chế độ sau làm nóng."], ["29/11: phục hồi", "104.857.600 byte (100 MiB)", "Các kịch bản force-stop, DB hồi phục và mất mạng; đánh giá chức năng."]]
+TABLE 4
+[["Tệp", "n", "NORMAL (s)", "OPTIMIZED (s)", "Giảm (%)"], ["10 MiB", "5", "1,474\n(1,306–1,966)", "1,511\n(1,412–1,689)", "-2,51"], ["50 MiB", "5", "3,037\n(2,933–3,586)", "3,192\n(3,010–3,394)", "-5,10"], ["100 MiB", "5", "5,325\n(4,933–5,643)", "5,505\n(4,585–6,145)", "-3,38"], ["500 MiB", "5", "22,095\n(21,497–22,625)", "21,497\n(18,565–23,586)", "2,71"], ["1,36 GB", "5", "62,791\n(57,526–70,490)", "56,178\n(51,485–63,762)", "10,53"]]
+TABLE 5
+[["Tệp", "n", "NORMAL (s)", "OPTIMIZED (s)"], ["10 MiB", "5", "1,252", "1,352"], ["50 MiB", "5", "3,041", "3,478"], ["100 MiB", "5", "5,792", "6,506"], ["500 MiB", "5", "25,121", "27,409"], ["1,36 GB", "5", "67,501", "67,314"]]
+TABLE 6
+[["Tệp", "n", "NORMAL (MiB)", "OPTIMIZED (MiB)"], ["10 MiB", "5", "7,318", "7,741"], ["50 MiB", "5", "7,253", "12,902"], ["100 MiB", "5", "7,389", "13,085"], ["500 MiB", "5", "8,436", "13,202"], ["1,36 GB", "5", "10,311", "13,196"]]
+TABLE 7
+[["Chế độ/lượt", "Thời gian (s)", "Mbps", "CPU (s)", "Peak heap (MiB)"], ["OPTIMIZED 1", "668,400", "38,554", "30,240", "13,689"], ["OPTIMIZED 2", "668,029", "38,576", "27,920", "13,986"], ["NORMAL 1", "731,613", "35,223", "55,377", "12,656"]]
+TABLE 8
+[["Đường/mode", "n", "Thời gian (s)", "Mbps", "CPU (s)"], ["NAT / NORMAL", "1", "122,655", "34,196", "8,148"], ["NAT / OPTIMIZED", "1", "126,486", "33,160", "4,757"], ["ADB / NORMAL", "2", "12,629", "332,260", "5,484"], ["ADB / OPTIMIZED", "2", "11,638", "360,451", "1,612"]]
+TABLE 9
+[["Kịch bản", "Quan sát", "Phạm vi xác nhận"], ["Upload sau force-stop", "Giữ uploadId; 1 part đã có, 3 part thiếu.", "Không gửi lại part 4; complete thành công."], ["PostgreSQL tạm dừng", "Dừng 80 s; sau hồi phục confirmed=4.", "Không thiếu part; complete thành công."], ["Download force-stop", "Tiếp từ 64.501.463 byte tới đủ 100 MiB.", "SHA-256 đầu ra khớp nguồn."], ["Download mất mạng", "Dừng ở 39.799.575 byte; tiếp khi mạng về.", "Đủ 100 MiB; SHA-256 khớp nguồn."]]
+TABLE 10
+[["Mục tiêu", "Bằng chứng", "Giới hạn"], ["Kiểm soát bộ nhớ", "Buffer 64 KiB; giới hạn body hoạt động; các bảng heap.", "Chưa đo tổng RAM; không có full-buffer đối chứng đồng điều kiện."], ["Xử lý tệp lớn", "Ba lượt 3 GiB đúng độ dài và checksum.", "Chưa thử 5 GiB, điện thoại thật hoặc nhiều loại nguồn."], ["Tiếp tục sau sự cố", "Đối soát part sau force-stop; các bài phục hồi lịch sử.", "Cần phiên/nguồn còn nguyên; phải mở app, đăng nhập lại."], ["Rút ngắn thời gian", "Trung vị giảm 10,5% ở 1,36 GB trong bộ chính.", "Không có lợi thế nhất quán ở tệp nhỏ; phụ thuộc đường truyền."], ["Cấu hình tối ưu", "Đã ghi nhận cấu hình tối đa 4 part đang truyền.", "Chưa hoàn tất ma trận part size × concurrency."]]
+TABLE 11
+[["Thành phần", "Tệp tương đối và nội dung"], ["Điều phối UI", "MainActivity.kt: chọn chế độ, Dispatchers.IO, giữ quyền URI và phục hồi khi đăng nhập."], ["Đường truyền được đo", "FluxioClient.kt: single/multipart, đối soát, SharedPreferences, request body và seek theo offset."], ["Streaming và kế hoạch", "transfer/upload/StreamingPutBody.kt; StreamingPartUploader.kt; ChunkPlanner.kt; MultipartResumePlanner.kt."], ["Thử lại và engine", "transfer/upload/OutageRetry.kt; UploadRetryPolicy.kt; MultipartUploadEngine.kt; SinglePutUploadEngine.kt."], ["Ghi chỉ số", "diagnostics/AppDiagnostics.kt; diagnostics/UploadTrace.kt."], ["Lưu trữ và lịch nền", "transfer/persistence/; transfer/work/TransferWork.kt."], ["Download", "transfer/download/ResumableDownloadEngine.kt; StreamingRangeDownloader.kt; SafDownloadStore.kt."], ["Backend", "application/UploadApplicationService.java; TransferConfiguration.java; api/; persistence/; storage/."]]

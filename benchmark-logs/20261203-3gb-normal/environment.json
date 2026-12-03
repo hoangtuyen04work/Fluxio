@@ -1,0 +1,22 @@
+﻿{
+    "recordedAt":  "2026-12-03T21:01:53.7573394+07:00",
+    "commit":  "2cfba3d5063a77019e95dc95ae3592198edf7793",
+    "workingTree":  [
+                        " M Fluxio-Android/.idea/misc.xml",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/FluxioClient.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/MainActivity.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/diagnostics/AppDiagnostics.kt",
+                        "?? benchmark-logs/20261203-3gb-normal/",
+                        "?? benchmark-logs/20261203-3gb/",
+                        "?? benchmark-logs/backend-3gb-20261203.log"
+                    ],
+    "file":  "fluxio-benchmark-3gib.bin",
+    "fileSizeBytes":  3221225472,
+    "mode":  "NORMAL",
+    "strategy":  "direct streaming single PUT",
+    "plannedRuns":  1,
+    "warmupRuns":  0,
+    "network":  "Same emulator default Wi-Fi path to 10.0.2.2:9000 as preceding multipart runs; no shaping or intentional interruption",
+    "comparison":  "benchmark-logs/20261203-3gb/summary.json",
+    "notes":  "Same installed APK; same backend; new login required after token expiry. Two preceding 3GiB test objects removed after preserving their verified results to free SSD and account quota."
+}

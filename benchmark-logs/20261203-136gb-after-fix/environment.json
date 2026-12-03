@@ -1,0 +1,13 @@
+﻿{
+    "recordedAt":  "2026-12-03T22:56:04.5617201+07:00",
+    "fileName":  "3dicons-png-dynamic-1.0.0.zip",
+    "fileSizeBytes":  1358121652,
+    "dataPath":  "ADB reverse emulator 127.0.0.1:9000 -\u003e host MinIO 127.0.0.1:9000",
+    "backend":  "http://10.0.2.2:8080/",
+    "plannedRuns":  [
+                        "NORMAL",
+                        "OPTIMIZED"
+                    ],
+    "warmupRuns":  0,
+    "notes":  "Same existing ZIP source used in historical 1.36GB measurements; one run per mode. Only archived NORMAL 3GiB object removed to free quota; its measurements and checksum retained."
+}

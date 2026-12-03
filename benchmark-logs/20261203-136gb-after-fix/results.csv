@@ -1,0 +1,3 @@
+﻿"startedAt","runId","mode","fileName","fileSizeBytes","durationMillis","throughputMbps","processCpuMillis","approxCpuPercent","heapStartBytes","heapEndBytes","peakHeapBytes","uidTxBytes","status","fileId","errorType","errorMessage"
+"2026-12-03T16:12:26.240688Z","bf4f6034-9307-4ddd-a8cf-45f2296e0b49","NORMAL","3dicons-png-dynamic-1.0.0.zip","1358121652","43275","251.068","26352","60.894","7194336","9303968","9303968","1359607390","SUCCESS","109dc43a-275f-4869-ba96-fc7676f1e754","",""
+"2026-12-03T16:13:25.821255Z","b412941e-c23b-461d-bff9-2aa1d39144ed","OPTIMIZED","3dicons-png-dynamic-1.0.0.zip","1358121652","37771","287.654","3303","8.745","6838896","11368352","13240192","1369803673","SUCCESS","cb930d38-2435-42cc-9ef8-396a129d692f","",""

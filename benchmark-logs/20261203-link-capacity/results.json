@@ -1,0 +1,216 @@
+﻿[
+    {
+        "connections":  1,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   524288000
+                               ],
+        "payloadSeconds":  10.192124700000932,
+        "socketLifetimeSeconds":  10.192896700000347,
+        "eofDelaySeconds":  0.0007719999994151294,
+        "payloadMbps":  411.52400735438573,
+        "sampleOrder":  1,
+        "hostCpuDuringSender":  [
+
+                                ]
+    },
+    {
+        "connections":  4,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   131072000,
+                                   131072000,
+                                   131072000,
+                                   131072000
+                               ],
+        "payloadSeconds":  8.612772200000109,
+        "socketLifetimeSeconds":  8.613431199999468,
+        "eofDelaySeconds":  0.0006589999993593665,
+        "payloadMbps":  486.9865245013617,
+        "sampleOrder":  2,
+        "hostCpuDuringSender":  [
+
+                                ]
+    },
+    {
+        "connections":  8,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000
+                               ],
+        "payloadSeconds":  8.214853000001312,
+        "socketLifetimeSeconds":  8.215095400000791,
+        "eofDelaySeconds":  0.0002423999994789483,
+        "payloadMbps":  510.5756609399255,
+        "sampleOrder":  3,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  31.668716607826592
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  163.30249217911029
+                                    }
+                                ]
+    },
+    {
+        "connections":  8,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000
+                               ],
+        "payloadSeconds":  8.256231299999854,
+        "socketLifetimeSeconds":  8.256582299998627,
+        "eofDelaySeconds":  0.0003509999987727497,
+        "payloadMbps":  508.0167751598813,
+        "sampleOrder":  4,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  27.159223120529617
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  170.73253519088095
+                                    }
+                                ]
+    },
+    {
+        "connections":  4,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   131072000,
+                                   131072000,
+                                   131072000,
+                                   131072000
+                               ],
+        "payloadSeconds":  8.1731065999993,
+        "socketLifetimeSeconds":  8.173393999999462,
+        "eofDelaySeconds":  0.0002874000001611421,
+        "payloadMbps":  513.1835671885594,
+        "sampleOrder":  5,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  32.2066539450232
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  164.54238521562593
+                                    }
+                                ]
+    },
+    {
+        "connections":  1,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   524288000
+                               ],
+        "payloadSeconds":  8.697147700000642,
+        "socketLifetimeSeconds":  8.697453800001313,
+        "eofDelaySeconds":  0.00030610000067099463,
+        "payloadMbps":  482.2620179256805,
+        "sampleOrder":  6,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  28.224271622867438
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  154.41799384689602
+                                    }
+                                ]
+    },
+    {
+        "connections":  4,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   131072000,
+                                   131072000,
+                                   131072000,
+                                   131072000
+                               ],
+        "payloadSeconds":  8.293750999999247,
+        "socketLifetimeSeconds":  8.29437279999911,
+        "eofDelaySeconds":  0.0006217999998625601,
+        "payloadMbps":  505.7185825810759,
+        "sampleOrder":  7,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  28.409911941952771
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  160.23326257870704
+                                    }
+                                ]
+    },
+    {
+        "connections":  1,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   524288000
+                               ],
+        "payloadSeconds":  8.518269500000315,
+        "socketLifetimeSeconds":  8.518555900000138,
+        "eofDelaySeconds":  0.00028639999982260633,
+        "payloadMbps":  492.38921121242345,
+        "sampleOrder":  8,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  30.22152685037743
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  153.57320627746944
+                                    }
+                                ]
+    },
+    {
+        "connections":  8,
+        "receivedBytes":  524288000,
+        "bytesPerConnection":  [
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000,
+                                   65536000
+                               ],
+        "payloadSeconds":  8.534077600001183,
+        "socketLifetimeSeconds":  8.534527200001321,
+        "eofDelaySeconds":  0.0004496000001381617,
+        "payloadMbps":  491.47713397865266,
+        "sampleOrder":  9,
+        "hostCpuDuringSender":  [
+                                    {
+                                        "process":  "adb",
+                                        "cpuPercentOfOneCore":  33.323072917710427
+                                    },
+                                    {
+                                        "process":  "qemu-system-x86_64",
+                                        "cpuPercentOfOneCore":  164.33238426917177
+                                    }
+                                ]
+    }
+]

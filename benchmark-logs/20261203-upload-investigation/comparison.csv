@@ -1,0 +1,5 @@
+﻿"profile","mode","count","meanDurationMillis","meanThroughputMbps","meanProcessCpuMillis","meanApproxCpuPercent","meanPeakHeapMiB"
+"emulator-nat","NORMAL","1","122655","34.196","8148","6.643","8.23402404785156"
+"emulator-nat","OPTIMIZED","1","126486","33.16","4757","3.761","12.896240234375"
+"adb-reverse","NORMAL","2","12629","332.26","5484","43.395","7.8392333984375"
+"adb-reverse","OPTIMIZED","2","11638","360.451","1612","13.8625","13.4157867431641"

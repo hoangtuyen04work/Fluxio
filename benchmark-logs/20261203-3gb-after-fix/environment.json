@@ -1,0 +1,32 @@
+﻿{
+    "recordedAt":  "2026-12-03T22:40:36.0651198+07:00",
+    "commit":  "2cfba3d5063a77019e95dc95ae3592198edf7793",
+    "workingTree":  [
+                        " M Fluxio-Android/.idea/misc.xml",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/FluxioClient.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/MainActivity.kt",
+                        " M Fluxio-Android/app/src/main/java/com/example/fluxio/diagnostics/AppDiagnostics.kt",
+                        " M README.md",
+                        " M scripts/e2e/enable-fast-emulator-uplink.ps1",
+                        "?? Meetio_Nhom_4_Bao_cao_Mang_va_Bao_mat_final.docx",
+                        "?? benchmark-logs/20261203-3gb-after-fix/",
+                        "?? benchmark-logs/20261203-3gb-normal/",
+                        "?? benchmark-logs/20261203-3gb/",
+                        "?? benchmark-logs/20261203-link-capacity/",
+                        "?? benchmark-logs/20261203-upload-investigation/",
+                        "?? benchmark-logs/backend-3gb-20261203.log",
+                        "?? docs/presentation/~$Fluxio-toi-uu-upload-Android.pptx",
+                        "?? docs/report/"
+                    ],
+    "fileName":  "fluxio-benchmark-3gib.bin",
+    "fileSizeBytes":  3221225472,
+    "sha256":  "305b66a59d15b252092fbda9d09711230c429f351897cbd430e7b55a35fd3b97",
+    "dataPath":  "ADB reverse emulator 127.0.0.1:9000 to host MinIO 127.0.0.1:9000",
+    "backend":  "http://10.0.2.2:8080/",
+    "plannedRuns":  [
+                        "NORMAL",
+                        "OPTIMIZED"
+                    ],
+    "warmupRuns":  0,
+    "notes":  "Same installed APK and source file as prior 3GiB measurements. One measured run per mode after transport fix. Cleanup removed seven verified historical test objects, keeping all raw metrics and checksums."
+}

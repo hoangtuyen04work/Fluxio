@@ -1,0 +1,5 @@
+﻿"sizeMiB","normalRun1Seconds","normalRun2Seconds","optimizedRun1Seconds","optimizedRun2Seconds","normalMeanSeconds","optimizedMeanSeconds","optimizedTimeSavedSeconds","optimizedDurationReductionPercent","normalMeanThroughputMbps","optimizedMeanThroughputMbps"
+"10","1.05","1.062","1.275","1.298","1.056","1.2865","-0.2305","-21.8276515151515","79.4405","65.21"
+"50","2.064","2.235","2.281","2.297","2.1495","2.289","-0.1395","-6.48988136775996","195.4385","183.2395"
+"100","3.679","3.518","4.261","3.599","3.5985","3.93","-0.331500000000001","-9.21217173822428","233.2305","214.9755"
+"500","16.758","14.725","14.759","14.915","15.7415","14.837","0.904499999999999","5.74595813613695","267.5645","282.7"

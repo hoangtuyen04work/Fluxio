@@ -1,0 +1,14 @@
+﻿{
+    "normalRuns":  1,
+    "optimizedRuns":  2,
+    "normalDurationMillis":  731613,
+    "optimizedMeanDurationMillis":  668214.5,
+    "normalExtraDurationMillis":  63398.5,
+    "normalExtraDurationPercent":  9.487746823811814918712479300,
+    "optimizedDurationReductionPercent":  8.665578659755909203362980150,
+    "normalThroughputMbps":  35.223,
+    "optimizedMeanThroughputMbps":  38.565,
+    "normalPeakHeapMiB":  12.655670166015625,
+    "optimizedMeanPeakHeapMiB":  13.837646484375,
+    "note":  "One NORMAL sample versus two earlier OPTIMIZED samples; exploratory comparison on the same emulator/APK/backend/file/network path, at different times. Not a general performance conclusion."
+}

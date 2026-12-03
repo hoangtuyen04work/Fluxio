@@ -1,0 +1,3 @@
+﻿"startedAt","runId","mode","fileName","fileSizeBytes","durationMillis","throughputMbps","processCpuMillis","approxCpuPercent","heapStartBytes","heapEndBytes","peakHeapBytes","uidTxBytes","status","fileId","errorType","errorMessage"
+"2026-12-03T12:27:33.841625Z","d7e313b5-1c33-47a6-884a-6f4209219db0","OPTIMIZED","fluxio-benchmark-3gib.bin","3221225472","668400","38.554","30240","4.524","6563584","8812464","14354176","3334690350","SUCCESS","98bcdd2c-8232-4c82-ad89-bc086541f362","",""
+"2026-12-03T12:40:03.176495Z","452f1067-72ec-4fed-aece-771df59e77e9","OPTIMIZED","fluxio-benchmark-3gib.bin","3221225472","668029","38.576","27920","4.179","6924032","11081600","14665472","3334675010","SUCCESS","ea85d4c3-78ec-4791-8616-68f757e24262","",""

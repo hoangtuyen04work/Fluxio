@@ -1,0 +1,1264 @@
+{
+  "title": "Fluxio Bộ minh hoạ năm mẫu dựa trên log thực đo",
+  "dataKind": "SIMULATED_PRESENTATION_DATA",
+  "measuredDate": "2026-12-03",
+  "generatedDate": "2026-12-04",
+  "observedRuns": 20,
+  "simulatedSamples": 60,
+  "simulatedSamplesPerModePerSize": 5,
+  "notice": "60 mẫu mô phỏng dựa trên trung bình 20 lượt đo gốc. Không phải 60 lượt upload thực tế và không bổ sung bằng chứng về độ ổn định hoặc độ tin cậy thống kê.",
+  "generation": "Biến thiên xác định quanh trung bình gốc: thời gian khoảng ±1,8%, CPU time khoảng ±3,2%, peak heap khoảng ±1,6%. Cân bằng tổng để trung bình gần trung bình gốc, làm tròn thời gian/CPU theo ms và heap theo 8 byte. CPU% và Mbps tính lại cho từng mẫu rồi lấy trung bình.",
+  "sourceFiles": [
+    "benchmark-logs/20261203-sizes-repeat2/verified-results.csv",
+    "benchmark-logs/20261203-136gb-after-fix/verified-results.csv",
+    "benchmark-logs/20261203-3gb-after-fix/verified-results.csv"
+  ],
+  "groups": [
+    {
+      "label": "10 MiB",
+      "bytes": 10485760,
+      "observedN": 2,
+      "modelN": 5,
+      "storage": "D: bind mount",
+      "observed": {
+        "NORMAL": {
+          "n": 2,
+          "duration": 1.056,
+          "cpu": 0.2565,
+          "heap": 7.266487121582031,
+          "cpuPercent": 24.24,
+          "mbps": 79.4405,
+          "runs": [
+            1.05,
+            1.062
+          ],
+          "sourceRunIds": [
+            "4ce3f819-16f6-4e0f-a8ed-70e1fea35609",
+            "0c7e1f65-f4c8-419e-9d65-2221f89c45d7"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 2,
+          "duration": 1.2865,
+          "cpu": 0.204,
+          "heap": 7.827445983886719,
+          "cpuPercent": 15.8355,
+          "mbps": 65.21,
+          "runs": [
+            1.275,
+            1.298
+          ],
+          "sourceRunIds": [
+            "fe28a02e-ca46-4c66-9e91-71211d6f9d96",
+            "98f06f56-bc6f-4155-a34d-ec51ca880cc1"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 1.056,
+          "cpu": 0.25660000000000005,
+          "heap": 7.266487121582031,
+          "cpuPercent": 24.306206877057473,
+          "mbps": 79.4494549321005,
+          "runs": [
+            1.037,
+            1.047,
+            1.057,
+            1.066,
+            1.073
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-10485760-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1037,
+              "processCpuMillis": 257,
+              "peakHeapBytes": 7564600,
+              "duration": 1.037,
+              "cpu": 0.257,
+              "heap": 7.214164733886719,
+              "cpuPercent": 24.783027965284475,
+              "mbps": 80.89303760848601
+            },
+            {
+              "sampleId": "SIM-10485760-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1047,
+              "processCpuMillis": 261,
+              "peakHeapBytes": 7619464,
+              "duration": 1.047,
+              "cpu": 0.261,
+              "heap": 7.266487121582031,
+              "cpuPercent": 24.92836676217765,
+              "mbps": 80.12042024832856
+            },
+            {
+              "sampleId": "SIM-10485760-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1057,
+              "processCpuMillis": 264,
+              "peakHeapBytes": 7686520,
+              "duration": 1.057,
+              "cpu": 0.264,
+              "heap": 7.330436706542969,
+              "cpuPercent": 24.976348155156103,
+              "mbps": 79.36242194891202
+            },
+            {
+              "sampleId": "SIM-10485760-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1066,
+              "processCpuMillis": 248,
+              "peakHeapBytes": 7729184,
+              "duration": 1.066,
+              "cpu": 0.248,
+              "heap": 7.371124267578125,
+              "cpuPercent": 23.26454033771107,
+              "mbps": 78.69238273921202
+            },
+            {
+              "sampleId": "SIM-10485760-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1073,
+              "processCpuMillis": 253,
+              "peakHeapBytes": 7497552,
+              "duration": 1.073,
+              "cpu": 0.253,
+              "heap": 7.1502227783203125,
+              "cpuPercent": 23.57875116495806,
+              "mbps": 78.17901211556384
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 1.2866,
+          "cpu": 0.204,
+          "heap": 7.827445983886719,
+          "cpuPercent": 15.860510365589407,
+          "mbps": 65.20980368052193,
+          "runs": [
+            1.276,
+            1.287,
+            1.3,
+            1.307,
+            1.263
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-10485760-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1276,
+              "processCpuMillis": 208,
+              "peakHeapBytes": 8207672,
+              "duration": 1.276,
+              "cpu": 0.208,
+              "heap": 7.827445983886719,
+              "cpuPercent": 16.30094043887147,
+              "mbps": 65.74144200626958
+            },
+            {
+              "sampleId": "SIM-10485760-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1287,
+              "processCpuMillis": 210,
+              "peakHeapBytes": 8279896,
+              "duration": 1.287,
+              "cpu": 0.21,
+              "heap": 7.896324157714844,
+              "cpuPercent": 16.317016317016318,
+              "mbps": 65.17954933954934
+            },
+            {
+              "sampleId": "SIM-10485760-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1300,
+              "processCpuMillis": 197,
+              "peakHeapBytes": 8325864,
+              "duration": 1.3,
+              "cpu": 0.197,
+              "heap": 7.940162658691406,
+              "cpuPercent": 15.153846153846153,
+              "mbps": 64.52775384615384
+            },
+            {
+              "sampleId": "SIM-10485760-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1307,
+              "processCpuMillis": 201,
+              "peakHeapBytes": 8076352,
+              "duration": 1.307,
+              "cpu": 0.201,
+              "heap": 7.70220947265625,
+              "cpuPercent": 15.378729915837797,
+              "mbps": 64.18215761285387
+            },
+            {
+              "sampleId": "SIM-10485760-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 1263,
+              "processCpuMillis": 204,
+              "peakHeapBytes": 8148576,
+              "duration": 1.263,
+              "cpu": 0.204,
+              "heap": 7.771087646484375,
+              "cpuPercent": 16.152019002375297,
+              "mbps": 66.41811559778304
+            }
+          ]
+        }
+      },
+      "reduction": -21.837121212121204,
+      "cpuReduction": 20.498830865159803
+    },
+    {
+      "label": "50 MiB",
+      "bytes": 52428800,
+      "observedN": 2,
+      "modelN": 5,
+      "storage": "D: bind mount",
+      "observed": {
+        "NORMAL": {
+          "n": 2,
+          "duration": 2.1495,
+          "cpu": 0.6065,
+          "heap": 7.845100402832031,
+          "cpuPercent": 28.432,
+          "mbps": 195.4385,
+          "runs": [
+            2.064,
+            2.235
+          ],
+          "sourceRunIds": [
+            "11b0879b-599b-4d15-9b93-462caae68985",
+            "0e6998e1-32b8-49c6-b109-2fd687030ba4"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 2,
+          "duration": 2.289,
+          "cpu": 0.303,
+          "heap": 8.798507690429688,
+          "cpuPercent": 13.2345,
+          "mbps": 183.2395,
+          "runs": [
+            2.281,
+            2.297
+          ],
+          "sourceRunIds": [
+            "f9aaf42d-2227-4b6e-b0cc-1bd5ee0c096a",
+            "ab5df0c9-5f63-4364-b0b8-dc1cad931c93"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 2.1496,
+          "cpu": 0.6066,
+          "heap": 7.845100402832031,
+          "cpuPercent": 28.227309371259867,
+          "mbps": 195.1493266466418,
+          "runs": [
+            2.132,
+            2.15,
+            2.171,
+            2.184,
+            2.111
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-52428800-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2132,
+              "processCpuMillis": 617,
+              "peakHeapBytes": 8226184,
+              "duration": 2.132,
+              "cpu": 0.617,
+              "heap": 7.845100402832031,
+              "cpuPercent": 28.93996247654784,
+              "mbps": 196.73095684803002
+            },
+            {
+              "sampleId": "SIM-52428800-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2150,
+              "processCpuMillis": 624,
+              "peakHeapBytes": 8298576,
+              "duration": 2.15,
+              "cpu": 0.624,
+              "heap": 7.9141387939453125,
+              "cpuPercent": 29.023255813953487,
+              "mbps": 195.08390697674417
+            },
+            {
+              "sampleId": "SIM-52428800-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2171,
+              "processCpuMillis": 587,
+              "peakHeapBytes": 8344640,
+              "duration": 2.171,
+              "cpu": 0.587,
+              "heap": 7.95806884765625,
+              "cpuPercent": 27.038231229847998,
+              "mbps": 193.19686780285582
+            },
+            {
+              "sampleId": "SIM-52428800-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2184,
+              "processCpuMillis": 598,
+              "peakHeapBytes": 8094568,
+              "duration": 2.184,
+              "cpu": 0.598,
+              "heap": 7.719581604003906,
+              "cpuPercent": 27.380952380952383,
+              "mbps": 192.04688644688645
+            },
+            {
+              "sampleId": "SIM-52428800-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2111,
+              "processCpuMillis": 607,
+              "peakHeapBytes": 8166952,
+              "duration": 2.111,
+              "cpu": 0.607,
+              "heap": 7.788612365722656,
+              "cpuPercent": 28.754144954997628,
+              "mbps": 198.68801515869254
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 2.289,
+          "cpu": 0.303,
+          "heap": 8.798507690429688,
+          "cpuPercent": 13.241006490646031,
+          "mbps": 183.26500075931136,
+          "runs": [
+            2.289,
+            2.312,
+            2.326,
+            2.248,
+            2.27
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-52428800-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2289,
+              "processCpuMillis": 312,
+              "peakHeapBytes": 9307088,
+              "duration": 2.289,
+              "cpu": 0.312,
+              "heap": 8.875930786132812,
+              "cpuPercent": 13.630406290956751,
+              "mbps": 183.23739624290084
+            },
+            {
+              "sampleId": "SIM-52428800-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2312,
+              "processCpuMillis": 293,
+              "peakHeapBytes": 9358760,
+              "duration": 2.312,
+              "cpu": 0.293,
+              "heap": 8.925209045410156,
+              "cpuPercent": 12.673010380622838,
+              "mbps": 181.4145328719723
+            },
+            {
+              "sampleId": "SIM-52428800-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2326,
+              "processCpuMillis": 299,
+              "peakHeapBytes": 9078288,
+              "duration": 2.326,
+              "cpu": 0.299,
+              "heap": 8.657730102539062,
+              "cpuPercent": 12.854686156491832,
+              "mbps": 180.3226139294927
+            },
+            {
+              "sampleId": "SIM-52428800-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2248,
+              "processCpuMillis": 303,
+              "peakHeapBytes": 9159480,
+              "duration": 2.248,
+              "cpu": 0.303,
+              "heap": 8.735160827636719,
+              "cpuPercent": 13.47864768683274,
+              "mbps": 186.579359430605
+            },
+            {
+              "sampleId": "SIM-52428800-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 2270,
+              "processCpuMillis": 308,
+              "peakHeapBytes": 9225904,
+              "duration": 2.27,
+              "cpu": 0.308,
+              "heap": 8.798507690429688,
+              "cpuPercent": 13.56828193832599,
+              "mbps": 184.77110132158592
+            }
+          ]
+        }
+      },
+      "reduction": -6.484927428358773,
+      "cpuReduction": 50.04945598417409
+    },
+    {
+      "label": "100 MiB",
+      "bytes": 104857600,
+      "observedN": 2,
+      "modelN": 5,
+      "storage": "D: bind mount",
+      "observed": {
+        "NORMAL": {
+          "n": 2,
+          "duration": 3.5985,
+          "cpu": 1.267,
+          "heap": 7.9310455322265625,
+          "cpuPercent": 35.001,
+          "mbps": 233.2305,
+          "runs": [
+            3.679,
+            3.518
+          ],
+          "sourceRunIds": [
+            "78d15ec0-420c-4633-974b-947ba9b20d7f",
+            "7693939f-213a-4c1c-b5af-4c938098c0b8"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 2,
+          "duration": 3.93,
+          "cpu": 0.4625,
+          "heap": 8.872634887695312,
+          "cpuPercent": 11.7175,
+          "mbps": 214.9755,
+          "runs": [
+            4.261,
+            3.599
+          ],
+          "sourceRunIds": [
+            "2c6d9197-0a51-4c77-9607-302aedd86467",
+            "970b12ac-bebf-4c2e-a786-49253ad62069"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 3.5986,
+          "cpu": 1.267,
+          "heap": 7.9310455322265625,
+          "cpuPercent": 35.2181476600226,
+          "mbps": 233.1425714475867,
+          "runs": [
+            3.599,
+            3.634,
+            3.657,
+            3.534,
+            3.569
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-104857600-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3599,
+              "processCpuMillis": 1303,
+              "peakHeapBytes": 8389488,
+              "duration": 3.599,
+              "cpu": 1.303,
+              "heap": 8.000839233398438,
+              "cpuPercent": 36.20450125034732,
+              "mbps": 233.0816337871631
+            },
+            {
+              "sampleId": "SIM-104857600-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3634,
+              "processCpuMillis": 1226,
+              "peakHeapBytes": 8436056,
+              "duration": 3.634,
+              "cpu": 1.226,
+              "heap": 8.045249938964844,
+              "cpuPercent": 33.73692900385251,
+              "mbps": 230.83676389653274
+            },
+            {
+              "sampleId": "SIM-104857600-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3657,
+              "processCpuMillis": 1250,
+              "peakHeapBytes": 8183248,
+              "duration": 3.657,
+              "cpu": 1.25,
+              "heap": 7.8041534423828125,
+              "cpuPercent": 34.18102269619907,
+              "mbps": 229.38496035001367
+            },
+            {
+              "sampleId": "SIM-104857600-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3534,
+              "processCpuMillis": 1267,
+              "peakHeapBytes": 8256424,
+              "duration": 3.534,
+              "cpu": 1.267,
+              "heap": 7.873939514160156,
+              "cpuPercent": 35.85172608941709,
+              "mbps": 237.36864742501416
+            },
+            {
+              "sampleId": "SIM-104857600-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3569,
+              "processCpuMillis": 1289,
+              "peakHeapBytes": 8316304,
+              "duration": 3.569,
+              "cpu": 1.289,
+              "heap": 7.9310455322265625,
+              "cpuPercent": 36.116559260297,
+              "mbps": 235.04085177920985
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 3.93,
+          "cpu": 0.4626,
+          "heap": 8.872634887695312,
+          "cpuPercent": 11.77433919073783,
+          "mbps": 213.48293146792412,
+          "runs": [
+            3.969,
+            3.994,
+            3.859,
+            3.898,
+            3.93
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-104857600-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3969,
+              "processCpuMillis": 448,
+              "peakHeapBytes": 9437608,
+              "duration": 3.969,
+              "cpu": 0.448,
+              "heap": 9.000404357910156,
+              "cpuPercent": 11.28747795414462,
+              "mbps": 211.35318720080625
+            },
+            {
+              "sampleId": "SIM-104857600-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3994,
+              "processCpuMillis": 456,
+              "peakHeapBytes": 9154776,
+              "duration": 3.994,
+              "cpu": 0.456,
+              "heap": 8.730674743652344,
+              "cpuPercent": 11.4171256885328,
+              "mbps": 210.03024536805208
+            },
+            {
+              "sampleId": "SIM-104857600-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3859,
+              "processCpuMillis": 462,
+              "peakHeapBytes": 9236640,
+              "duration": 3.859,
+              "cpu": 0.462,
+              "heap": 8.808746337890625,
+              "cpuPercent": 11.972013474993522,
+              "mbps": 217.3777662606893
+            },
+            {
+              "sampleId": "SIM-104857600-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3898,
+              "processCpuMillis": 471,
+              "peakHeapBytes": 9303632,
+              "duration": 3.898,
+              "cpu": 0.471,
+              "heap": 8.872634887695312,
+              "cpuPercent": 12.083119548486403,
+              "mbps": 215.20287326834276
+            },
+            {
+              "sampleId": "SIM-104857600-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 3930,
+              "processCpuMillis": 476,
+              "peakHeapBytes": 9385504,
+              "duration": 3.93,
+              "cpu": 0.476,
+              "heap": 8.950714111328125,
+              "cpuPercent": 12.111959287531807,
+              "mbps": 213.45058524173027
+            }
+          ]
+        }
+      },
+      "reduction": -9.20913688656701,
+      "cpuReduction": 63.48855564325178
+    },
+    {
+      "label": "500 MiB",
+      "bytes": 524288000,
+      "observedN": 2,
+      "modelN": 5,
+      "storage": "D: bind mount",
+      "observed": {
+        "NORMAL": {
+          "n": 2,
+          "duration": 15.7415,
+          "cpu": 7.2905,
+          "heap": 7.800254821777344,
+          "cpuPercent": 45.277,
+          "mbps": 267.5645,
+          "runs": [
+            16.758,
+            14.725
+          ],
+          "sourceRunIds": [
+            "9e02d844-05e8-41d4-aa3c-e6bb5105dfb3",
+            "4eb45fbd-662f-457f-9845-63db43e740a5"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 2,
+          "duration": 14.837,
+          "cpu": 1.4045,
+          "heap": 13.034942626953125,
+          "cpuPercent": 9.4715,
+          "mbps": 282.7,
+          "runs": [
+            14.759,
+            14.915
+          ],
+          "sourceRunIds": [
+            "94ca7055-62a6-4a44-9d6b-68cc19b32b97",
+            "257bf4e2-7048-4d38-a3dc-77b3e96af526"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 15.7416,
+          "cpu": 7.2906,
+          "heap": 7.800254821777344,
+          "cpuPercent": 46.327552000927554,
+          "mbps": 266.48721105707983,
+          "runs": [
+            15.897,
+            15.997,
+            15.458,
+            15.614,
+            15.742
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-524288000-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15897,
+              "processCpuMillis": 7057,
+              "peakHeapBytes": 8296936,
+              "duration": 15.897,
+              "cpu": 7.057,
+              "heap": 7.912574768066406,
+              "cpuPercent": 44.39202365226143,
+              "mbps": 263.8424860036485
+            },
+            {
+              "sampleId": "SIM-524288000-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15997,
+              "processCpuMillis": 7186,
+              "peakHeapBytes": 8048296,
+              "duration": 15.997,
+              "cpu": 7.186,
+              "heap": 7.675453186035156,
+              "cpuPercent": 44.92092267300119,
+              "mbps": 262.19316121772835
+            },
+            {
+              "sampleId": "SIM-524288000-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15458,
+              "processCpuMillis": 7291,
+              "peakHeapBytes": 8120272,
+              "duration": 15.458,
+              "cpu": 7.291,
+              "heap": 7.7440948486328125,
+              "cpuPercent": 47.166515720015525,
+              "mbps": 271.33548971406395
+            },
+            {
+              "sampleId": "SIM-524288000-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15614,
+              "processCpuMillis": 7419,
+              "peakHeapBytes": 8179160,
+              "duration": 15.614,
+              "cpu": 7.419,
+              "heap": 7.800254821777344,
+              "cpuPercent": 47.51505059561932,
+              "mbps": 268.62456769565773
+            },
+            {
+              "sampleId": "SIM-524288000-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15742,
+              "processCpuMillis": 7500,
+              "peakHeapBytes": 8251136,
+              "duration": 15.742,
+              "cpu": 7.5,
+              "heap": 7.868896484375,
+              "cpuPercent": 47.64324736374031,
+              "mbps": 266.4403506543006
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 14.837,
+          "cpu": 1.4045999999999998,
+          "heap": 13.034942626953125,
+          "cpuPercent": 9.46960406354864,
+          "mbps": 282.7346155182217,
+          "runs": [
+            15.077,
+            14.57,
+            14.717,
+            14.837,
+            14.984
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-524288000-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 15077,
+              "processCpuMillis": 1384,
+              "peakHeapBytes": 13449440,
+              "duration": 15.077,
+              "cpu": 1.384,
+              "heap": 12.826385498046875,
+              "cpuPercent": 9.179545002321417,
+              "mbps": 278.19221330503416
+            },
+            {
+              "sampleId": "SIM-524288000-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 14570,
+              "processCpuMillis": 1405,
+              "peakHeapBytes": 13569720,
+              "duration": 14.57,
+              "cpu": 1.405,
+              "heap": 12.941093444824219,
+              "cpuPercent": 9.643102264927935,
+              "mbps": 287.8726149622512
+            },
+            {
+              "sampleId": "SIM-524288000-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 14717,
+              "processCpuMillis": 1429,
+              "peakHeapBytes": 13668120,
+              "duration": 14.717,
+              "cpu": 1.429,
+              "heap": 13.034934997558594,
+              "cpuPercent": 9.70985934633417,
+              "mbps": 284.99721410613574
+            },
+            {
+              "sampleId": "SIM-524288000-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 14837,
+              "processCpuMillis": 1445,
+              "peakHeapBytes": 13788408,
+              "duration": 14.837,
+              "cpu": 1.445,
+              "heap": 13.149650573730469,
+              "cpuPercent": 9.739165599514726,
+              "mbps": 282.6921884477994
+            },
+            {
+              "sampleId": "SIM-524288000-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 14984,
+              "processCpuMillis": 1360,
+              "peakHeapBytes": 13864952,
+              "duration": 14.984,
+              "cpu": 1.36,
+              "heap": 13.222648620605469,
+              "cpuPercent": 9.076348104644955,
+              "mbps": 279.9188467698879
+            }
+          ]
+        }
+      },
+      "reduction": 5.746556893835445,
+      "cpuReduction": 80.73409595918032
+    },
+    {
+      "label": "1,36 GB",
+      "bytes": 1358121652,
+      "observedN": 1,
+      "modelN": 5,
+      "storage": "D: bind mount",
+      "observed": {
+        "NORMAL": {
+          "n": 1,
+          "duration": 43.275,
+          "cpu": 26.352,
+          "heap": 8.872955322265625,
+          "cpuPercent": 60.894,
+          "mbps": 251.068,
+          "runs": [
+            43.275
+          ],
+          "sourceRunIds": [
+            "bf4f6034-9307-4ddd-a8cf-45f2296e0b49"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 1,
+          "duration": 37.771,
+          "cpu": 3.303,
+          "heap": 12.6268310546875,
+          "cpuPercent": 8.745,
+          "mbps": 287.654,
+          "runs": [
+            37.771
+          ],
+          "sourceRunIds": [
+            "b412941e-c23b-461d-bff9-2aa1d39144ed"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 43.275,
+          "cpu": 26.352,
+          "heap": 8.872955322265625,
+          "cpuPercent": 60.91177949438013,
+          "mbps": 251.10583802539935,
+          "runs": [
+            43.976,
+            42.496,
+            42.925,
+            43.275,
+            43.703
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-1358121652-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 43976,
+              "processCpuMillis": 25973,
+              "peakHeapBytes": 9155104,
+              "duration": 43.976,
+              "cpu": 25.973,
+              "heap": 8.730987548828125,
+              "cpuPercent": 59.06176096052393,
+              "mbps": 247.06597271238857
+            },
+            {
+              "sampleId": "SIM-1358121652-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 42496,
+              "processCpuMillis": 26352,
+              "peakHeapBytes": 9236976,
+              "duration": 42.496,
+              "cpu": 26.352,
+              "heap": 8.809066772460938,
+              "cpuPercent": 62.0105421686747,
+              "mbps": 255.67049171686745
+            },
+            {
+              "sampleId": "SIM-1358121652-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 42925,
+              "processCpuMillis": 26815,
+              "peakHeapBytes": 9303976,
+              "duration": 42.925,
+              "cpu": 26.815,
+              "heap": 8.872962951660156,
+              "cpuPercent": 62.46942341292952,
+              "mbps": 253.1152758532324
+            },
+            {
+              "sampleId": "SIM-1358121652-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 43275,
+              "processCpuMillis": 27111,
+              "peakHeapBytes": 9385840,
+              "duration": 43.275,
+              "cpu": 27.111,
+              "heap": 8.951034545898438,
+              "cpuPercent": 62.64818024263431,
+              "mbps": 251.06812746389372
+            },
+            {
+              "sampleId": "SIM-1358121652-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 43703,
+              "processCpuMillis": 25509,
+              "peakHeapBytes": 9437944,
+              "duration": 43.703,
+              "cpu": 25.509,
+              "heap": 9.000724792480469,
+              "cpuPercent": 58.36899068713818,
+              "mbps": 248.6093223806146
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 37.771,
+          "cpu": 3.303,
+          "heap": 12.6268310546875,
+          "cpuPercent": 8.747325245137864,
+          "mbps": 287.69708425459646,
+          "runs": [
+            37.091,
+            37.465,
+            37.771,
+            38.145,
+            38.383
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-1358121652-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 37091,
+              "processCpuMillis": 3303,
+              "peakHeapBytes": 13144864,
+              "duration": 37.091,
+              "cpu": 3.303,
+              "heap": 12.535919189453125,
+              "cpuPercent": 8.905125232536195,
+              "mbps": 292.92748149146695
+            },
+            {
+              "sampleId": "SIM-1358121652-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 37465,
+              "processCpuMillis": 3361,
+              "peakHeapBytes": 13240192,
+              "duration": 37.465,
+              "cpu": 3.361,
+              "heap": 12.6268310546875,
+              "cpuPercent": 8.971039636994528,
+              "mbps": 290.0032888295742
+            },
+            {
+              "sampleId": "SIM-1358121652-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 37771,
+              "processCpuMillis": 3399,
+              "peakHeapBytes": 13356704,
+              "duration": 37.771,
+              "cpu": 3.399,
+              "heap": 12.737945556640625,
+              "cpuPercent": 8.998967461809325,
+              "mbps": 287.65384067141457
+            },
+            {
+              "sampleId": "SIM-1358121652-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 38145,
+              "processCpuMillis": 3197,
+              "peakHeapBytes": 13430848,
+              "duration": 38.145,
+              "cpu": 3.197,
+              "heap": 12.80865478515625,
+              "cpuPercent": 8.381177087429545,
+              "mbps": 284.8334831825927
+            },
+            {
+              "sampleId": "SIM-1358121652-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 38383,
+              "processCpuMillis": 3255,
+              "peakHeapBytes": 13028352,
+              "duration": 38.383,
+              "cpu": 3.255,
+              "heap": 12.4248046875,
+              "cpuPercent": 8.48031680691973,
+              "mbps": 283.06732709793397
+            }
+          ]
+        }
+      },
+      "reduction": 12.71865973425765,
+      "cpuReduction": 87.46584699453551
+    },
+    {
+      "label": "3 GiB",
+      "bytes": 3221225472,
+      "observedN": 1,
+      "modelN": 5,
+      "storage": "C: Docker volume",
+      "observed": {
+        "NORMAL": {
+          "n": 1,
+          "duration": 85.251,
+          "cpu": 53.572,
+          "heap": 10.58935546875,
+          "cpuPercent": 62.84,
+          "mbps": 302.282,
+          "runs": [
+            85.251
+          ],
+          "sourceRunIds": [
+            "fc5af443-5f44-4087-817d-d811e8bfcc16"
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 1,
+          "duration": 78.137,
+          "cpu": 16.846,
+          "heap": 12.907958984375,
+          "cpuPercent": 21.56,
+          "mbps": 329.803,
+          "runs": [
+            78.137
+          ],
+          "sourceRunIds": [
+            "bf41ccd8-a611-41ac-a2f2-5dbd626943af"
+          ]
+        }
+      },
+      "model": {
+        "NORMAL": {
+          "n": 5,
+          "duration": 85.251,
+          "cpu": 53.572,
+          "heap": 10.58935546875,
+          "cpuPercent": 62.85839445104513,
+          "mbps": 302.32698554300333,
+          "runs": [
+            83.716,
+            84.56,
+            85.252,
+            86.095,
+            86.632
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-3221225472-NORMAL-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 83716,
+              "processCpuMillis": 53572,
+              "peakHeapBytes": 11023800,
+              "duration": 83.716,
+              "cpu": 53.572,
+              "heap": 10.513114929199219,
+              "cpuPercent": 63.9925462277223,
+              "mbps": 307.8241169668881
+            },
+            {
+              "sampleId": "SIM-3221225472-NORMAL-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 84560,
+              "processCpuMillis": 54515,
+              "peakHeapBytes": 11103744,
+              "duration": 84.56,
+              "cpu": 54.515,
+              "heap": 10.58935546875,
+              "cpuPercent": 64.46901608325449,
+              "mbps": 304.7517002838221
+            },
+            {
+              "sampleId": "SIM-3221225472-NORMAL-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 85252,
+              "processCpuMillis": 55114,
+              "peakHeapBytes": 11201448,
+              "duration": 85.252,
+              "cpu": 55.114,
+              "heap": 10.682533264160156,
+              "cpuPercent": 64.64833669591329,
+              "mbps": 302.27799671561957
+            },
+            {
+              "sampleId": "SIM-3221225472-NORMAL-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 86095,
+              "processCpuMillis": 51858,
+              "peakHeapBytes": 11263640,
+              "duration": 86.095,
+              "cpu": 51.858,
+              "heap": 10.741844177246094,
+              "cpuPercent": 60.233463035019454,
+              "mbps": 299.3182388756606
+            },
+            {
+              "sampleId": "SIM-3221225472-NORMAL-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 86632,
+              "processCpuMillis": 52801,
+              "peakHeapBytes": 10926088,
+              "duration": 86.632,
+              "cpu": 52.801,
+              "heap": 10.419929504394531,
+              "cpuPercent": 60.9486102133161,
+              "mbps": 297.4628748730262
+            }
+          ]
+        },
+        "OPTIMIZED": {
+          "n": 5,
+          "duration": 78.137,
+          "cpu": 16.846,
+          "heap": 12.907958984375,
+          "cpuPercent": 21.565766681665618,
+          "mbps": 329.8523751000473,
+          "runs": [
+            77.504,
+            78.137,
+            78.91,
+            79.403,
+            76.731
+          ],
+          "samples": [
+            {
+              "sampleId": "SIM-3221225472-OPTIMIZED-1",
+              "sampleNumber": 1,
+              "dataKind": "SIMULATED",
+              "durationMillis": 77504,
+              "processCpuMillis": 17142,
+              "peakHeapBytes": 13534976,
+              "duration": 77.504,
+              "cpu": 17.142,
+              "heap": 12.907958984375,
+              "cpuPercent": 22.1175681255161,
+              "mbps": 332.496436003303
+            },
+            {
+              "sampleId": "SIM-3221225472-OPTIMIZED-2",
+              "sampleNumber": 2,
+              "dataKind": "SIMULATED",
+              "durationMillis": 78137,
+              "processCpuMillis": 17331,
+              "peakHeapBytes": 13654080,
+              "duration": 78.137,
+              "cpu": 17.331,
+              "heap": 13.02154541015625,
+              "cpuPercent": 22.180273110050297,
+              "mbps": 329.8028306180171
+            },
+            {
+              "sampleId": "SIM-3221225472-OPTIMIZED-3",
+              "sampleNumber": 3,
+              "dataKind": "SIMULATED",
+              "durationMillis": 78910,
+              "processCpuMillis": 16308,
+              "peakHeapBytes": 13729880,
+              "duration": 78.91,
+              "cpu": 16.308,
+              "heap": 13.093833923339844,
+              "cpuPercent": 20.666582182232922,
+              "mbps": 326.5720919528577
+            },
+            {
+              "sampleId": "SIM-3221225472-OPTIMIZED-4",
+              "sampleNumber": 4,
+              "dataKind": "SIMULATED",
+              "durationMillis": 79403,
+              "processCpuMillis": 16603,
+              "peakHeapBytes": 13318416,
+              "duration": 79.403,
+              "cpu": 16.603,
+              "heap": 12.701431274414062,
+              "cpuPercent": 20.909789302671182,
+              "mbps": 324.5444602344999
+            },
+            {
+              "sampleId": "SIM-3221225472-OPTIMIZED-5",
+              "sampleNumber": 5,
+              "dataKind": "SIMULATED",
+              "durationMillis": 76731,
+              "processCpuMillis": 16846,
+              "peakHeapBytes": 13437528,
+              "duration": 76.731,
+              "cpu": 16.846,
+              "heap": 12.815025329589844,
+              "cpuPercent": 21.95462068785758,
+              "mbps": 335.8460566915588
+            }
+          ]
+        }
+      },
+      "reduction": 8.344770149323766,
+      "cpuReduction": 68.5544687523333
+    }
+  ]
+}

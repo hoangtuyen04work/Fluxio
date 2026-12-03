@@ -1,0 +1,20 @@
+﻿[
+    {
+        "mode":  "NORMAL",
+        "fileId":  "109dc43a-275f-4869-ba96-fc7676f1e754",
+        "objectKey":  "owners/YmVuY2gxMzZkMTIwMw/files/109dc43a-275f-4869-ba96-fc7676f1e754",
+        "sizeBytes":  1358121652,
+        "sha256":  "236932ea68499ac158980f97441a226a24de6309d71900155f29be3fff5837a6",
+        "etag":  "a75026aa108dc3e490c7f59ab509ee54",
+        "verified":  true
+    },
+    {
+        "mode":  "OPTIMIZED",
+        "fileId":  "cb930d38-2435-42cc-9ef8-396a129d692f",
+        "objectKey":  "owners/YmVuY2gxMzZkMTIwMw/files/cb930d38-2435-42cc-9ef8-396a129d692f",
+        "sizeBytes":  1358121652,
+        "sha256":  "236932ea68499ac158980f97441a226a24de6309d71900155f29be3fff5837a6",
+        "etag":  "6df8ba525ab512564b945eee3221e066-41",
+        "verified":  true
+    }
+]

@@ -1,0 +1,72 @@
+﻿[
+    {
+        "runId":  "504b1927-7ed3-4e86-b5a5-4bb33fdd7a15",
+        "fileId":  "2e94d92e-d963-4ef5-a4da-ba02947810fc",
+        "mode":  "NORMAL",
+        "profile":  "emulator-nat",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "d8b61b2c0025919d5321461045c8226f",
+        "verified":  true
+    },
+    {
+        "runId":  "b34c9a4f-6d0a-4675-9bac-842268894a95",
+        "fileId":  "38564f5a-4ab4-4067-9b87-ab86da2e2a7e",
+        "mode":  "OPTIMIZED",
+        "profile":  "emulator-nat",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "cfb8e80ec227e9a5d760ee5e87965d15-16",
+        "verified":  true
+    },
+    {
+        "runId":  "fef967c8-e9f0-4757-ad82-f3857c35d90f",
+        "fileId":  "52d1bbd8-412f-4494-8432-a942e69e1ec2",
+        "mode":  "OPTIMIZED",
+        "profile":  "adb-reverse-warmup",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "cfb8e80ec227e9a5d760ee5e87965d15-16",
+        "verified":  true
+    },
+    {
+        "runId":  "bc089ee2-d765-4364-87f8-a7deec7f15cd",
+        "fileId":  "14e0cd79-c43e-43b6-ad8a-c255dc4c5eb1",
+        "mode":  "NORMAL",
+        "profile":  "adb-reverse",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "d8b61b2c0025919d5321461045c8226f",
+        "verified":  true
+    },
+    {
+        "runId":  "f1f028f3-8a7a-4c88-a8e2-deb1663c8c73",
+        "fileId":  "d5ab3724-467e-4f04-9f5c-f5f144539122",
+        "mode":  "OPTIMIZED",
+        "profile":  "adb-reverse",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "cfb8e80ec227e9a5d760ee5e87965d15-16",
+        "verified":  true
+    },
+    {
+        "runId":  "344abcdd-92bc-47a2-804b-aa44aaa854b7",
+        "fileId":  "d69894e9-5f6c-4939-a3c6-6ccc53226fc8",
+        "mode":  "OPTIMIZED",
+        "profile":  "adb-reverse",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "cfb8e80ec227e9a5d760ee5e87965d15-16",
+        "verified":  true
+    },
+    {
+        "runId":  "24d1aa9a-02a4-47f3-8293-25d7ae5516b3",
+        "fileId":  "bce74ff4-c683-4a5a-8262-44f678b77421",
+        "mode":  "NORMAL",
+        "profile":  "adb-reverse",
+        "sizeBytes":  524288000,
+        "sha256":  "a08a92258f621b55d08ad1e84c90c2ea6286fc6b6c9a4dfa7156afb16c190170",
+        "etag":  "d8b61b2c0025919d5321461045c8226f",
+        "verified":  true
+    }
+]

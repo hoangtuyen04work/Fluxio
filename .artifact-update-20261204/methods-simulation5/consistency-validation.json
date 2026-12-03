@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "observedRuns": 20,
+  "simulatedSamples": 60,
+  "samplesPerModePerSize": 5,
+  "newUploadsRun": 0,
+  "slideCount": 22,
+  "methodSlides": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "firstResultSlide": 14,
+  "allMetricsConsistentAcrossReportSlidesAndScript": true,
+  "simulatedSamplesExplicitlyLabeled": true,
+  "originalMeasuredBaselineRetained": true,
+  "sourceCoverImagePreserved": true
+}

@@ -1,0 +1,18 @@
+﻿[
+    {
+        "process":  "adb",
+        "processId":  24008,
+        "cpuPercentOfOneCore":  0,
+        "sampleSeconds":  2.0833293999999998,
+        "timestamp":  "2026-12-03T22:05:05.8387371+07:00",
+        "phase":  "idle-after-first-probe"
+    },
+    {
+        "process":  "qemu-system-x86_64",
+        "processId":  26036,
+        "cpuPercentOfOneCore":  24.592603403401682,
+        "sampleSeconds":  2.0966693,
+        "timestamp":  "2026-12-03T22:05:05.8514375+07:00",
+        "phase":  "idle-after-first-probe"
+    }
+]

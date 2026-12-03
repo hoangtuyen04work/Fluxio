@@ -113,6 +113,16 @@ $env:SPRING_PROFILES_ACTIVE = "e2e"
 mvn spring-boot:run
 ```
 
+Để đo throughput local trên Android Emulator, có thể dùng ADB reverse để giảm ảnh hưởng của đường mạng ảo `10.0.2.2`. Khi chưa có backend chạy, khởi động bằng lệnh sau từ thư mục gốc dự án:
+
+```powershell
+.\scripts\e2e\enable-fast-emulator-uplink.ps1 -RunBackend
+```
+
+Lệnh này tạo tunnel MinIO, đặt public endpoint ký URL thành `http://127.0.0.1:9000`, rồi chạy backend với profile `e2e` trong cùng tiến trình PowerShell. App vẫn đăng nhập qua `http://10.0.2.2:8080/`. Có thể đổi cổng bằng `-BackendPort` và `-MinioPort`; nếu chỉ gọi script không có `-RunBackend`, cần chạy Maven trong cùng cửa sổ PowerShell để giữ các biến môi trường.
+
+Ghi rõ đường truyền khi lưu kết quả benchmark. ADB reverse phục vụ đo local; traffic đi qua tunnel ADB có thể tiếp tục khi Wi-Fi emulator bị tắt, nên phép thử mất mạng bằng cách tắt Wi-Fi phải dùng đường mạng emulator thay vì tunnel này. Số luồng multipart không nhân băng thông tổng: so sánh hai chế độ trên cùng đường truyền và cùng file.
+
 | Dịch vụ | Địa chỉ/thông tin |
 |---|---|
 | Backend từ Android Emulator | `http://10.0.2.2:8080/` |

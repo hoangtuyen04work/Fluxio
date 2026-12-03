@@ -1,0 +1,8 @@
+﻿"runId","mode","profile","startedAt"
+"504b1927-7ed3-4e86-b5a5-4bb33fdd7a15","NORMAL","emulator-nat","2026-12-03T14:26:37.288344Z"
+"b34c9a4f-6d0a-4675-9bac-842268894a95","OPTIMIZED","emulator-nat","2026-12-03T14:29:09.092129Z"
+"fef967c8-e9f0-4757-ad82-f3857c35d90f","OPTIMIZED","adb-reverse-warmup","2026-12-03T14:37:11.168262Z"
+"bc089ee2-d765-4364-87f8-a7deec7f15cd","NORMAL","adb-reverse","2026-12-03T14:38:56.395127Z"
+"f1f028f3-8a7a-4c88-a8e2-deb1663c8c73","OPTIMIZED","adb-reverse","2026-12-03T14:39:25.147944Z"
+"344abcdd-92bc-47a2-804b-aa44aaa854b7","OPTIMIZED","adb-reverse","2026-12-03T14:39:44.213330Z"
+"24d1aa9a-02a4-47f3-8293-25d7ae5516b3","NORMAL","adb-reverse","2026-12-03T14:40:13.076062Z"

@@ -1,0 +1,2 @@
+﻿"startedAt","runId","mode","fileName","fileSizeBytes","durationMillis","throughputMbps","processCpuMillis","approxCpuPercent","heapStartBytes","heapEndBytes","peakHeapBytes","uidTxBytes","status","fileId","errorType","errorMessage"
+"2026-12-03T14:04:43.055998Z","8c3c32c8-427e-42e4-8097-2f56209b7a02","NORMAL","fluxio-benchmark-3gib.bin","3221225472","731613","35.223","55377","7.569","6866688","8238944","13270432","3335046394","SUCCESS","06918eee-88e6-4738-8f19-7b56eab5f8e6","",""

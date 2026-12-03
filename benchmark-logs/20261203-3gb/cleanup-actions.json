@@ -1,0 +1,32 @@
+﻿[
+    {
+        "fileId":  "dd956103-60b7-4340-807a-7465b6abc264",
+        "objectKey":  "owners/Zmx1eGlv/files/dd956103-60b7-4340-807a-7465b6abc264",
+        "action":  "already-missing-object",
+        "bytes":  1358121652
+    },
+    {
+        "fileId":  "afae43d7-d2de-413a-9cb0-a557d640889d",
+        "objectKey":  "owners/Zmx1eGlv/files/afae43d7-d2de-413a-9cb0-a557d640889d",
+        "action":  "already-missing-object",
+        "bytes":  1358121652
+    },
+    {
+        "fileId":  "e3ec9111-4668-447b-8b20-4ed20c62db00",
+        "objectKey":  "owners/Zmx1eGlv/files/e3ec9111-4668-447b-8b20-4ed20c62db00",
+        "action":  "removed-test-object",
+        "bytes":  1358121652
+    },
+    {
+        "fileId":  "19bb5b73-d193-4a54-a759-2088560de9c6",
+        "objectKey":  "owners/Zmx1eGlv/files/19bb5b73-d193-4a54-a759-2088560de9c6",
+        "action":  "removed-test-object",
+        "bytes":  1358121652
+    },
+    {
+        "fileId":  "7dc85ec6-d399-4608-a7eb-a1b3bea2e56b",
+        "objectKey":  "owners/Zmx1eGlv/files/7dc85ec6-d399-4608-a7eb-a1b3bea2e56b",
+        "action":  "removed-test-object",
+        "bytes":  1358121652
+    }
+]

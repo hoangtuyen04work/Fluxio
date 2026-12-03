@@ -1,0 +1,2 @@
+﻿"timestamp","api","objectKey","requestBytes","statusCode","serverDurationMillis","timeToFirstByteMillis"
+"2026-12-03T14:04:43.778751203Z","s3.PutObject","/fluxio/owners/Zmx1eGlv/files/06918eee-88e6-4738-8f19-7b56eab5f8e6","3221225563","200","730174.445709","730174.290383"

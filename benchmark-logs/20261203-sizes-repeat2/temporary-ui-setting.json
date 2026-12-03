@@ -1,0 +1,7 @@
+﻿{
+    "setting":  "autoCopyFileId",
+    "priorValue":  true,
+    "temporaryValue":  false,
+    "reason":  "Prevent clipboard popup interfering with UI automation; outside measured upload operation",
+    "afterSampleOrder":  2
+}

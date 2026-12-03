@@ -1,0 +1,24 @@
+{
+  "outputs": [
+    {
+      "file": "D:\\KMA\\Fluxio\\docs\\presentation\\Fluxio-toi-uu-upload-Android-so-lieu-20261203.pptx",
+      "bytes": 84138,
+      "sha256": "97bd9d81b8e464138a26992d3f0df8c3225e058778a52682252aec085af696e5"
+    },
+    {
+      "file": "D:\\KMA\\Fluxio\\docs\\report\\FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android_so_lieu_20261203.docx",
+      "bytes": 691561,
+      "sha256": "2d122e681973b2f51e432504cc92465024535eb5a2628b30bf6f2389e5635ca9"
+    },
+    {
+      "file": "D:\\KMA\\Fluxio\\docs\\report\\FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android_so_lieu_20261203.pdf",
+      "bytes": 623790,
+      "sha256": "cdb14d8156d5dbcb30a2d946a59615b16b8113bf3ad623f2325d1a3b103ff0b6"
+    }
+  ],
+  "metricsValidated": true,
+  "slidesReviewed": 18,
+  "reportPagesReviewed": 32,
+  "dataValidation": "data-validation.json",
+  "presentationValidation": "deck-validation.json"
+}
