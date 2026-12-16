@@ -172,3 +172,8 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 - Người dùng yêu cầu đẩy riêng nhánh bq-dev, không merge main. Trước khi đẩy, GitHub có main tại 634e637 và chưa có bq-dev. Loại các thay đổi có trước tại mục 5 HANDOFF khỏi phạm vi.
 - Thêm .gitattributes để bảo toàn nội dung bq-final và bq-results, .gitignore cho tệp khóa Office. Bỏ dòng trống cuối hai tệp deck-final.mjs, finish-final.mjs. Không thay đổi ứng dụng hoặc dựng lại APK. Kiểm tra nội dung Git với ZIP trước khi đẩy, sau đó đối chiếu mã commit hai nhánh từ xa.
+
+### Kết quả đẩy Git
+
+- Commit 951015e (241 tệp) đã lên origin/bq-dev. GitHub xác nhận bq-dev tại 951015e và main vẫn ở 634e637. Nhánh cục bộ theo dõi origin/bq-dev. Không merge, không tạo pull request.
+- Đã kiểm tra 76 tệp bàn giao và ZIP khớp từng byte với chỉ mục Git, 75 mục SHA-256 hợp lệ. Không đưa tệp khóa Word đang mở lên Git. Đợt này chỉ kiểm tra đóng gói và Git, không chạy lại benchmark. Commit tiếp theo chỉ đồng bộ HANDOFF và SESSION_LOG. Khi tiếp tục, giữ riêng thay đổi đã có tại mục 5.

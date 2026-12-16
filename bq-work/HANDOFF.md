@@ -93,7 +93,7 @@ Cuối mỗi phần việc, sửa trạng thái ngắn tại đây và append se
 
 ## 9. Trọng tâm hiện tại
 
-**Git ngày 16/12/2026** · Người dùng yêu cầu chỉ đẩy lên origin/bq-dev. Giữ nguyên main tại 634e637. Phạm vi gồm Android, OpenSpec, AGENTS.md, bq-work, bq-results, bq-final và ZIP. Các thay đổi có trước ở mục 5 vẫn nằm ngoài commit. .gitattributes giữ nguyên byte của bộ bàn giao và số liệu khi clone. .gitignore loại tệp khóa Office trong bq-final. Kiểm tra trạng thái từ xa bằng git ls-remote --heads origin refs/heads/bq-dev refs/heads/main.
+**Git ngày 16/12/2026** · Đã đẩy bản bàn giao [951015e](https://github.com/hoangtuyen04work/Fluxio/commit/951015e7e243cd77dcc178c3a880db58803af9c9) lên origin/bq-dev và thiết lập theo dõi nhánh. Đã xác nhận main vẫn ở 634e637, không merge. Phạm vi gồm Android, OpenSpec, AGENTS.md, bq-work, bq-results, bq-final và ZIP. Các thay đổi có trước ở mục 5 vẫn nằm ngoài commit. .gitattributes giữ nguyên byte của bộ bàn giao và số liệu khi clone. .gitignore loại tệp khóa Office trong bq-final. Kiểm tra trạng thái từ xa bằng git ls-remote --heads origin refs/heads/bq-dev refs/heads/main.
 
 **Bản cuối ngày 16/12/2026** · [ZIP bàn giao](../bq-Fluxio-Nhom-9-Final.zip) · [30 slide](../bq-final/Fluxio-Nhom-9.pptx) · [Word 18 trang](../bq-final/Fluxio-Loi-thuyet-trinh.docx) · [Hướng dẫn](../bq-final/HUONG-DAN.md) · [Kết quả](../bq-final/KET-QUA.md) và [đối chiếu CSV](../bq-final/Ket-qua.html). Đã mở bằng PowerPoint, Word, kiểm ZIP 76 tệp. Giữ nguyên bảng đăng ký. Bản cuối trình bày “Nghiên cứu và tối ưu hiệu năng truyền tải tệp tin dung lượng lớn trên nền tảng Android”.
 
