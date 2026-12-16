@@ -15,6 +15,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 
+data class UploadMeasurement(val runId: String, val durationMs: Long, val cpuMs: Long, val peakHeapBytes: Long)
+
 class AppDiagnostics(private val context: Context) {
     private val directory = File(context.getExternalFilesDir(null) ?: context.filesDir, "logs")
         .apply { mkdirs() }
@@ -51,8 +53,12 @@ class AppDiagnostics(private val context: Context) {
         }
     }
 
-    suspend fun <T> recordUpload(mode: String, source: Uri, upload: suspend (UploadTrace) -> T): T {
-        val sourceInfo = sourceInfo(source)
+    suspend fun <T> recordUpload(
+        mode: String, source: Uri, metadata: Pair<String, Long>? = null,
+        measured: (UploadMeasurement) -> Unit = {},
+        upload: suspend (UploadTrace) -> T
+    ): T {
+        val sourceInfo = metadata?.let { SourceInfo(it.first, it.second) } ?: sourceInfo(source)
         val runId = UUID.randomUUID().toString()
         val trace = UploadTrace(traceLogFile, runId, mode)
         val startedAt = Instant.now()
@@ -82,7 +88,7 @@ class AppDiagnostics(private val context: Context) {
         try {
             return upload(trace).also { resultText = it.toString() }
         } catch (error: Throwable) {
-            status = "FAILED"
+            status = if (error is kotlinx.coroutines.CancellationException) "CANCELLED" else "FAILED"
             failure = error
             throw error
         } finally {
@@ -91,6 +97,7 @@ class AppDiagnostics(private val context: Context) {
             val cpuMillis = Process.getElapsedCpuTime() - startedCpuMillis
             val heapEnd = usedHeap(runtime)
             peakHeap.accumulateAndGet(heapEnd, ::maxOf)
+            measured(UploadMeasurement(runId, durationMillis, cpuMillis, peakHeap.get()))
             val endingTxBytes = TrafficStats.getUidTxBytes(Process.myUid())
             val transmittedBytes = counterDelta(startedTxBytes, endingTxBytes)
             // A failed transfer has no completed-file throughput; reporting the full source size
@@ -107,14 +114,14 @@ class AppDiagnostics(private val context: Context) {
                     durationMillis.toString(), decimal(throughputMbps), cpuMillis.toString(),
                     decimal(cpuPercent), heapStart.toString(), heapEnd.toString(),
                     peakHeap.get().toString(), transmittedBytes.toString(), status, resultText,
-                    failure?.javaClass?.simpleName.orEmpty(), failure?.message.orEmpty()
+                    failure?.javaClass?.simpleName.orEmpty(), ""
                 )
             )
             system(
                 if (failure == null) "INFO" else "ERROR",
                 "upload finished; runId=$runId; mode=$mode; status=$status; durationMs=$durationMillis; " +
                     "throughputMbps=${decimal(throughputMbps)}",
-                failure
+                null
             )
         }
     }

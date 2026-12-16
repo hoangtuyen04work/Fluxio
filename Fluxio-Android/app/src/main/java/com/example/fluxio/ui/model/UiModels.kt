@@ -19,6 +19,7 @@ enum class TransferDirectionUi(val label: String) {
 enum class TransferStatusUi(val label: String) {
     RUNNING("Đang xử lý"),
     COMPLETED("Hoàn tất"),
+    PAUSED("Tạm dừng"),
     FAILED("Thất bại"),
     CANCELLED("Đã hủy")
 }
@@ -41,7 +42,8 @@ data class TransferHistoryItem(
     val status: TransferStatusUi,
     val message: String,
     val timestampMillis: Long,
-    val durationMillis: Long
+    val durationMillis: Long,
+    val report: TransferReport? = null
 )
 
 data class ActiveTransferUi(

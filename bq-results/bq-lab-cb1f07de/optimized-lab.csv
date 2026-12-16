@@ -1,0 +1,2 @@
+runId,environment,flavor,preset,status,sizeBytes,resumed,inject503,foreground,durationMs,cpuMs,peakHeapBytes,stagedBytes,attemptedBytes,confirmedBytes,reusedBytes,parts,confirmedParts,peakWorkers,publications,progressWrites,retries,scheduledWaitMs,stopMs
+2e006c89-11b6-47fe-8c25-88a80694c33a,HTTP_LAB,Optimized,FULL,COMPLETED,1073741824,false,false,true,323103,88746,9670136,0,1073741824,1073741824,0,64,64,4,2359,0,0,0,

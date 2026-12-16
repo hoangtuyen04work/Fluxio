@@ -1,0 +1,3 @@
+# Keep the delivery manifest and the original measurements byte-identical on checkout.
+/bq-final/** -text
+/bq-results/** -text

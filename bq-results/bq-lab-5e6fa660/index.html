@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxio · Phòng thực nghiệm Android</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f6fa;color:#122a46}
+main{max-width:1060px;margin:auto;padding:32px 18px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.12;margin:12px 0}
+small{letter-spacing:.12em;font-weight:750;color:#176253}a{color:#075eb0}p{max-width:80ch}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:20px}
+article{background:white;border:1px solid #d6dfeb;border-radius:20px;padding:14px}
+img{display:block;width:100%;border-radius:12px}h2{margin-top:32px}h3{margin:6px 0}
+section{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;background:white}
+th,td{text-align:right;border-bottom:1px solid #dae3ee;padding:10px;font-variant-numeric:tabular-nums}
+th:first-child{text-align:left}thead{background:#122a46;color:white}td:last-child{background:#e2f8f4;font-weight:600}
+summary{cursor:pointer;padding:14px 0;font-weight:bold}code{background:#fff;padding:3px;overflow-wrap:anywhere}
+</style>
+<main>
+<small>FLUXIO &nbsp; / &nbsp; NHÓM 9 &nbsp; / &nbsp; ANDROID 14</small>
+<h1>Điều gì thay đổi khi tải 36 MiB?</h1>
+<p>Hai APK cùng gửi một tệp mẫu gồm 36 phần. Bấm vào ảnh để xem màn hình Android ở kích thước gốc. Các số đo ở đây kiểm tra chức năng trên máy ảo.</p>
+<div class="gallery">
+<article><a href="normal-running.png"><img src="normal-running.png" alt="Normal truyền tệp"></a>
+<h3>Normal</h3><a href="normal-controls.png">Cấu hình</a> · <a href="normal-lab.csv">CSV</a></article>
+<article><a href="optimized-running.png"><img src="optimized-running.png" alt="Optimized hiển thị sơ đồ truyền"></a>
+<h3>Optimized</h3><a href="optimized-controls.png">Cấu hình</a> · <a href="optimized-lab.csv">CSV</a></article>
+<article><a href="resume-paused.png"><img src="resume-paused.png" alt="Tạm dừng và tiếp tục"></a>
+<h3>Tạm dừng</h3>Giữ 7 MiB, gửi thêm 29 MiB · <a href="resume-lab.csv">CSV</a></article>
+<article><a href="full-details.png"><img src="full-details.png" alt="Kết quả M1 đến M6 không bật lỗi 503"></a>
+<h3>Chi tiết M1–M6</h3>Lượt riêng không có 503 · <a href="full-export.csv">CSV từ Android</a></article>
+</div>
+<h2>Ba cấu hình cùng gặp một lỗi HTTP 503</h2>
+<section><table><thead><tr><th>Chỉ số</th><th>Normal</th><th>Optimized · 2 tác vụ</th><th>Optimized · FULL</th></tr></thead>
+<tbody>
+<tr><th>M1 · Cache trung gian</th><td>36 MiB</td><td>0</td><td>0</td></tr>
+<tr><th>M2 · Tác vụ đồng thời tối đa</th><td>1</td><td>2</td><td>4</td></tr>
+<tr><th>M3 · Lần phát tiến độ</th><td>653</td><td>164</td><td>167</td></tr>
+<tr><th>M4 · Lần ghi tạm</th><td>144</td><td>0</td><td>0</td></tr>
+<tr><th>M5 · Chờ thử lại theo lịch</th><td>5.000 ms</td><td>720 ms</td><td>704 ms</td></tr>
+<tr><th>M6 · Chủ sở hữu</th><td>ViewModel</td><td>Dịch vụ tiền cảnh</td><td>Dịch vụ tiền cảnh</td></tr>
+<tr><th>Thời gian tải</th><td>44,458 s</td><td>24,660 s</td><td>28,636 s</td></tr>
+</tbody></table></section>
+<p>Mỗi cấu hình chỉ chạy một lần có chụp ảnh. <a href="two-running.png">Hai tác vụ</a> hoàn tất sớm hơn bốn tác vụ ở lượt này. Cần lặp lại có đảo thứ tự trước khi chọn cấu hình. <a href="two-lab.csv">Xem CSV hai tác vụ</a>.</p>
+<p>Máy chủ HTTP thử kiểm tra SHA-256 từng phần. Thời gian hẹn thử lại khác tổng thời gian khôi phục mạng. Thử nghiệm tạm dừng và lượt xuất CSV không bật lỗi 503.</p>
+<details><summary>Cách tái hiện từ gói ZIP</summary>
+<p>Giải nén, mở một máy ảo Android 14, dùng PowerShell trong thư mục đã giải nén với adb và Python 3. Cài hai APK bằng <code>adb install -r Fluxio-Normal.apk</code> và <code>adb install -r Fluxio-Optimized.apk</code>. Chạy <code>python -B bq_device_fixture.py</code> trên máy tính trong lúc demo.</p>
+<p>Mở Thực nghiệm Android, chọn Chạy thử 36 MiB. Ở Optimized có thể tắt từng cơ chế, chọn hai tác vụ, thử lỗi 503, tạm dừng và tiếp tục. Xem chi tiết bên dưới và xuất CSV trước khi thoát. Dừng máy chủ bằng Ctrl+C khi đã hoàn tất.</p>
+</details></main></html>

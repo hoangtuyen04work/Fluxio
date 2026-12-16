@@ -1,5 +1,7 @@
 # Requirement Traceability Matrix
 
+> 16/12/2026 · [Đối chứng Android trên bq-dev](../../../../bq-work/ANDROID_DEMO.md). Hai APK đều dùng multipart. Các mục B0–B4 và so sánh single PUT bên dưới thuộc thí nghiệm cũ. Xem [bàn giao](../../../../bq-work/HANDOFF.md) để biết tiến độ hiện tại.
+
 > Change: `optimize-transfer-performance`  
 > Specification status: `APPROVED`  
 > Implementation status: not started  

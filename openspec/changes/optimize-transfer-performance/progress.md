@@ -1,5 +1,13 @@
 # Tiến độ: Tối ưu hiệu năng truyền file
 
+> 16/12/2026 · [Đối chứng Android trên bq-dev](../../../bq-work/ANDROID_DEMO.md). Hai APK đều dùng multipart. Các mục B0–B4 và so sánh single PUT bên dưới thuộc thí nghiệm cũ. Xem [bàn giao](../../../bq-work/HANDOFF.md) để biết tiến độ hiện tại.
+
+## Đối chứng Android ngày 16/12/2026
+
+Hai flavor Normal và Optimized đã có mã cho M1–M6. [MinIO 24 MiB](../../../bq-work/ANDROID_PILOT_2026-12-16.md) có bốn cặp so hai APK. [HTTP thử 36 MiB](../../../bq-work/ANDROID_LIVE_2026-12-16.md) đo M1–M4 cùng thẻ Compose. [Bài thử thiết bị](../../../bq-work/ANDROID_DEVICE_2026-12-16.md) kiểm tra phát lại tiến độ, mất mạng, hủy và khôi phục sau dừng tiến trình. [Kịch bản demo](../../../bq-work/ANDROID_DEFENSE.md) tách ba nhóm số liệu. Chưa đo điện thoại thật, chưa có tác vụ nền độc lập.
+
+## Mốc lịch sử ngày 28/11/2026
+
 > Cập nhật lần cuối: 2026-11-28
 > Trạng thái change: **Đã triển khai nền tảng transfer; đang bổ sung flow so sánh B1 và chạy nghiệm thu thực tế**
 > Việc tiếp theo: **Triển khai API single-upload 6.1, nối UI/WorkManager 6.2–6.3, sau đó chạy benchmark 5.2 và E2E 5.3**

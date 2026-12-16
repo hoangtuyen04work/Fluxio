@@ -22,6 +22,6 @@ class UploadRetryPolicy(
         } else {
             minOf(maxDelayMillis, baseDelayMillis shl shift)
         }
-        return maxOf(exponential, retryAfterMillis ?: 0).coerceAtMost(maxDelayMillis)
+        return maxOf(exponential, retryAfterMillis ?: 0)
     }
 }

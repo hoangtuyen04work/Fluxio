@@ -1,5 +1,7 @@
 # Transfer Benchmark Protocol
 
+> 16/12/2026 · [Đối chứng Android trên bq-dev](../../../../bq-work/ANDROID_DEMO.md). Hai APK đều dùng multipart. Các mục B0–B4 và so sánh single PUT bên dưới thuộc thí nghiệm cũ. Xem [bàn giao](../../../../bq-work/HANDOFF.md) để biết tiến độ hiện tại.
+
 ## Scope and evidence boundary
 
 This protocol selects and accepts transfer defaults for the Fluxio demonstration environment. Measurements run only on a fixed Android Studio Emulator because no physical Android device is available. Results MUST NOT be presented as physical-device, battery, radio, thermal, or production certification.

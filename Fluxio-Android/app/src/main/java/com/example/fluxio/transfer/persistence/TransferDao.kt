@@ -33,6 +33,19 @@ interface TransferDao {
     @Query("update transfers set transferredBytes = :bytes, updatedAtEpochMillis = :now where localId = :id")
     suspend fun setProgress(id: String, bytes: Long, now: Long)
 
+    // Normal saves a live estimate on the upload I/O thread. Only part rows prove an ACK.
+    @Query("update transfers set transferredBytes = max(transferredBytes, :bytes), updatedAtEpochMillis = :now where localId = :id")
+    fun saveEstimate(id: String, bytes: Long, now: Long)
+
+    @Query("update transfers set transferredBytes = max(transferredBytes, (select coalesce(sum(sizeBytes), 0) from transfer_parts where transferId = :id)), updatedAtEpochMillis = :now where localId = :id")
+    suspend fun updateConfirmed(id: String, now: Long)
+
+    @Transaction
+    suspend fun acknowledge(part: TransferPartEntity) {
+        putPart(part)
+        updateConfirmed(part.transferId, part.updatedAtEpochMillis)
+    }
+
     @Query("update transfers set objectVersion = :version, totalBytes = :totalBytes, transferredBytes = 0, updatedAtEpochMillis = :now where localId = :id")
     suspend fun resetDownload(id: String, version: String, totalBytes: Long, now: Long)
 
@@ -40,5 +53,6 @@ interface TransferDao {
     suspend fun replaceParts(id: String, parts: List<TransferPartEntity>) {
         deleteParts(id)
         putParts(parts)
+        setProgress(id, parts.sumOf { it.sizeBytes }, System.currentTimeMillis())
     }
 }

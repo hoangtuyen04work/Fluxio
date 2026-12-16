@@ -3,8 +3,14 @@ package com.example.fluxio
 import android.content.Context
 import com.example.fluxio.diagnostics.UploadTrace
 import com.example.fluxio.data.remote.CompletedPart
-import com.example.fluxio.transfer.upload.MultipartResumePlanner
-import com.example.fluxio.transfer.upload.OutageRetry
+import com.example.fluxio.transfer.upload.*
+import androidx.room.Room
+import com.example.fluxio.transfer.persistence.RoomTransferStore
+import com.example.fluxio.transfer.persistence.TransferDatabase
+import com.example.fluxio.transfer.persistence.TransferEntity
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.CancellationException
 import com.example.fluxio.data.remote.DownloadTicket
 import com.example.fluxio.data.remote.FileMetadata
 import com.example.fluxio.transfer.download.DownloadControlPlane
@@ -30,21 +36,15 @@ import org.json.JSONArray
 import okhttp3.Response
 import org.json.JSONObject
 import java.io.File
-import java.io.FileInputStream
 import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 
 internal class FluxioClient(private val context: Context, private val endpoint: HttpUrl, private val account: String) {
+    private val uploadKey = "pending::$endpoint::$account"
     private val recovery = context.getSharedPreferences("fluxio-upload-recovery", Context.MODE_PRIVATE)
     private val downloadRecovery = context.getSharedPreferences("fluxio-download-recovery", Context.MODE_PRIVATE)
     private val downloadKey = "pending::$endpoint::$account"
@@ -62,12 +62,19 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         downloadRecovery.edit().remove(downloadKey).apply()
     }
 
-    fun pendingMultipartUri(): Uri? = recovery.getString("pending", null)?.let {
-        runCatching { Uri.parse(JSONObject(it).getString("uri")) }.getOrNull()
+    data class PendingUpload(val uri: Uri, val name: String, val size: Long, val completing: Boolean)
+
+    fun pendingUpload(): PendingUpload? = recovery.getString(uploadKey, null)?.let { raw ->
+        JSONObject(raw).let {
+            PendingUpload(Uri.parse(it.getString("uri")), it.getString("name"), it.getLong("size"),
+                it.has("completeKey"))
+        }
     }
 
-    fun discardPendingMultipart() {
-        recovery.edit().remove("pending").apply()
+    fun pendingMultipartUri(): Uri? = pendingUpload()?.uri
+
+    private fun discardPendingMultipart() {
+        check(recovery.edit().remove(uploadKey).commit()) { "Không thể cập nhật phiên tải lên." }
     }
     private val http = OkHttpClient.Builder()
         .followRedirects(false)
@@ -79,6 +86,8 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             if (tag == null) EventListener.NONE else UploadHttpEvents(tag)
         }
         .build()
+
+    private val uploadHttp = http.newBuilder().retryOnConnectionFailure(false).build()
 
     private data class TraceRequest(val trace: UploadTrace, val phase: String, val partNumber: Int?)
 
@@ -160,155 +169,244 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         return UUID.fromString(completed.getString("fileId"))
     }
 
-    suspend fun uploadMultipart(token: String, source: Uri, trace: UploadTrace? = null): UUID {
-        val metadata = sourceMetadata(source)
-        trace?.event("source_metadata", bytes = metadata.size)
-        val saved = recovery.getString("pending", null)?.let(::JSONObject)
-        require(saved == null || (saved.getString("uri") == source.toString() &&
-            saved.getString("endpoint") == endpoint.toString() &&
-            saved.getLong("size") == metadata.size && saved.getString("name") == metadata.name)) {
-            "Another multipart upload is pending recovery. Sign in and resume it first."
-        }
-
-        val draft = saved ?: JSONObject().put("uri", source.toString())
-            .put("endpoint", endpoint.toString()).put("name", metadata.name)
-            .put("size", metadata.size).put("createKey", UUID.randomUUID().toString())
-            .also { check(recovery.edit().putString("pending", it.toString()).commit()) }
-        val session = if (draft.has("uploadId")) draft else {
-            val create = JSONObject().put("fileName", metadata.name)
-                .put("contentType", metadata.contentType).put("sizeBytes", metadata.size)
-            val created = retryAfterOutage(trace) {
-                tracedJson(trace, "create", authenticated(api("uploads"), token)
-                    .header("Idempotency-Key", draft.getString("createKey"))
-                    .post(create.toString().toRequestBody("application/json".toMediaType())).build())
+    suspend fun uploadMultipart(
+        token: String, source: Uri, trace: UploadTrace?, policy: AndroidUploadPolicy,
+        onProgress: (UploadProgress) -> Unit
+    ): UUID {
+        val saved = recovery.getString(uploadKey, null)?.let(::JSONObject)
+        // A complete replay needs only the persisted payload. The source may no longer exist.
+        val metadata = if (saved?.has("completeKey") == true) {
+            SourceMetadata(saved.getString("name"), "application/octet-stream", saved.getLong("size"))
+        } else try {
+            sourceMetadata(source)
+        } catch (error: Exception) {
+            if (saved != null && saved.getString("uri") == source.toString() &&
+                (error is SecurityException || error is java.io.FileNotFoundException || error is IllegalArgumentException)) {
+                database(context).transfers().setState(saved.getString("createKey"),
+                    TransferState.REQUIRES_RESELECTION, System.currentTimeMillis())
+                throw SourceFailure(IOException(error))
             }
-            draft.put("uploadId", created.getString("uploadId"))
-                .put("partSizeBytes", created.getLong("partSizeBytes"))
-                .put("partCount", created.getInt("partCount"))
-                .also { check(recovery.edit().putString("pending", it.toString()).commit()) }
-        }
-
-        val uploadId = session.getString("uploadId")
-        trace?.uploadId = uploadId
-        val partSize = session.getLong("partSizeBytes")
-        val partCount = session.getInt("partCount")
-        trace?.event("multipart_plan", bytes = metadata.size, detail = "partSizeBytes=$partSize;partCount=$partCount;concurrency=$OPTIMIZED_UPLOAD_CONCURRENCY")
-        check(partCount.toLong() == (metadata.size + partSize - 1) / partSize)
-        var completed: List<CompletedPart>
-
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            try {
-                val listed = tracedJson(trace, "list_parts", authenticated(api("uploads", uploadId, "parts"), token).get().build())
-                    .getJSONArray("parts")
-                val serverParts = (0 until listed.length()).map { index ->
-                    val part = listed.getJSONObject(index)
-                    CompletedPart(part.getInt("partNumber"), part.getString("etag"), part.getLong("sizeBytes"))
-                }
-
-                val plan = MultipartResumePlanner.plan(metadata.size, partSize, serverParts)
-                trace?.event("reconcile", detail = "confirmed=${plan.confirmed.size};missing=${plan.missing.size}")
-                if (plan.missing.isEmpty()) {
-                    completed = plan.confirmed
-                    break
-                }
-                val acknowledged = plan.confirmed.toMutableList()
-
-                for (batch in plan.missing.chunked(32)) {
-                    val numbers = JSONArray().also { array -> batch.forEach { array.put(it.partNumber) } }
-                    val signed = tracedJson(trace, "sign_parts", authenticated(api("uploads", uploadId, "part-urls"), token)
-                        .post(JSONObject().put("partNumbers", numbers).toString()
-                            .toRequestBody("application/json".toMediaType())).build()).getJSONArray("parts")
-                    val partsByNumber = (0 until signed.length()).associate { index ->
-                        signed.getJSONObject(index).let { it.getInt("partNumber") to it }
-                    }
-
-                    val uploadSlots = Semaphore(OPTIMIZED_UPLOAD_CONCURRENCY)
-                    acknowledged += coroutineScope {
-                        batch.map { range -> async(Dispatchers.IO) {
-                            uploadSlots.withPermit {
-                                uploadStreamingPart(source, metadata, partSize,
-                                    requireNotNull(partsByNumber[range.partNumber]), trace)
-                            }
-                        } }.awaitAll()
-                    }
-                }
-                completed = acknowledged.sortedBy { it.partNumber }
-                break
-            } catch (error: IOException) {
-                if (!OutageRetry.shouldRetry(error.message)) {
-                    discardExpiredSession(error)
-                    throw error
-                }
-                trace?.event("recovery_wait", detail = failureDetail(error))
-                delay(5_000)
-            }
-        }
-
-        val completedParts = JSONArray().also { array -> completed.forEach { part ->
-            array.put(JSONObject().put("partNumber", part.partNumber)
-                .put("etag", part.etag).put("sizeBytes", part.sizeBytes))
-        } }
-        val completeKey = session.optString("completeKey").ifBlank { UUID.randomUUID().toString().also {
-            session.put("completeKey", it)
-            check(recovery.edit().putString("pending", session.toString()).commit())
-        } }
-        val result = retryAfterOutage(trace) {
-            tracedJson(trace, "complete", authenticated(api("uploads", uploadId, "complete"), token)
-                .header("Idempotency-Key", completeKey)
-                .post(JSONObject().put("parts", completedParts).toString()
-                    .toRequestBody("application/json".toMediaType())).build())
-        }
-        recovery.edit().remove("pending").apply()
-        return UUID.fromString(result.getString("fileId"))
-    }
-
-    private suspend fun <T> retryAfterOutage(trace: UploadTrace?, request: () -> T): T {
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            try { return request() } catch (error: IOException) {
-                if (!OutageRetry.shouldRetry(error.message)) {
-                    discardExpiredSession(error)
-                    throw error
-                }
-                trace?.event("recovery_wait", detail = failureDetail(error))
-                delay(5_000)
-            }
-        }
-    }
-
-    private fun discardExpiredSession(error: IOException) {
-        if (error.message?.contains("HTTP 404") == true ||
-            error.message?.contains("HTTP 410") == true) discardPendingMultipart()
-    }
-
-    private fun uploadStreamingPart(
-        source: Uri,
-        metadata: SourceMetadata,
-        partSize: Long,
-        part: JSONObject,
-        trace: UploadTrace?
-    ): CompletedPart {
-        val number = part.getInt("partNumber")
-        val offset = (number - 1L) * partSize
-        val length = minOf(partSize, metadata.size - offset)
-        var etag = ""
-        val started = System.nanoTime()
-        try {
-            execute(Request.Builder().url(part.getString("url"))
-                .put(seekableUriBody(source, offset, length, metadata.contentType, trace, number)).build()
-                .traced(trace, "part", number)) { response ->
-                etag = checkNotNull(response.header("ETag")).replace("\"", "")
-            }
-            trace?.event("part_ok", partNumber = number, bytes = length,
-                durationMillis = UploadTrace.millis(System.nanoTime() - started))
-        } catch (error: Throwable) {
-            trace?.event("part_failed", partNumber = number, bytes = length,
-                durationMillis = UploadTrace.millis(System.nanoTime() - started),
-                detail = failureDetail(error))
             throw error
         }
-        return CompletedPart(number, etag, length)
+        val meter = UploadMeter(metadata.size, policy.progressIntervalMs, onProgress)
+        val retry = UploadRecovery(context, policy.networkAware, endpoint.host == "127.0.0.1", meter, trace)
+        require(saved == null || (saved.getString("uri") == source.toString() &&
+            saved.getLong("size") == metadata.size && saved.getString("name") == metadata.name)) {
+            "Có phiên tải lên chưa hoàn tất. Hãy đăng nhập lại để tiếp tục hoặc hủy phiên đó."
+        }
+        val draft = saved ?: JSONObject().put("uri", source.toString()).put("name", metadata.name)
+            .put("size", metadata.size).put("createKey", UUID.randomUUID().toString())
+        fun persist() = check(recovery.edit().putString(uploadKey, draft.toString()).commit())
+
+        suspend fun request(phase: String, request: Request): JSONObject {
+            val started = System.nanoTime()
+            try {
+                return uploadHttp.newCall(request.traced(trace, phase)).executeUpload(policy.cancelHttp, false) {
+                    JSONObject(it.body.string())
+                }.also {
+                    trace?.event("${phase}_ok", durationMillis = UploadTrace.millis(System.nanoTime() - started))
+                }
+            } catch (error: IOException) {
+                trace?.event("${phase}_failed", detail = failureDetail(error))
+                throw error
+            }
+        }
+
+        val localId = draft.getString("createKey")
+        val dao = database(context).transfers()
+        val store = RoomTransferStore(dao, UUID.fromString(localId))
+        val jsonType = "application/json".toMediaType()
+        try {
+            if (!draft.has("completeKey")) {
+                val start = System.nanoTime()
+                AndroidUploadSource.prepare(context, source, metadata.size, policy.direct, meter).use { input ->
+                    trace?.event("source_ready", bytes = if (input.staged) metadata.size else 0,
+                        durationMillis = UploadTrace.millis(System.nanoTime() - start),
+                        detail = "staged=${input.staged};fallback=${input.staged && policy.direct}")
+                    currentCoroutineContext().ensureActive()
+                    if (!draft.has("uploadId")) {
+                        persist()
+                        val body = JSONObject().put("fileName", metadata.name)
+                            .put("contentType", metadata.contentType).put("sizeBytes", metadata.size)
+                        val created = retry.run {
+                            request("create", authenticated(api("uploads"), token)
+                                .header("Idempotency-Key", localId)
+                                .post(body.toString().toRequestBody(jsonType)).build())
+                        }
+                        draft.put("uploadId", created.getString("uploadId"))
+                            .put("partSizeBytes", created.getLong("partSizeBytes"))
+                            .put("partCount", created.getInt("partCount"))
+                        persist()
+                    }
+                    val id = draft.getString("uploadId")
+                    trace?.uploadId = id
+                    val partSize = draft.getLong("partSizeBytes")
+                    val count = draft.getInt("partCount")
+                    check(partSize > 0 && count.toLong() == (metadata.size - 1) / partSize + 1)
+                    trace?.event("multipart_plan", bytes = metadata.size,
+                        detail = "partSizeBytes=$partSize;partCount=$count;concurrency=${policy.workers}")
+                    val now = System.currentTimeMillis()
+                    if (dao.transfer(localId) == null) {
+                        dao.putTransfer(TransferEntity(localId, id, null, "UPLOAD", source.toString(), null,
+                            metadata.name, metadata.size, 0, partSize, null, TransferState.RUNNING, 0,
+                            null, true, now, now))
+                    }
+                    val completed = retry.run {
+                        store.setState(TransferState.RECONCILING)
+                        val listed = request("list_parts", authenticated(api("uploads", id, "parts"), token)
+                            .get().build()).getJSONArray("parts")
+                        val server = (0 until listed.length()).map { index ->
+                            val part = listed.getJSONObject(index)
+                            CompletedPart(part.getInt("partNumber"), part.getString("etag"), part.getLong("sizeBytes"))
+                        }
+                        val savedParts = if (server.isEmpty()) emptyList() else store.acknowledgedParts()
+                        if (server.isNotEmpty()) meter.emit("Đang kiểm tra các phần đã gửi")
+                        val plan = MultipartResumePlanner.verifiedPlan(metadata.size, partSize, server,
+                            savedParts, input::digestOf)
+                        store.reconcile(plan.confirmed)
+                        meter.reconcile(plan.confirmed.sumOf { it.sizeBytes }, count, plan.confirmed.map { it.partNumber })
+                        trace?.event("reconcile", detail = "server=${server.size};confirmed=${plan.confirmed.size};missing=${plan.missing.size}")
+                        store.setState(TransferState.RUNNING)
+                        val uploaded = runPartQueue(plan.missing, policy.workers, sign = { batch ->
+                            val numbers = JSONArray().also { array -> batch.forEach { array.put(it.partNumber) } }
+                            val signed = request("sign_parts", authenticated(api("uploads", id, "part-urls"), token)
+                                .post(JSONObject().put("partNumbers", numbers).toString()
+                                    .toRequestBody(jsonType)).build()).getJSONArray("parts")
+                            (0 until signed.length()).associate { index ->
+                                signed.getJSONObject(index).let { it.getInt("partNumber") to it.getString("url") }
+                            }
+                        }) { range, url ->
+                            meter.worker(range.partNumber, true)
+                            val confirmed = try {
+                                val ack = uploadPart(input, range, metadata.contentType, url, policy, meter, trace) {
+                                    dao.saveEstimate(localId, it, System.currentTimeMillis())
+                                    meter.checkpointWritten()
+                                }
+                                store.confirm(ack)
+                                ack
+                            } finally {
+                                meter.worker(range.partNumber, false)
+                            }
+                            meter.ack(confirmed.sizeBytes, confirmed.partNumber)
+                            confirmed
+                        }
+                        (uploaded + plan.confirmed).sortedBy { it.partNumber }
+                    }
+                    check(completed.size == count)
+                    val parts = JSONArray().also { array -> completed.forEach { part ->
+                        array.put(JSONObject().put("partNumber", part.partNumber)
+                            .put("etag", part.etag).put("sizeBytes", part.sizeBytes))
+                    } }
+                    // A response can be lost after the server commits. Replay exactly this payload/key
+                    // instead of listing parts on an upload that has already been finalized.
+                    draft.put("completeKey", UUID.randomUUID().toString()).put("parts", parts)
+                    persist()
+                }
+            } else {
+                val count = draft.getInt("partCount")
+                meter.reconcile(metadata.size, count, (1..count).toList())
+            }
+            val id = draft.getString("uploadId")
+            trace?.uploadId = id
+            meter.emit("Đang xác nhận tệp")
+            val result = retry.run {
+                request("complete", authenticated(api("uploads", id, "complete"), token)
+                    .header("Idempotency-Key", draft.getString("completeKey"))
+                    .post(JSONObject().put("parts", draft.getJSONArray("parts")).toString()
+                        .toRequestBody(jsonType)).build())
+            }
+            val fileId = UUID.fromString(result.getString("fileId"))
+            store.setState(TransferState.COMPLETED)
+            discardPendingMultipart()
+            meter.emit("Hoàn tất")
+            return fileId
+        } catch (error: Exception) {
+            meter.stopped()
+            val httpError = error as? UploadHttpFailure
+            if (httpError != null && !httpError.partRequest && httpError.status in setOf(404, 410)) {
+                discardPendingMultipart()
+            }
+            withContext(NonCancellable) {
+                store.setState(when {
+                    error is CancellationException -> TransferState.PAUSED
+                    httpError?.status == 401 -> TransferState.AUTH_REQUIRED
+                    error is SecurityException || error is SourceFailure ||
+                        error is java.io.FileNotFoundException -> TransferState.REQUIRES_RESELECTION
+                    else -> TransferState.FAILED
+                })
+            }
+            throw error
+        } finally {
+            trace?.event("android_metrics", detail = meter.summary())
+        }
+    }
+
+    suspend fun abortPendingMultipart(token: String, source: Uri) {
+        val saved = recovery.getString(uploadKey, null)?.let(::JSONObject) ?: return
+        if (saved.getString("uri") != source.toString()) return
+        // A completion with an unknown outcome must be replayed, not erased.
+        if (saved.has("completeKey")) return
+        if (saved.has("uploadId")) {
+            val request = authenticated(api("uploads", saved.getString("uploadId")), token).delete().build()
+            try {
+                val call = uploadHttp.newCall(request)
+                call.timeout().timeout(3, TimeUnit.SECONDS)
+                call.executeUpload(true, false) { Unit }
+            } catch (_: IOException) {
+                // Local cancellation still wins. The server expires unreachable sessions.
+            }
+        }
+        discardPendingMultipart()
+        database(context).transfers().setState(saved.getString("createKey"), TransferState.CANCELLED,
+            System.currentTimeMillis())
+    }
+
+    private suspend fun uploadPart(
+        input: AndroidUploadSource, range: PartRange, mime: String, url: String,
+        policy: AndroidUploadPolicy, meter: UploadMeter, trace: UploadTrace?,
+        saveEstimate: (Long) -> Unit
+    ): CompletedPart {
+        val ctx = currentCoroutineContext()
+        val number = range.partNumber
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        val body = object : RequestBody() {
+            override fun isOneShot() = true
+            override fun contentType() = mime.toMediaType()
+            override fun contentLength() = range.sizeBytes
+            override fun writeTo(sink: BufferedSink) {
+                val stream = try {
+                    input.open(range.offsetBytes)
+                } catch (failure: IOException) {
+                    throw SourceFailure(failure)
+                }
+                stream.use {
+                    var lastSaved = 0L
+                    copyRange(it, range.sizeBytes, { ctx.ensureActive() }) { buffer, count, copied ->
+                        digest.update(buffer, 0, count)
+                        sink.write(buffer, 0, count)
+                        val bytes = meter.wrote(count)
+                        if (!policy.checkpointOnAckOnly && copied - lastSaved >= 256 * 1024) {
+                            saveEstimate(bytes)
+                            lastSaved = copied
+                        }
+                    }
+                }
+            }
+        }
+        val start = System.nanoTime()
+        trace?.event("part_start", number, range.sizeBytes)
+        try {
+            val call = uploadHttp.newCall(Request.Builder().url(url).put(body).build().traced(trace, "part", number))
+            val etag = call.executeUpload(policy.cancelHttp, true) {
+                checkNotNull(it.header("ETag")).trim('"').also { tag -> check(tag.isNotBlank()) }
+            }
+            trace?.event("part_ok", number, range.sizeBytes, UploadTrace.millis(System.nanoTime() - start))
+            return CompletedPart(number, etag, range.sizeBytes, digest.finishBase64())
+        } catch (failure: Exception) {
+            trace?.event("part_failed", number, range.sizeBytes,
+                UploadTrace.millis(System.nanoTime() - start), detail = failureDetail(failure))
+            throw failure
+        }
     }
 
     private data class SourceMetadata(val name: String, val contentType: String, val size: Long)
@@ -363,56 +461,6 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
             trace?.event("body_written", bytes = transferred,
                 durationMillis = UploadTrace.millis(System.nanoTime() - bodyStarted),
                 readMillis = UploadTrace.millis(readNanos), writeMillis = UploadTrace.millis(writeNanos))
-        }
-    }
-
-    /**
-     * Opens an independent file descriptor for every multipart worker and seeks directly to the
-     * part offset. Workers never share a channel or file position, so no application-level I/O
-     * lock is required and later parts do not scan through earlier bytes with InputStream.skip().
-     */
-    private fun seekableUriBody(
-        source: Uri,
-        offset: Long,
-        length: Long,
-        contentType: String,
-        trace: UploadTrace? = null,
-        partNumber: Int? = null
-    ) = object : RequestBody() {
-        override fun contentType() = contentType.toMediaType()
-        override fun contentLength() = length
-        override fun writeTo(sink: BufferedSink) {
-            val bodyStarted = System.nanoTime()
-            var readNanos = 0L
-            var writeNanos = 0L
-            var transferred = 0L
-            val openStarted = System.nanoTime()
-            val descriptor = checkNotNull(context.contentResolver.openFileDescriptor(source, "r")) {
-                "Could not open the selected file for random access."
-            }
-            descriptor.use { pfd ->
-                FileInputStream(pfd.fileDescriptor).use { input ->
-                    input.channel.position(offset)
-                    val openMillis = UploadTrace.millis(System.nanoTime() - openStarted)
-                    val buffer = ByteArray(64 * 1024)
-                    var remaining = length
-                    while (remaining > 0) {
-                        val readStarted = System.nanoTime()
-                        val count = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
-                        readNanos += System.nanoTime() - readStarted
-                        check(count >= 0) { "Source ended before declared part size" }
-                        val writeStarted = System.nanoTime()
-                        sink.write(buffer, 0, count)
-                        writeNanos += System.nanoTime() - writeStarted
-                        remaining -= count
-                        transferred += count
-                    }
-                    trace?.event("body_written", partNumber = partNumber, bytes = transferred,
-                        durationMillis = UploadTrace.millis(System.nanoTime() - bodyStarted),
-                        readMillis = UploadTrace.millis(readNanos), writeMillis = UploadTrace.millis(writeNanos),
-                        detail = "openSeekMs=$openMillis")
-                }
-            }
         }
     }
 
@@ -482,7 +530,11 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         }
 
     private companion object {
-        const val OPTIMIZED_UPLOAD_CONCURRENCY = 4
+        @Volatile private var db: TransferDatabase? = null
+        fun database(context: Context): TransferDatabase = db ?: synchronized(this) {
+            db ?: Room.databaseBuilder(context.applicationContext, TransferDatabase::class.java,
+                "fluxio-transfers.db").build().also { db = it }
+        }
         fun failureDetail(error: Throwable): String = error.javaClass.simpleName +
             (error.message?.takeIf { it.startsWith("Request failed (HTTP ") }?.let { ":$it" } ?: "")
     }

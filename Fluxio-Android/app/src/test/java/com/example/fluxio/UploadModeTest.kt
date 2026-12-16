@@ -5,8 +5,8 @@ import org.junit.Test
 
 class UploadModeTest {
     @Test
-    fun exposesDistinctNormalAndOptimizedChoices() {
-        assertEquals("Upload bình thường — single PUT", UploadMode.NORMAL.label)
-        assertEquals("Upload tối ưu — multipart", UploadMode.OPTIMIZED.label)
+    fun flavorMatchesPackageAndLabel() {
+        assertEquals("com.example.fluxio.${BuildConfig.FLAVOR}", BuildConfig.APPLICATION_ID)
+        assertEquals(BuildConfig.FLAVOR, UploadMode.valueOf(BuildConfig.FLAVOR.uppercase()).label.lowercase())
     }
 }

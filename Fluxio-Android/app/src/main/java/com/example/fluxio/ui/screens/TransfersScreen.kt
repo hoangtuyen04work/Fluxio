@@ -30,6 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.fluxio.TransferViewModel
+import com.example.fluxio.transfer.upload.UploadProgress
+import kotlinx.coroutines.flow.StateFlow
+import com.example.fluxio.ui.model.TransferDirectionUi
 import com.example.fluxio.ui.model.ActiveTransferUi
 import com.example.fluxio.ui.model.TransferHistoryItem
 import com.example.fluxio.ui.model.TransferStatusUi
@@ -64,9 +67,14 @@ fun TransfersScreen(
                 val active = model.activeTransfer
                 if (active != null) {
                     ActiveTransferCard(
+                        progress = model.uploadProgress,
                         transfer = active,
+                        onPause = model::pauseUpload,
+                        stopping = model.stopping,
                         onCancel = model::cancelCurrentTransfer
                     )
+                } else if (model.recoverable != null) {
+                    PendingUploadCard(model)
                 } else {
                     IdleTransferCard()
                 }
@@ -83,6 +91,7 @@ fun TransfersScreen(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold
                     )
+                    ExportButton(model)
                     if (model.transferHistory.isNotEmpty()) {
                         TextButton(onClick = model::clearHistory) {
                             Text("Xóa lịch sử")
@@ -130,10 +139,17 @@ fun TransfersScreen(
 }
 
 @Composable
-private fun ActiveTransferCard(
+internal fun ActiveTransferCard(
+    progress: StateFlow<UploadProgress>,
     transfer: ActiveTransferUi,
+    onPause: (() -> Unit)? = null,
+    stopping: Boolean = false,
     onCancel: () -> Unit
 ) {
+    if (transfer.direction == TransferDirectionUi.UPLOAD) {
+        UploadMonitor(progress, transfer, onPause, stopping, onCancel)
+        return
+    }
     ElevatedCard(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.elevatedCardColors(
@@ -177,7 +193,6 @@ private fun ActiveTransferCard(
             }
 
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -193,6 +208,27 @@ private fun ActiveTransferCard(
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun PendingUploadCard(model: TransferViewModel) {
+    val pending = model.recoverable ?: return
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(pending.name, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(if (pending.completing)
+                "Tệp đã gửi đủ. Thử xác nhận lại hoặc đăng nhập lại nếu phiên đã hết hạn."
+            else "Phiên chưa hoàn tất. Nếu tệp không còn truy cập được, hãy bỏ phiên và chọn lại tệp.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = model::retryPendingUpload, enabled = !model.busy) {
+                    Text(if (pending.completing) "Xác nhận lại" else "Tiếp tục")
+                }
+                if (!pending.completing) {
+                    TextButton(onClick = model::abandonPendingUpload, enabled = !model.busy) { Text("Bỏ phiên") }
                 }
             }
         }
@@ -224,7 +260,7 @@ private fun IdleTransferCard() {
 }
 
 @Composable
-private fun HistoryItemCard(
+internal fun HistoryItemCard(
     item: TransferHistoryItem,
     onCopyFileId: (String) -> Unit
 ) {
@@ -232,13 +268,13 @@ private fun HistoryItemCard(
         TransferStatusUi.COMPLETED -> MaterialTheme.colorScheme.secondaryContainer
         TransferStatusUi.FAILED -> MaterialTheme.colorScheme.errorContainer
         TransferStatusUi.CANCELLED -> MaterialTheme.colorScheme.surfaceVariant
-        TransferStatusUi.RUNNING -> MaterialTheme.colorScheme.primaryContainer
+        TransferStatusUi.PAUSED, TransferStatusUi.RUNNING -> MaterialTheme.colorScheme.primaryContainer
     }
     val badgeTextColor = when (item.status) {
         TransferStatusUi.COMPLETED -> MaterialTheme.colorScheme.onSecondaryContainer
         TransferStatusUi.FAILED -> MaterialTheme.colorScheme.onErrorContainer
         TransferStatusUi.CANCELLED -> MaterialTheme.colorScheme.onSurfaceVariant
-        TransferStatusUi.RUNNING -> MaterialTheme.colorScheme.onPrimaryContainer
+        TransferStatusUi.PAUSED, TransferStatusUi.RUNNING -> MaterialTheme.colorScheme.onPrimaryContainer
     }
 
     ElevatedCard(
@@ -303,6 +339,7 @@ private fun HistoryItemCard(
                 }
             }
 
+            item.report?.let { ReportDetails(it) }
             if (item.message.isNotBlank()) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
                 Text(

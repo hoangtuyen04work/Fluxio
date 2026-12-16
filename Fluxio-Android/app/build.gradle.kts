@@ -23,6 +23,20 @@ android {
         )
     }
 
+    flavorDimensions += "transfer"
+    productFlavors {
+        create("normal") {
+            dimension = "transfer"
+            applicationIdSuffix = ".normal"
+            manifestPlaceholders["appLabel"] = "Fluxio Normal"
+        }
+        create("optimized") {
+            dimension = "transfer"
+            applicationIdSuffix = ".optimized"
+            manifestPlaceholders["appLabel"] = "Fluxio Optimized"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -31,7 +45,15 @@ android {
                 "proguard-rules.pro"
             )
         }
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            isDebuggable = false
+        }
     }
+    sourceSets.getByName("benchmark").res.directories.add("src/debug/res")
+    testBuildType = providers.gradleProperty("fluxioTestBuildType").getOrElse("debug")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

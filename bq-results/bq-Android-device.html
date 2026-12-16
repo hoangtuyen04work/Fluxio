@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxio • Khung hình, mạng và khôi phục</title>
+<style>
+:root{--ink:#122941;--soft:#526574;--line:#d6e0e3;--bg:#f4f6f5;--a:#aa5115;--b:#007261}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:1120px;padding:30px 4vw 54px;margin:auto}
+header,.legend,nav,.pairs,.split,.btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+header strong{letter-spacing:.11em}header span{font-size:.89rem;color:var(--soft)}
+h1{font-size:clamp(1.7rem,4vw,2.65rem);letter-spacing:-.04em;margin:28px 0 6px;line-height:1.22}
+h2{font-size:1.25rem;margin:0 0 12px}p{margin:0 0 16px;color:var(--soft)}
+article{background:white;border-radius:19px;border:1px solid var(--line);padding:clamp(15px,2.3vw,28px);margin:16px 0}
+nav{gap:7px}button{cursor:pointer;font:inherit;font-size:.9em;font-weight:600;padding:9px 13px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--b)}
+.legend{margin-left:auto;font-size:.88rem;font-weight:700}
+.na{color:var(--a)}.op{color:var(--b)}
+.split{justify-content:space-between}.split h2{margin:0}.pairs{gap:0;align-items:stretch;margin:22px 0}
+.pairs div{flex:1;padding:5px 20px;border-left:1px solid var(--line)}.pairs div:first-child{padding-left:0;border:0}
+.pairs b{font-size:clamp(1.28rem,3vw,1.95rem);display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+small{font-size:.84rem;color:var(--soft)}#plot{padding:12px 0 4px;border-top:1px solid var(--line)}
+.group{display:grid;grid-template-columns:92px 1fr;align-items:center;padding:10px 0}.group strong{font-size:.95rem}
+.track{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}
+.bar{background:var(--a);height:17px;border-radius:0 4px 4px 0}.track+.track .bar{background:var(--b)}
+.scroll{overflow:auto}table{width:100%;font-size:.9rem;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 8px}th{font-size:.84rem;color:var(--soft)}td:first-child,th:first-child{text-align:left}
+.note{border-left:3px solid var(--b);padding-left:14px;margin:12px 0 0}summary{cursor:pointer;font-weight:700}
+a{color:var(--b)}@media(max-width:680px){.pairs div{padding:4px 9px}.pairs{gap:12px}.legend{margin:0}.group{grid-template-columns:69px 1fr}header{gap:5px}}@media print{button[aria-pressed=false]{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>FLUXIO &nbsp; / &nbsp; NHÓM 9</strong><a href="bq-Android-24MiB.html">Hai APK · MinIO ↗</a><a href="bq-LIVE-95ce7524.html">M1–M4 khi tải tệp 36 MiB ↗</a></header>
+<h1>Ba phép thử trên Android</h1>
+<p>Android 14 · API 34 · Máy ảo x86_64 · 16/12/2026</p>
+<article>
+<nav id="metrics" aria-label="Chọn phép thử"></nav>
+<section aria-live="polite">
+<h2 id="title" style="margin-top:24px"></h2>
+<p id="description"></p>
+<div class="pairs" id="summary"></div>
+<div class="legend"><span id="before" class="na"></span><span class="op">● FULL</span></div>
+<div id="plot"></div><p class="note" id="detail"></p>
+</section>
+</article>
+<article>
+<h2 id="tableTitle"></h2><div class="scroll"><table id="data"></table></div>
+<p id="notes" style="margin:16px 0 0"></p>
+</article>
+<article>
+<h2>Tiếp tục sau khi ứng dụng bị dừng</h2>
+<p>Trong bài thử riêng, Android cấp quyền đọc qua trình chọn tệp. Tiến trình 7987 dừng sau khi xác nhận hai trong bốn phần. Tiến trình 8286 đọc lại thông tin phiên, đối chiếu SHA-256 từng phần với Room và trạng thái máy chủ, sau đó gửi hai phần còn thiếu.</p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;color:white;font-weight:600">
+<div style="background:#365475;padding:10px 0;border-radius:8px">1 MiB</div><div style="background:#365475;padding:10px 0;border-radius:8px">1 MiB</div><div style="background:#007261;padding:10px 0;border-radius:8px">1 MiB</div><div style="background:#007261;padding:10px 0;border-radius:8px">1 MiB</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:6px 0 16px"><small>Đã xác nhận trước khi dừng</small><small>Gửi sau khi khởi động lại</small></div>
+<p>Máy chủ thử từ chối phần trùng và kiểm tra nội dung từng phần. Tệp tạm còn sót giảm từ 1 xuống 0. Khi nguồn bị xóa, ứng dụng nhận diện lỗi và cho phép bỏ phiên. Dữ liệu này chưa chứng minh tác vụ tiếp tục chạy khi tiến trình đã chết.</p>
+<a href="bq-RESTART-4d744f18.csv">CSV khởi động lại</a> · <a href="bq-SOURCE-55017e45.csv">CSV mất nguồn</a>
+</article>
+<p>Các cặp dùng cùng APK Optimized. FULL bật cả sáu chính sách. NO_Mx chỉ tắt cơ chế đang xét. Máy chủ HTTP phục vụ thử lỗi, tách biệt với đợt đo Spring Boot và MinIO.</p>
+<a href="bq-M3-589cbfa4.csv">CSV khung hình</a> · <a href="bq-M5-160de5c0.csv">CSV kết nối</a> · <a href="bq-M6-589cbfa4.csv">CSV hủy</a> · <a href="bq-M3-589cbfa4.perfetto-trace" download>Vết Perfetto</a>
+</main>
+<script>
+const rows={"M3":[{"index":0,"stage":"warmup","preset":"FULL","durationMs":3000,"publications":34,"frames":11,"overDeadline":11,"p50Us":52167,"p95Us":123097,"droppedReports":0},{"index":1,"stage":"warmup","preset":"NO_M3","durationMs":3005,"publications":389,"frames":50,"overDeadline":48,"p50Us":76833,"p95Us":168276,"droppedReports":0},{"index":2,"stage":"pair","preset":"NO_M3","durationMs":3006,"publications":389,"frames":49,"overDeadline":45,"p50Us":69312,"p95Us":197127,"droppedReports":0},{"index":3,"stage":"pair","preset":"FULL","durationMs":3002,"publications":34,"frames":32,"overDeadline":30,"p50Us":28842,"p95Us":67096,"droppedReports":0},{"index":4,"stage":"pair","preset":"FULL","durationMs":3000,"publications":34,"frames":28,"overDeadline":25,"p50Us":23307,"p95Us":57696,"droppedReports":0},{"index":5,"stage":"pair","preset":"NO_M3","durationMs":3009,"publications":389,"frames":68,"overDeadline":60,"p50Us":64765,"p95Us":108539,"droppedReports":0},{"index":6,"stage":"pair","preset":"NO_M3","durationMs":3000,"publications":389,"frames":66,"overDeadline":58,"p50Us":57757,"p95Us":127340,"droppedReports":0},{"index":7,"stage":"pair","preset":"FULL","durationMs":3001,"publications":34,"frames":31,"overDeadline":19,"p50Us":20472,"p95Us":61489,"droppedReports":0},{"index":8,"stage":"pair","preset":"FULL","durationMs":3006,"publications":34,"frames":29,"overDeadline":20,"p50Us":22425,"p95Us":50644,"droppedReports":0},{"index":9,"stage":"pair","preset":"NO_M3","durationMs":3002,"publications":389,"frames":93,"overDeadline":61,"p50Us":52176,"p95Us":90553,"droppedReports":0}],"M5":[{"index":0,"preset":"NO_M5","attempts":4,"attemptsOffline":3,"retries":3,"waitedForNetwork":"false","onlineMs":12908,"completedMs":15654,"afterOnlineMs":2746},{"index":1,"preset":"FULL","attempts":2,"attemptsOffline":1,"retries":1,"waitedForNetwork":"true","onlineMs":13813,"completedMs":14931,"afterOnlineMs":1117},{"index":2,"preset":"FULL","attempts":2,"attemptsOffline":1,"retries":1,"waitedForNetwork":"true","onlineMs":13594,"completedMs":13754,"afterOnlineMs":159},{"index":3,"preset":"NO_M5","attempts":4,"attemptsOffline":3,"retries":3,"waitedForNetwork":"false","onlineMs":11472,"completedMs":15130,"afterOnlineMs":3657}],"M6":[{"index":0,"preset":"NO_M6","cancelToJoinUs":1505365,"cancelToEofObservedUs":1505438,"callCancelled":"false"},{"index":1,"preset":"FULL","cancelToJoinUs":9208,"cancelToEofObservedUs":9320,"callCancelled":"true"},{"index":2,"preset":"FULL","cancelToJoinUs":3857,"cancelToEofObservedUs":4052,"callCancelled":"true"},{"index":3,"preset":"NO_M6","cancelToJoinUs":1490523,"cancelToEofObservedUs":1490607,"callCancelled":"false"},{"index":4,"preset":"NO_M6","cancelToJoinUs":1469233,"cancelToEofObservedUs":1469385,"callCancelled":"false"},{"index":5,"preset":"FULL","cancelToJoinUs":11385,"cancelToEofObservedUs":11512,"callCancelled":"true"},{"index":6,"preset":"FULL","cancelToJoinUs":23432,"cancelToEofObservedUs":23556,"callCancelled":"true"},{"index":7,"preset":"NO_M6","cancelToJoinUs":1588186,"cancelToEofObservedUs":1588292,"callCancelled":"false"}]};
+const settings=[
+['M3','M3 · Compose','Thời gian khung hình ở phân vị 95','p95Us',1000,
+'Thẻ tiến trình Compose nhận lại cùng 384 sự kiện ghi và 4 xác nhận trong 3 giây. Mỗi thanh là P95 của một lượt. Biểu đồ loại hai lượt làm nóng.',
+'Số lần phát trạng thái giảm từ 389 xuống 34 mỗi lượt. Tỷ lệ khung vượt hạn vẫn cao, từ 224/276 (81,2%) xuống 94/120 (78,3%). Tổng số khung được vẽ khác nhau. Không suy ra FPS từ số lần phát tiến độ.',
+['Cấu hình','Lượt','Phát','Khung','Quá hạn','P50 (ms)','P95 (ms)'],
+r=>[r.preset,r.index,r.publications,r.frames,r.overDeadline,fmt(r.p50Us/1000),fmt(r.p95Us/1000)],
+'FrameMetrics đo các khung bắt đầu trong cửa sổ thử. Trung vị P95 được tính trên bốn giá trị P95 từng lượt. Không ghép tất cả khung làm một mẫu.'],
+['M5','M5 · Kết nối','Thời gian từ lúc thấy mạng trở lại đến khi PUT thành công','afterOnlineMs',1,
+'Chuyển máy ảo sang chế độ máy bay và thử PUT 64 KiB. Yêu cầu khôi phục mạng sau 7,5 giây. Đo từ lúc quan sát được mạng mặc định để tách thời gian Android khôi phục kết nối.',
+'NO_M5 thực hiện ba lần gọi lúc ngoại tuyến mỗi lượt. FULL chỉ gọi một lần, rồi đợi NetworkCallback. Mỗi cấu hình có hai mẫu, chưa đủ để dự đoán độ trễ trên mạng di động.',
+['Cấu hình','Lượt','Gọi khi mất mạng','Có mạng (ms)','Kết thúc (ms)','Sau kết nối (ms)'],
+r=>[r.preset,r.index,r.attemptsOffline,r.onlineMs,r.completedMs,r.afterOnlineMs],
+'Mốc 0 là lúc bắt đầu gọi HTTP sau khi Android báo mất mạng. Máy chủ thử nằm trên máy tính, truy cập qua 10.0.2.2.'],
+['M6','M6 · Hủy HTTP','Độ trễ từ yêu cầu hủy đến khi coroutine dừng','cancelToJoinUs',1000,
+'Máy chủ thử đã nhận đủ PUT 64 KiB và không trả header. Cùng giới hạn chờ đọc 1.500 ms. FULL truyền lệnh hủy tới OkHttp, NO_M6 chỉ hủy coroutine.',
+'FULL đóng kết nối sớm trong cả bốn cặp. NO_M6 thường phải chờ gần hết timeout của bài thử. Phép đo chưa gồm bước báo hủy phiên với backend.',
+['Cấu hình','Lượt','Đã gọi hủy HTTP','Dừng (ms)','Quan sát EOF (ms)'],
+r=>[r.preset,r.index,r.callCancelled==="true"?"Có":"Không",fmt(r.cancelToJoinUs/1000),fmt(r.cancelToEofObservedUs/1000)],
+'Đầu bên kia kiểm tra EOF sau khi coroutine đã dừng. Đây là thời điểm quan sát, không phải thời điểm gói TCP tới.']
+];
+const el=id=>document.getElementById(id),fmt=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
+function median(a){const x=a.slice().sort((a,b)=>a-b);return (x[x.length/2]+x[x.length/2-1])/2}
+function show(i){
+ const [key,btn,title,field,scale,desc,detail,head,cells,notes]=settings[i];
+ const data=rows[key].filter(r=>r.stage!=='warmup');
+ const a=data.filter(r=>r.preset!=='FULL').map(r=>r[field]/scale),b=data.filter(r=>r.preset==='FULL').map(r=>r[field]/scale);
+ const max=Math.max(...a,...b),label='NO_'+key;
+ el('title').textContent=title;el('description').textContent=desc;el('before').textContent='● '+label;
+ const card=(name,v,color)=>'<div><small>'+name+'</small><b class="'+color+'">'+v+'</b></div>';
+ el('summary').innerHTML=card('Trung vị '+label,fmt(median(a))+' ms','na')+card('Trung vị FULL',fmt(median(b))+' ms','op')+card('Số cặp FULL thấp hơn',a.filter((v,j)=>b[j]<v).length+'/'+a.length,'');
+ const track=v=>'<div class="track"><div class="bar" style="width:'+v/max*65+'%"></div>'+fmt(v)+'</div>';
+ el('plot').innerHTML=a.map((v,j)=>'<div class="group"><strong>Cặp '+(j+1)+'</strong><div>'+track(v)+track(b[j])+'</div></div>').join('');
+ el('detail').textContent=detail;el('notes').textContent=notes;el('tableTitle').textContent='Số đo từng lượt · '+key;
+ const line=(values,tag)=>'<tr>'+values.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('')+'</tr>';
+ el('data').innerHTML='<thead>'+line(head,'th')+'</thead><tbody>'+data.map(r=>line(cells(r),'td')).join('')+'</tbody>';
+ Array.from(el('metrics').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+settings.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[1];b.onclick=()=>show(i);el('metrics').append(b)});show(0)
+</script></html>

@@ -1,0 +1,174 @@
+# Nhật ký làm việc Fluxio
+
+Ghi theo thứ tự thời gian, thêm mục mới ở cuối. Thời gian dùng Asia/Saigon. Không ghi credential hoặc signed URL.
+
+## 15/12/2026 — Khảo sát và định hướng nghiên cứu Android
+
+### Yêu cầu và quyết định
+
+- Phân tích chủ đề các nhóm từ workbook; tham khảo báo cáo và slide nhóm 7.
+- Android là trung tâm của Fluxio; giữ đề tài truyền tệp.
+- Chỉ hai bản Normal/Optimized; Normal là baseline phổ thông xây cho nghiên cứu; Optimized tái sử dụng và phát triển các kỹ thuật có ích.
+- Sáu hướng đã chốt: bộ nhớ–I/O, lập lịch, Compose/progress, checkpoint, kết nối/retry, vòng đời/cancellation.
+- Người dùng có hai ngày, một mình với AI code. Lịch 30 ngày trong plan phải thu gọn trước triển khai.
+
+### Đã làm
+
+- Đọc nguồn đăng ký, mã cốt lõi Android/backend, đặc tả và benchmark cũ.
+- Đọc báo cáo nhóm 7, toàn bộ 15 trang slide và hình minh họa.
+- Tạo `docs/research/FLUXIO_ANDROID_RESEARCH_PLAN_A_Z.md`: 26 mục, 26 mốc A–Z, sáu phương pháp, thiết kế hai APK và protocol thực nghiệm.
+- Kiểm tra cấu trúc plan: 26 mục theo thứ tự, mốc A–Z đủ, code fence cân bằng, không còn TODO/TBD/FIXME tại thời điểm kiểm tra.
+- Tạo và chuyển sang `bq-dev` sau khi lệnh Git ghi `.git` được cho phép. Không commit/push.
+- Dọn 19 file tạm trong `tmp/group7-review`; thư mục tmp rỗng được xóa. Giữ tài liệu nguồn, benchmark và thư mục artifact cũ có Git tracking.
+
+### Phát hiện quan trọng
+
+- NORMAL hiện tại đã streaming; không thể dùng nó làm bằng chứng tiết kiệm RAM so với đọc nguyên file khi không có đối chứng đó.
+- Luồng UI qua FluxioClient/ViewModel khác engine Room/WorkManager đã xây riêng; cần tích hợp thật trước khi nhận là tính năng đang dùng.
+- Concurrency hiện tại cố định; part size cố định trong phiên; không tùy tiện đổi part size khi resume.
+- Đo cũ có cả trường hợp multipart chậm hơn; không có bảo đảm cấu hình mới luôn thắng.
+- Heap sampler và UID TX có giới hạn; không suy ra toàn RAM, pin hoặc redundant payload chính xác.
+
+### Kiểm chứng và giới hạn
+
+- Có kiểm tra filesystem, Git branch/status và xác nhận target temp đã xóa.
+- Chưa sửa mã ứng dụng, chưa tạo flavor/APK mới.
+- Chưa chạy build, unit test, Android integration hoặc benchmark mới trong phiên này.
+- Mã/doc/report cũ không được coi là đã xác minh runtime bởi lượt đọc này.
+
+### Thay đổi không thuộc assistant cần bảo toàn
+
+- DOCX Meetio được đánh dấu xóa; PPTX minh họa được sửa; PDF minh họa và `thamkhao/` chưa tracked. Không tự restore/xóa các thay đổi này.
+
+## 15/12/2026 — Thiết lập ghi chú bàn giao theo yêu cầu
+
+### Yêu cầu
+
+Ghi report/note sau khi làm và hoàn thành để phiên mới tiếp tục trực tiếp, không đọc toàn dự án từ đầu.
+
+### Tệp tạo
+
+- `AGENTS.md`: hướng dẫn đọc handoff/log trước, rà code theo phạm vi, cập nhật note mỗi giai đoạn và cuối phiên.
+- `docs/research/HANDOFF.md`: quyết định mới nhất, hiện trạng, bản đồ mã, Git, việc hoàn thành, bước tiếp theo và giới hạn kiểm chứng.
+- `docs/research/SESSION_LOG.md`: lịch sử phiên và mẫu ghi tiếp.
+
+### Kiểm tra
+
+- Xác minh nhánh `bq-dev` và working tree trước khi tạo ghi chú.
+- Kiểm tra ba file tạo thành công, các liên kết handoff/log/plan có đích tồn tại.
+- Không chạy test ứng dụng vì thay đổi chỉ là tài liệu và hướng dẫn làm việc.
+
+### Tiếp theo
+
+Khi có yêu cầu triển khai, cập nhật lịch hai ngày và kiểm tra môi trường build/thiết bị; bắt đầu flavor/common engine/telemetry. Không tự nhận sáu tối ưu đã hoàn thành.
+
+## 15/12/2026 — Đặt nhãn bq cho thư mục công việc mới
+
+- Yêu cầu: thư mục mới mang nhãn `bq-xxx` để phân biệt với tài nguyên cũ.
+- Tạo `bq-work/`, chuyển vào ba file `HANDOFF.md`, `SESSION_LOG.md`, `FLUXIO_ANDROID_RESEARCH_PLAN_A_Z.md`; xóa `docs/research/` vì rỗng.
+- Cập nhật đường dẫn bắt đầu phiên trong `AGENTS.md` và quyết định trong handoff; đồng bộ đường dẫn dự kiến trong plan.
+- Quy ước tiếp theo: `bq-reports`, `bq-results`, `bq-tmp` khi cần; không đổi tên source, thư mục công cụ hay thư mục cũ.
+- Kiểm chứng: ba file tồn tại tại vị trí mới; đường dẫn AGENTS trỏ đúng. Không thay đổi code ứng dụng, không cần chạy test ứng dụng.
+- Đường dẫn `docs/research/` trong những mục lịch sử phía trên là vị trí trước khi di chuyển, không phải nơi làm việc hiện tại.
+
+## 15/12/2026 — Dọn tài liệu ngoài đề tài và quay lại tối ưu Android
+
+- Theo yêu cầu người dùng, xóa báo cáo, script, kết quả quét và ghi chú chi tiết về chẩn đoán dung lượng trong workspace.
+- Giữ AGENTS.md, kế hoạch A–Z, handoff và lịch sử nghiên cứu Android; nhánh bq-dev. Không sửa mã nguồn hoặc thay đổi khác có sẵn.
+- Kiểm tra thư mục chẩn đoán không còn, ba tài liệu bq-work còn đủ. Không chạy test ứng dụng vì chỉ dọn tài liệu.
+- Bước tiếp theo: rút kế hoạch triển khai hai ngày, kiểm tra môi trường và phát triển hai bản Normal/Optimized khi được giao.
+
+## Mẫu cho mục tiếp theo
+
+```text
+## YYYY-MM-DD — Tên giai đoạn
+Yêu cầu / quyết định:
+Tệp đã thay đổi:
+Đã triển khai:
+Kiểm chứng và bằng chứng:
+Chưa làm / giới hạn / blocker:
+Bước tiếp theo, tệp/lớp cần đọc:
+```
+
+## 16/12/2026 — Hai APK Android và kiểm tra truyền tệp
+
+- Yêu cầu bắt đầu lập trình trên bq-dev. Giữ nguyên thay đổi tài liệu có sẵn. Không commit, push hoặc sửa backend.
+- Cập nhật lịch hai ngày trong FLUXIO_ANDROID_RESEARCH_PLAN_A_Z.md, đánh dấu đối chứng cũ trong OpenSpec. Xem [hướng dẫn](ANDROID_DEMO.md) và [báo cáo kiểm tra](ANDROID_SMOKE_2026-12-16.md).
+- Trong Fluxio-Android đã sửa build.gradle.kts của app, manifest, cấu hình mạng dev, MainActivity, FilesScreen, TransfersScreen, FluxioClient, AppDiagnostics, RoomTransferStore, TransferDao, UploadRetryPolicy và test. Thêm AndroidUploadSource.kt, AndroidUploadPolicy.kt, AndroidUploadHttp.kt. Cùng multipart cho hai flavor. Có preset bỏ từng M1–M6, không thêm ứng dụng.
+- Kiểm chứng Gradle build và lintVital thành công sau khi bổ sung includeSubdomains cho mạng cục bộ. 40/40 unit test mỗi bản gồm AndroidUploadTest. 2/2 test Android mỗi bản gồm MultipartAndroidTest trên AVD Android 14 tạm. Cài song song và khởi động cả hai MainActivity thành công. Đã đóng và dọn AVD tạm. git diff --check sạch.
+- HTTP thử nghiệm cục bộ, tệp 2.097.305 byte ghép đúng, không PUT trùng khi phát lại complete sau 401. Normal/Optimized phát trạng thái 43/12 lần, ghi tạm 8/0 lần. Mỗi bản mới một lượt, không dùng làm benchmark tốc độ.
+- Còn thiếu backend thật, checksum sau download, đo khung hình, kiểm tra mất mạng và phục hồi sau kill. M6 hiện hủy HTTP, chưa có executor nền. Tiếp tục từ mục 9 HANDOFF.md và FluxioClient.uploadMultipart.
+
+## 16/12/2026 — Kiểm chứng trên Spring Boot, PostgreSQL và MinIO
+
+- Tiếp tục triển khai Android. Sửa FluxioClient, AndroidUploadSource, MultipartResumePlanner và test, RoomTransferStore, AppDiagnostics. Băm theo từng phần khi truyền, kiểm tra hash vùng nguồn khi tiếp tục, gửi lại phần thiếu bằng chứng, dọn staging sót khi chuẩn bị nguồn. Không sửa backend.
+- Thêm RealStackTest.kt, bq-work/Run-AndroidPilot.ps1, Measure-AndroidPilot.ps1. Sửa lỗi khởi động MinIO trả lời kiểm tra sống trước khi tạo được bucket. Cập nhật ANDROID_DEMO.md, HANDOFF.md và [báo cáo](ANDROID_PILOT_2026-12-16.md). Lưu bq-results/bq-Study-992a9a60.csv và bq-Android-24MiB.html.
+- Build Gradle benchmark và lintVital đạt. 42 unit test và 2 Android test hồi quy mỗi bản đều đạt. Maven package offline -DskipTests. 20 lượt RealStackTest đạt gồm 2 làm nóng, 8 đối chứng, 9 thăm dò, 1 phục hồi. Xác minh CSV có 20 runId riêng, 19 hash nguồn đầu giống nhau, lượt cuối khác do sửa một byte. Kiểm tra phép tính PowerShell và 6 lựa chọn biểu đồ bằng JavaScript. Chưa kiểm tra hình thức trên trình duyệt.
+- Giới hạn và bước tiếp theo ở mục 9 HANDOFF.md. Đang dùng viewModelScope, chưa đo mạng gián đoạn, độ trễ hủy trên Android, khung hình và process death thực tế. Đã đóng AVD, dọn dữ liệu thử tạm, đóng Docker Desktop như trước phiên. Không commit hay push.
+
+## 16/12/2026 — Đo M3, M5, M6 và kiểm tra khôi phục sau khi tiến trình chết
+
+- Theo yêu cầu làm tiếp, sửa MainActivity, FluxioClient, AppDiagnostics, TransfersScreen. Thêm thẻ Tiếp tục/Bỏ phiên, phát lại complete không cần tệp. Sửa MultipartAndroidTest, thêm DeviceProbeTest, Run-AndroidDeviceProbes.ps1, bq_device_fixture.py. Hướng dẫn ở ANDROID_DEMO.md, số liệu và hạn chế ở [báo cáo thiết bị](ANDROID_DEVICE_2026-12-16.md).
+- Build Gradle hai benchmark, lintVital, 42/42 unit test và 2/2 Android test hồi quy mỗi bản. Kiểm tra M3/M5/M6 trên Optimized qua preset. Kết quả bq-results/bq-M3-589cbfa4.csv và .perfetto-trace, bq-M5-160de5c0.csv, bq-M6-589cbfa4.csv, bq-RESTART-4d744f18.csv, bq-SOURCE-55017e45.csv, bq-Android-device.html. Chrome headless 375/1200 px thử 9 nút của 2 trang biểu đồ, không lỗi JS hay tràn chiều ngang.
+- Lỗi máy chủ HTTP thử đóng kết nối và mất truy cập URI tạm sau khi kill đã được xử lý bằng Connection close tường minh và chọn tệp SAF với quyền đọc lưu lâu dài. Tiến trình khác chỉ gửi 2/4 MiB còn thiếu. Thử xóa nguồn và bỏ phiên đạt. Không thay đổi backend, không chạy lại thử MinIO. Máy ảo đã tắt chế độ máy bay, dừng và dọn. Không commit/push.
+- Bước tiếp theo ở mục 9 HANDOFF.md. Phân biệt FrameMetrics khi phát lại tiến độ, HTTP thử lỗi và MinIO thật. Chưa đo điện thoại vật lý, chưa có tác vụ nền độc lập.
+
+## 16/12/2026 — Đo M1–M4 khi đang truyền tệp và chuẩn bị demo
+
+- Người dùng yêu cầu kiểm tra tiến độ và tiếp tục hoàn thiện. Đã kiểm tra bq-dev, tính lại CSV MinIO, đối chiếu hash hai APK với giai đoạn 3. Không sửa mã ứng dụng, backend hoặc tài liệu cũ của người dùng. Chưa commit/push. Quyền push từng báo 403 ở lần kiểm tra trước.
+- Sửa DeviceProbeTest.kt, bq-work/bq_device_fixture.py, Run-AndroidDeviceProbes.ps1. Thêm measure_live.py, test_live.py. Cập nhật ANDROID_DEMO.md, HANDOFF.md, OpenSpec progress.md. Thêm [kết quả](ANDROID_LIVE_2026-12-16.md), [kịch bản 7 phút](ANDROID_DEFENSE.md), bq-results/bq-LIVE-95ce7524.csv và .html. Thêm liên kết giữa trang mới và bq-Android-24MiB.html, bq-Android-device.html.
+- Gradle offline thành công 173 tác vụ, 14 chạy mới, unit test dùng lại XML đạt 42/42 mỗi flavor. Chạy lại AndroidJUnitRunner 2/2 mỗi bản trên AVD 34. 22/22 lượt liveUpload đạt, 2 làm nóng, 20 lượt đo. 4/4 test Python đạt, kiểm tra CSV và tái tạo HTML. Chrome 375 và 1200 px mở được 4 mục, 32 thanh, 13 dòng số liệu. Đã dừng máy chủ thử và AVD, dọn dữ liệu thử. Không chạy lại MinIO, phát lại M3, M5, M6 hay bài dừng tiến trình.
+- M1/M2 cải thiện 4/4 khối. M3 còn nhiều khung quá hạn, M4 chưa giảm CPU ổn định. Chưa kiểm tra toàn màn hình, máy thật hoặc worker nền độc lập. Bước tiếp theo ở mục 9 HANDOFF.md.
+
+## 16/12/2026 — Trình diễn trực tiếp M1–M6 trong hai APK
+
+- Người dùng muốn ứng dụng tự trình diễn và đo sáu phương pháp. Thêm UploadExecution.kt, UploadService, ExperimentScreen.kt, TransferReport.kt, FileProvider benchmark và hai manifest. Sửa MainActivity, FluxioClient, AppDiagnostics, AndroidUploadHttp/Policy, UiModels, LoginScreen, TransfersScreen, AndroidUploadTest. Thêm ExperimentScreenTest, Run-AndroidLab.ps1, mở rộng bq_device_fixture.py và test_live.py. Xem [phòng thử](ANDROID_LAB.md), [báo cáo](ANDROID_LAB_2026-12-16.md), ANDROID_DEMO, ANDROID_DEFENSE, HANDOFF.
+- Gradle offline thành công 173 tác vụ, 44/44 unit test và 2/2 Android test hồi quy mỗi bản. 5 Python test đạt. Một lần AVD bị System UI che và test không tìm được nút. Sửa duyệt cây trợ năng, build lại riêng gói AndroidTest. Đạt 4 kịch bản gồm 503 FULL, pause/resume khi Activity dừng và tạo lại, TWO_WORKERS và Normal. Bấm chọn FULL và xuất CSV qua trình chọn tệp Android ở lượt không có lỗi. Ảnh, bảng điều khiển và CSV trong bq-results/bq-lab-5e6fa660. Đã dừng máy chủ localhost, dọn AVD riêng.
+- Mẫu 36 MiB có kiểm tra SHA-256 từng phần. Một lượt mỗi cấu hình không dùng để kết luận mức tăng tốc. Chưa chạy lại MinIO, Perfetto, kill process, thử thiết bị vật lý. Không sửa backend, không commit/push. Việc tiếp theo ở HANDOFF mục 9.
+- Đã kiểm tra 6 runId duy nhất trong 5 CSV, các liên kết cục bộ và hash APK. Đóng gói bq-results/bq-Fluxio-Android-20261216.zip, kiểm tra CRC 26 tệp đạt, SHA-256 3E56D2A9A9695D7B4C402548F8E9FE5FF9CB46BB89AEDE6C4ADEB3E62719D61D. Bỏ qua gói ZIP trong Git theo bq-results/.gitignore.
+
+## 16/12/2026 — Hoàn thiện PowerPoint Fluxio nhóm 9
+
+- Theo yêu cầu làm PPTX trước, tham khảo 15 trang PDF của nhóm 7, đối chiếu thành viên và tên đề tài với bảng L03. Tạo [bản thuyết trình](../bq-presentation/Fluxio-Nhom-9.pptx), nguồn bq-work/bq-slides gồm deck.mjs, finish.mjs, Image3.png và .gitignore. Cập nhật HANDOFF mục 9. Dùng Segoe UI vì máy thiếu Be Vietnam Pro. Không ghi tên giảng viên khi chưa xác nhận cho nhóm 9.
+- Đã kiểm tra gói, bố cục, nhập lại, mở bằng PowerPoint, xuất và xem 15 trang. Có 15 Notes kèm nguồn, 6 bảng và 2 biểu đồ PowerPoint dùng dữ liệu trực tiếp, 16 giá trị khớp CSV. Không nhúng workbook Excel. Xuất ảnh thử bằng Node bị treo, đã dừng tiến trình này và dùng PowerPoint để kiểm tra.
+- Không sửa ứng dụng, không chạy lại benchmark, không commit/push. Dữ liệu máy ảo từ nhiều phiên bản được tách theo từng phép đo. Khi tập demo, dùng Notes trang 14 và ANDROID_LAB.md. Nếu thay APK, cập nhật ảnh và CSV trước khi xuất lại.
+
+## 16/12/2026 — Mở rộng bài trình chiếu lên 24 trang
+
+- Yêu cầu chi tiết hơn trong khoảng 20–25 trang. Đã nhập bản cũ, giữ nguyên tệp gốc, thêm 9 trang và chỉnh nội dung liên quan trong [bản mới](../bq-presentation/Fluxio-Nhom-9-24-slide.pptx). Nguồn bq-work/bq-slides/deck24.mjs, finish24.mjs và .gitignore. Cập nhật HANDOFF mục 9.
+- Đã đọc lại phần Kotlin liên quan, kiểm tra gói PPTX và bố cục đạt, PowerPoint xuất đủ 24 trang và đã xem từng trang. Xác nhận 24 Notes, 8 bảng và 4 biểu đồ khớp 32/32 giá trị từ CSV Study, LIVE, M3 và M6. Mã băm bản 15 trang không đổi.
+- Số liệu có sẵn trên AVD 34, tách thử nghiệm cũ khỏi APK giao diện mới. Không chạy lại benchmark, không sửa mã ứng dụng, không commit hay push. Bước tiếp theo là tập demo trang 20–23 theo Notes trang 23 và ANDROID_LAB.md.
+
+## 16/12/2026 — Làm rõ kỹ thuật và thực nghiệm trên bản bảo vệ 25 trang
+
+- Người dùng muốn giữ phong cách, linh hoạt bố cục và chứng minh sáu cách tối ưu Android. Tạo [PowerPoint bảo vệ](../bq-presentation/Fluxio-Nhom-9-Bao-ve-25-slide.pptx), bq-work/bq-slides/deck25.mjs, finish25.mjs. Cập nhật .gitignore của bq-slides và HANDOFF mục 9. Bổ sung trích đoạn Kotlin, biểu đồ M1, đối chứng có điều kiện, ba kịch bản demo, tổng hợp và lời phản biện trong Notes.
+- PowerPoint mở và xuất đủ 25 trang. Đã xem bố cục, kiểm tra số trang và nguồn ở 25 Notes, 8 bảng, 5 biểu đồ với 40 giá trị khớp CSV Study, LIVE, M3, M6. Gói và bố cục qua kiểm tra. Mã băm hai bản cũ không đổi.
+- Không chạy lại benchmark, không sửa mã ứng dụng, không commit hay push. Kết quả máy ảo tách riêng theo đợt. Trước khi bảo vệ, tập chạy theo Notes trang 20–23 và ANDROID_LAB.md, dùng trang 24 để trả lời về phạm vi kết luận.
+
+## 16/12/2026 — Bổ sung khảo sát, thực nghiệm và lời thuyết trình Fluxio
+
+- Mở rộng lên [30 slide](../bq-presentation/Fluxio-Nhom-9-Nghien-cuu-30-slide.pptx) và tạo [Word 18 trang](../bq-presentation/Fluxio-Nhom-9-Loi-thuyet-trinh.docx). Thêm bối cảnh, khảo sát kỹ thuật, ba câu hỏi nghiên cứu, cách tính trung vị, kết quả trái chiều, ba bài demo và bảy câu phản biện. Giữ lại bản 25 slide. Đã cập nhật HANDOFF mục 9, bq-slides/.gitignore, deck30.mjs, finish30.mjs, speech30.txt và speech30.py.
+- Đã xuất xem 30 slide PowerPoint, đối chiếu 40 giá trị trong 5 biểu đồ với CSV và thử sửa 11 bảng trên bản sao. Lần cuối chỉ đổi ảnh trang 3 sang Normal và nguồn trong Notes. Đã kiểm tra 30 Notes. Dùng Word xuất kiểm tra vì thiếu LibreOffice, xác nhận đúng 18 trang, 30 tiêu đề slide theo thứ tự, 2 bảng và 4 liên kết Android Developers.
+- Chưa chạy lại Android hay đo trên điện thoại. Không thay mã ứng dụng, không commit hoặc push. Giữ riêng dữ liệu MinIO, HTTP, phát lại Compose và phòng thử. Tập demo theo ANDROID_LAB.md, trang 17–18 Word và slide 24–28. Nếu bổ sung số đo, ưu tiên so 1/2/4 tác vụ không lỗi trên cùng thiết bị.
+
+## 16/12/2026 — Định hướng đề tài và mục tiêu tải tệp lớn
+
+- Đối chiếu E36–F36 workbook L03 với MainActivity, UploadExecution, FluxioClient.uploadMultipart, AndroidUploadSource.prepare, AndroidUploadPolicy và JdbcUploadRepository.MAX_FILE_BYTES. Đề xuất tên mở rộng, tách giới hạn 5 GiB với kết quả hiệu năng đã đo. Đã kiểm tra lại averages.csv cũ, mỗi cấu hình chỉ có hai lượt 500 MiB.
+- Chỉ cập nhật HANDOFF và SESSION_LOG. Chưa sửa ứng dụng, slide, Word hay đăng ký. Chưa chạy benchmark mới. Bước tiếp theo là kiểm tra thời gian, heap, PSS, lượng gửi lại và SHA-256 theo kích thước tệp trên cùng thiết bị.
+
+## 16/12/2026 — Bàn giao Fluxio, biểu đồ kết hợp và đo tệp 1 GiB
+
+- Người dùng chốt đề tài tệp lớn, yêu cầu kiểm tra Normal và Optimized và kết hợp hai biểu đồ. Sửa MainActivity, ExperimentScreen, ExperimentScreenTest, thêm RateTest. Cột theo khoảng lấy mẫu thực tế, đường trung bình có trọng số 3 giây trong cửa sổ 15 giây, FrameMetrics API 31+. Cập nhật bq_device_fixture.py, test_lab_fixture.py, Run-AndroidLab.ps1, ANDROID_LAB.md và HANDOFF mục 9.
+- Build Gradle offline thành công sau khi tắt biên dịch tăng dần. APK ký v2, 46/46 unit test mỗi bản. Cài và thử 12 kịch bản trên Android 14 API 34, gồm 3 lượt 503, 1 bài dừng và tiếp tục kèm kiểm tra nền, 8 lượt sạch với 10, 100, 500, 1024 MiB. Máy chủ kiểm SHA-256 từng phần. Hai test bổ sung của máy chủ đạt. Normal và FULL 500 MiB mất 409,293 và 209,564 giây. 1 GiB mất 580,141 và 323,103 giây. Mỗi cỡ chỉ có một cặp. Chụp PSS một lần khi truyền ở hai cỡ lớn, không xem là đỉnh. Chưa xác nhận giảm RAM, số khung trễ còn cao. Máy ảo lần đầu báo System UI chậm, sau đó đã chạy đủ. Máy chủ thử đã dừng và AVD tạm đã dọn.
+- Gói bq-final và bq-Fluxio-Nhom-9-Final.zip gồm 76 tệp có kiểm toàn vẹn. PowerPoint đã mở kiểm tra 30 slide, 11 bảng sửa được, 5 biểu đồ giữ giá trị, Word 18 trang gồm 30 lời thoại, 8 câu phản biện. Đã thử logic HTML với CSV lặp và đầu vào lỗi bằng Node. Bộ dựng ở bq-work/bq-slides, xem HANDOFF. Không commit, push hay thay đổi đăng ký Excel. Nếu bổ sung kết quả cần đo lặp trên điện thoại thật, thử lại luồng ứng dụng với MinIO.
+
+## 16/12/2026 — Dọn các phiên bản thừa sau bàn giao
+
+- Yêu cầu giữ bộ cuối. Đã xóa 294 tệp (58,32 MiB) gồm PPTX/Word cũ, bq-results/bq-Fluxio-Android-20261216.zip, các bản nháp, công cụ dựng phiên bản cũ, ảnh xem trước và log tạm. Bỏ ba thư mục trống bq-presentation, bq-work/bq-final và bq-work/bq-slides/bq-word-preview. Không xóa tệp Git theo dõi.
+- Trong bq-work/bq-slides cập nhật .gitignore, deck-final.mjs, finish-final.mjs, bundle_final.py, package_final.py. Đưa mẫu còn dùng vào bq-template.pptx, chuyển 8 ảnh và tệp PSS vào bq-results/bq-lab-07101818 và bq-lab-cb1f07de. Cập nhật HANDOFF mục 9.
+- Kiểm tra trước và sau dọn, ZIP bq-Fluxio-Nhom-9-Final.zip giữ nguyên SHA-256, khớp bq-final 76/76 tệp, danh sách SHA-256 đạt 75/75. Kiểm tra cú pháp JS/Python, mã băm mẫu và 5 biểu đồ, đối chiếu 8 tệp với bản bàn giao đều đạt. Chưa dựng lại cả bộ, không chạy lại APK hay benchmark trong đợt dọn. Khi cần chỉnh, xem thứ tự công cụ và dữ liệu ở HANDOFF mục 9.
+
+## 16/12/2026 — Chuẩn bị đẩy bản cuối lên bq-dev
+
+- Người dùng yêu cầu đẩy riêng nhánh bq-dev, không merge main. Trước khi đẩy, GitHub có main tại 634e637 và chưa có bq-dev. Loại các thay đổi có trước tại mục 5 HANDOFF khỏi phạm vi.
+- Thêm .gitattributes để bảo toàn nội dung bq-final và bq-results, .gitignore cho tệp khóa Office. Bỏ dòng trống cuối hai tệp deck-final.mjs, finish-final.mjs. Không thay đổi ứng dụng hoặc dựng lại APK. Kiểm tra nội dung Git với ZIP trước khi đẩy, sau đó đối chiếu mã commit hai nhánh từ xa.

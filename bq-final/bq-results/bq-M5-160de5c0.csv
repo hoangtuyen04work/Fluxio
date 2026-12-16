@@ -1,0 +1,5 @@
+index,preset,attempts,attemptsOffline,retries,waitedForNetwork,onlineMs,completedMs,afterOnlineMs
+0,NO_M5,4,3,3,false,12908,15654,2746
+1,FULL,2,1,1,true,13813,14931,1117
+2,FULL,2,1,1,true,13594,13754,159
+3,NO_M5,4,3,3,false,11472,15130,3657

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxio • Kết quả đối chứng Android</title>
+<style>
+:root{--ink:#122941;--soft:#526574;--line:#d6e0e3;--bg:#f4f6f5;--a:#aa5115;--b:#007261}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:1120px;padding:30px 4vw 54px;margin:auto}
+header,.legend,nav,.pairs,.split,.btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+header strong{letter-spacing:.11em}header span{font-size:.89rem;color:var(--soft)}
+h1{font-size:clamp(1.7rem,4vw,2.65rem);letter-spacing:-.04em;margin:28px 0 6px;line-height:1.22}
+h2{font-size:1.25rem;margin:0 0 12px}p{margin:0 0 16px;color:var(--soft)}
+article{background:white;border-radius:19px;border:1px solid var(--line);padding:clamp(15px,2.3vw,28px);margin:16px 0}
+nav{gap:7px}button{cursor:pointer;font:inherit;font-size:.9em;font-weight:600;padding:9px 13px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--b)}
+.legend{margin-left:auto;font-size:.88rem;font-weight:700}
+.na{color:var(--a)}.op{color:var(--b)}
+.split{justify-content:space-between}.split h2{margin:0}.pairs{gap:0;align-items:stretch;margin:22px 0}
+.pairs div{flex:1;padding:5px 20px;border-left:1px solid var(--line)}.pairs div:first-child{padding-left:0;border:0}
+.pairs b{font-size:clamp(1.28rem,3vw,1.95rem);display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+small{font-size:.84rem;color:var(--soft)}#plot{padding:12px 0 4px;border-top:1px solid var(--line)}
+.group{display:grid;grid-template-columns:92px 1fr;align-items:center;padding:10px 0}.group strong{font-size:.95rem}
+.track{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}
+.bar{background:var(--a);height:17px;border-radius:0 4px 4px 0}.track+.track .bar{background:var(--b)}
+.scroll{overflow:auto}table{width:100%;font-size:.9rem;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 8px}th{font-size:.84rem;color:var(--soft)}td:first-child,th:first-child{text-align:left}
+.note{border-left:3px solid var(--b);padding-left:14px;margin:12px 0 0}summary{cursor:pointer;font-weight:700}
+a{color:var(--b)}@media(max-width:680px){.pairs div{padding:4px 9px}.pairs{gap:12px}.legend{margin:0}.group{grid-template-columns:69px 1fr}header{gap:5px}}@media print{button[aria-pressed=false]{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>FLUXIO &nbsp; / &nbsp; NHÓM 9</strong><span>Android 14 · API 34 · 16/12/2026</span></header>
+<nav aria-label="Thử nghiệm khác"><a href="bq-LIVE-95ce7524.html">M1–M4 khi tải tệp 36 MiB ↗</a><a href="bq-Android-device.html">Phát lại, mạng và hủy ↗</a></nav>
+<h1>Hiệu năng tải tệp trên Android</h1>
+<p>Hai APK benchmark trên cùng một máy ảo. Tệp 24 MiB được chia thành 4 phần, mỗi phần 6 MiB. Mỗi lượt đều tải về và đối chiếu SHA-256.</p>
+<article>
+<div class="split"><h2>Bốn cặp đo đối chứng</h2><div class="legend"><span class="na">● Normal</span><span class="op">● Optimized</span></div></div>
+<p>Thứ tự luân phiên AB, BA, AB, BA. A là Normal, B là Optimized. Hai lượt làm nóng được loại khỏi bảng này.</p>
+<nav id="metrics" aria-label="Chọn chỉ số"></nav>
+<section aria-live="polite"><div class="pairs" id="summary"></div><div id="plot"></div><p class="note" id="detail"></p></section>
+</article>
+<article>
+<h2>Cơ chế nào tạo khác biệt?</h2>
+<p>Các lượt thăm dò trong cùng APK Optimized. FULL bật toàn bộ, NO_Mx tắt riêng một cơ chế. Mỗi cấu hình tắt chỉ chạy một lần.</p>
+<div class="scroll"><table><thead><tr><th>Cấu hình</th><th>Giây</th><th>CPU (ms)</th><th>Cache (MiB)</th><th>Tác vụ đỉnh</th><th>Phát trạng thái</th><th>Ghi tạm</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p class="note">Khi không mất mạng hoặc hủy giữa chừng, NO_M5 và NO_M6 chỉ cho biết chi phí lúc truyền bình thường. Cần thử lỗi riêng để đánh giá phục hồi và độ trễ hủy.</p>
+</article>
+<article>
+<h2>Khôi phục sau khi sửa một byte</h2>
+<p id="resume"></p>
+<details><summary>Điều kiện đo và giới hạn</summary>
+<p>Máy ảo x86_64, ADB reverse tới Spring Boot, PostgreSQL và MinIO trên cùng máy Windows 8 GB RAM. Dùng MediaStore, Room, OkHttp và FluxioClient qua AndroidJUnitRunner. Mỗi lượt có tiến trình test mới. Đồng hồ chạy từ lúc bắt đầu đo upload đến khi nhận kết quả complete. Thời gian tạo tệp, đăng nhập, tải về và kiểm tra hash nằm ngoài phép đo.</p>
+<p>Đây là thử nghiệm thăm dò với ít mẫu và có cạnh tranh tài nguyên trên máy chủ. Không suy rộng thành số liệu mạng di động, pin, khung hình Compose hay hiệu năng trên điện thoại thật.</p>
+</details>
+</article>
+<a href="bq-Study-992a9a60.csv">Mở bảng dữ liệu gốc CSV</a>
+</main>
+<script>
+const rows=[{"stage":"warmup","flavor":"normal","preset":"REFERENCE","runId":"1a73e49b-982e-49a2-8bed-cdf26348e5e4","bytes":"25165824","sha256Base64":null,"durationMs":19061,"cpuMs":1944,"peakHeapBytes":9434680,"uidTxBytes":26104593,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"warmup","flavor":"optimized","preset":"FULL","runId":"82c44176-2d44-4eb6-abd6-26c9bb8ce6c1","bytes":"25165824","sha256Base64":null,"durationMs":8904,"cpuMs":1346,"peakHeapBytes":10769736,"uidTxBytes":26238443,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":35,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"paired","flavor":"normal","preset":"REFERENCE","runId":"e5ef47d2-5c6c-411e-89dc-e9746b7789e9","bytes":"25165824","sha256Base64":null,"durationMs":11153,"cpuMs":1919,"peakHeapBytes":6238696,"uidTxBytes":26105789,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"paired","flavor":"optimized","preset":"FULL","runId":"b04356c9-caab-4de9-a234-4ef812f7bcef","bytes":"25165824","sha256Base64":null,"durationMs":7612,"cpuMs":875,"peakHeapBytes":7522360,"uidTxBytes":26102225,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":31,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"paired","flavor":"optimized","preset":"FULL","runId":"b8e241b7-99be-43bd-bddc-35c8f7845d43","bytes":"25165824","sha256Base64":null,"durationMs":3979,"cpuMs":1287,"peakHeapBytes":6811040,"uidTxBytes":26104253,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":32,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"paired","flavor":"normal","preset":"REFERENCE","runId":"1b472c4f-5369-4aa5-a328-85f4d59840ee","bytes":"25165824","sha256Base64":null,"durationMs":8961,"cpuMs":1324,"peakHeapBytes":6343184,"uidTxBytes":26104333,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"paired","flavor":"normal","preset":"REFERENCE","runId":"b79d81dc-f924-4012-94de-d1e672bb012e","bytes":"25165824","sha256Base64":null,"durationMs":4241,"cpuMs":1621,"peakHeapBytes":5861256,"uidTxBytes":26103553,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"paired","flavor":"optimized","preset":"FULL","runId":"076e44b6-fa9b-4744-b1c2-402a79434ad7","bytes":"25165824","sha256Base64":null,"durationMs":1675,"cpuMs":916,"peakHeapBytes":8396568,"uidTxBytes":26101965,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":19,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"paired","flavor":"optimized","preset":"FULL","runId":"f71e8c68-fb55-4890-aa15-f7fa7cf34002","bytes":"25165824","sha256Base64":null,"durationMs":1777,"cpuMs":861,"peakHeapBytes":7454296,"uidTxBytes":26102953,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":20,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"paired","flavor":"normal","preset":"REFERENCE","runId":"9cba06ae-33cf-4bf9-8897-c784e31c2a81","bytes":"25165824","sha256Base64":null,"durationMs":13723,"cpuMs":1785,"peakHeapBytes":5852024,"uidTxBytes":26106257,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"REFERENCE","runId":"c806e629-6bfc-4941-8189-5fd995ef9cbd","bytes":"25165824","sha256Base64":null,"durationMs":9301,"cpuMs":1454,"peakHeapBytes":5913944,"uidTxBytes":26103345,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":415,"progressWrites":96,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M1","runId":"2e0fa7a0-c5a9-4d05-bfbf-47dc93625999","bytes":"25165824","sha256Base64":null,"durationMs":5070,"cpuMs":1473,"peakHeapBytes":7434008,"uidTxBytes":26103369,"stagedBytes":25165824,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":52,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M2","runId":"e0be4975-df84-4f18-9c63-dd205dd76e58","bytes":"25165824","sha256Base64":null,"durationMs":4144,"cpuMs":1426,"peakHeapBytes":5251392,"uidTxBytes":26105737,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":33,"progressWrites":0,"retries":0,"peakWorkers":1,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"FULL","runId":"5f9b8b42-b4e7-4d36-abd1-bb672663c81b","bytes":"25165824","sha256Base64":null,"durationMs":5137,"cpuMs":1144,"peakHeapBytes":8757792,"uidTxBytes":26104825,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":36,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M3","runId":"15ca9342-52a0-4ce0-9568-14a85ef22477","bytes":"25165824","sha256Base64":null,"durationMs":1972,"cpuMs":1301,"peakHeapBytes":7553392,"uidTxBytes":26099417,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":391,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M4","runId":"145058ca-279b-4811-8704-b42a0ccc9073","bytes":"25165824","sha256Base64":null,"durationMs":2232,"cpuMs":1572,"peakHeapBytes":9740800,"uidTxBytes":26103837,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":24,"progressWrites":96,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M5","runId":"6e1baff9-9dfc-4ad8-8910-1e511c2b9803","bytes":"25165824","sha256Base64":null,"durationMs":1299,"cpuMs":768,"peakHeapBytes":6840880,"uidTxBytes":26098533,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":15,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"NO_M6","runId":"8af2f6c0-40f3-4ad0-9ea0-d9812db6bf4a","bytes":"25165824","sha256Base64":null,"durationMs":1978,"cpuMs":1261,"peakHeapBytes":8167888,"uidTxBytes":26103629,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":20,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"ablation","flavor":"optimized","preset":"FULL","runId":"a7b21d12-3a3c-4dd0-a743-c34df621357e","bytes":"25165824","sha256Base64":null,"durationMs":1425,"cpuMs":1041,"peakHeapBytes":7758288,"uidTxBytes":26105137,"stagedBytes":0,"attemptedBytes":25165824,"confirmedBytes":25165824,"publications":17,"progressWrites":0,"retries":0,"peakWorkers":4,"partPuts":4},{"stage":"recovery","flavor":"optimized","preset":"RESUME","runId":"2842a416-d9b1-4e55-a2e4-dbbb08144d34","bytes":"25165824","sha256Base64":null,"durationMs":1179,"cpuMs":782,"peakHeapBytes":7660080,"uidTxBytes":19576843,"stagedBytes":0,"attemptedBytes":18874368,"confirmedBytes":25165824,"publications":16,"progressWrites":0,"retries":0,"peakWorkers":3,"partPuts":3}];
+const metrics=[
+['durationMs','Thời gian','s',1000,3,'Thời gian gồm chuẩn bị nguồn, tải các phần và xác nhận hoàn tất. Cột ngắn hơn là nhanh hơn.'],
+['cpuMs','CPU','ms',1,0,'CPU cộng dồn của tiến trình Android. Chỉ số này không đo mức pin tiêu thụ.'],
+['peakHeapBytes','Heap đỉnh','MiB',1048576,2,'Heap Java/Kotlin lấy mẫu mỗi 100 ms. Không đại diện tổng RAM của tiến trình.'],
+['stagedBytes','Cache','MiB',1048576,0,'Lượng dữ liệu sao chép để chuẩn bị nguồn. Với nguồn không hỗ trợ seek, cả hai bản có thể cần cache.'],
+['publications','Phát trạng thái','lần',1,0,'Số lần phát của UploadMeter gồm các lần đổi trạng thái. Số khung hình và số lần Compose vẽ cần đo riêng.'],
+['progressWrites','Ghi tạm','lần',1,0,'Số lần ghi ước lượng tiến độ vào Room. Cả hai bản vẫn ghi xác nhận cho mỗi phần.']
+];
+const paired=rows.filter(r=>r.stage==='paired'), find=id=>document.getElementById(id);
+const median=v=>{const arr=v.slice().sort((a,b)=>a-b);return (arr[1]+arr[2])/2};
+const fmt=(v,n)=>v.toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
+function show(i){
+ const [key,title,unit,scale,n,desc]=metrics[i],val=r=>+r[key]/scale;
+ const a=paired.filter(r=>r.flavor==='normal').map(val),b=paired.filter(r=>r.flavor==='optimized').map(val);
+ const max=Math.max(...a,...b,1),ma=median(a),mb=median(b),delta=(mb/ma-1)*100;
+ const card=(label,value,cls)=>'<div><small>'+label+'</small><b class="'+cls+'">'+value+'</b></div>';
+ find('summary').innerHTML=card('Trung vị Normal',fmt(ma,Math.max(n,Number.isInteger(ma)?0:1))+' '+unit,'na')+card('Trung vị Optimized',fmt(mb,Math.max(n,Number.isInteger(mb)?0:1))+' '+unit,'op')+card('Chênh lệch trung vị',(delta>0?'+':'')+fmt(delta,1)+'%','');
+ const track=(v,name)=>'<div class="track" aria-label="'+name+'"><div class="bar" style="width:'+v/max*69+'%"></div>'+fmt(v,n)+'</div>';
+ find('plot').innerHTML=a.map((v,j)=>'<div class="group"><strong>Cặp '+(j+1)+'<br><small>'+(j%2?'BA':'AB')+'</small></strong><div>'+track(v,'Normal')+track(b[j],'Optimized')+'</div></div>').join('');
+ find('detail').textContent=desc+' Optimized có giá trị thấp hơn trong '+a.filter((v,j)=>b[j]<v).length+'/4 cặp.';
+ Array.from(find('metrics').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+}
+metrics.forEach((m,i)=>{const btn=document.createElement('button');btn.textContent=m[1];btn.onclick=()=>show(i);find('metrics').append(btn)});
+show(0);
+const labels={NO_M1:'M1 · Sao chép vào cache',NO_M2:'M2 · Một tác vụ',NO_M3:'M3 · Phát từng buffer',NO_M4:'M4 · Ghi mỗi 256 KiB',NO_M5:'M5 · Chờ cố định',NO_M6:'M6 · Hủy coroutine',REFERENCE:'REFERENCE',FULL:'FULL'};
+rows.filter(r=>r.stage==='ablation').forEach(r=>{
+ const tr=find('trials').insertRow();
+ [labels[r.preset],fmt(r.durationMs/1000,3),r.cpuMs,r.stagedBytes/1048576,r.peakWorkers,r.publications,r.progressWrites].forEach(v=>tr.insertCell().textContent=v);
+});
+const recovery=rows.find(r=>r.stage==='recovery');
+find('resume').textContent=recovery?'Dừng sau khi hai phần đầu đã được xác nhận. Sửa một byte của phần 1, giữ nguyên kích thước rồi mở client mới. Android gửi '+recovery.partPuts+' phần ('+recovery.attemptedBytes/1048576+' MiB), dùng lại phần 2 và tải về tệp khớp SHA-256 với nội dung mới. Bài thử dừng coroutine trong cùng tiến trình.':'Chưa có lượt khôi phục được xác nhận.';
+</script></html>

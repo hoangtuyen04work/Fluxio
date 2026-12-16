@@ -1,0 +1,47 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluxio · Android khi đang tải tệp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#15283f;font:16px/1.5 'Segoe UI',sans-serif}
+main{max-width:940px;margin:auto;padding:30px 16px}nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+a{color:#15587c}h1{font-size:clamp(28px,5vw,44px);line-height:1.13;margin:.7em 0 .4em}
+p{max-width:78ch}details,.scroll{border:1px solid #cdd8e4;background:white;border-radius:14px;margin-top:12px;padding:16px}
+summary{font-weight:700;cursor:pointer;font-size:19px}h3{font-size:16px;color:#15587c}
+.pair{display:grid;grid-template-columns:65px 1fr;align-items:center;border-top:1px solid #e2e8f0;padding:8px 0}
+.bar{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;font-size:14px}
+.track{background:#f2f4f8}i{display:block;height:12px;background:#bb5a20}.bar:last-child i{background:#007569}
+strong,td{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow:auto;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #e2e8f0}
+th{text-align:left}thead{background:#163858;color:white}td:nth-child(2){font-weight:bold;color:#006156;background:#eff9f6}
+@media(max-width:480px){.pair{display:block}main{padding:14px 10px}details{padding:12px}}
+@media print{details{break-inside:avoid}.scroll{overflow:visible}table{font-size:11px}}
+</style><main>
+<nav><b>FLUXIO / NHÓM 9</b><a href="bq-Android-24MiB.html">Hai APK · MinIO</a><a href="bq-Android-device.html">Phát lại, mạng và hủy</a>
+<a href="bq-LIVE-95ce7524.csv">CSV · 22 lượt</a></nav>
+<h1>Fluxio khi Android đang tải tệp</h1>
+<p>Máy ảo API 34 · 36 MiB · 36 phần · HTTP thử qua 10.0.2.2 · Thẻ tiến độ Compose</p>
+<p>Trong cùng APK Optimized, mỗi khối có một lượt FULL và bốn lượt tắt riêng một cơ chế.
+Hai lượt làm nóng được loại khỏi thống kê. Cùng một lượt FULL được dùng cho bốn đối chiếu trong khối.</p>
+
+        <details >
+          <summary>M1 · Đọc trực tiếp</summary>
+          <p>Tắt M1 buộc sao chép cả tệp vào cache. Đọc trực tiếp cần nguồn cho phép truy cập theo vị trí. Chỉ số này không đo RAM.</p><h3>ms chuẩn bị nguồn · FULL thấp hơn ở 4/4 khối</h3><div class="pair"><b>Khối 1</b><div><div class="bar"><span>NO_M1</span><div class="track"><i style="width:100.00%"></i></div><strong>2113</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:9.47%"></i></div><strong>200</strong></div></div></div><div class="pair"><b>Khối 2</b><div><div class="bar"><span>NO_M1</span><div class="track"><i style="width:70.42%"></i></div><strong>1488</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:0.14%"></i></div><strong>3</strong></div></div></div><div class="pair"><b>Khối 3</b><div><div class="bar"><span>NO_M1</span><div class="track"><i style="width:17.46%"></i></div><strong>369</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:0.52%"></i></div><strong>11</strong></div></div></div><div class="pair"><b>Khối 4</b><div><div class="bar"><span>NO_M1</span><div class="track"><i style="width:29.29%"></i></div><strong>619</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:0.33%"></i></div><strong>7</strong></div></div></div>
+        </details>
+        <details >
+          <summary>M2 · Hàng đợi truyền tệp</summary>
+          <p>Tắt M2 giới hạn còn một tác vụ. Cả hai dùng cùng hàng đợi và hai lô URL. Dưới 32 PUT hoàn tất lúc nhận lô thứ hai cho thấy hai giai đoạn có thể chồng lấp.</p><h3>giây tải lên · FULL thấp hơn ở 4/4 khối</h3><div class="pair"><b>Khối 1</b><div><div class="bar"><span>NO_M2</span><div class="track"><i style="width:98.82%"></i></div><strong>41,845</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:57.58%"></i></div><strong>24,38</strong></div></div></div><div class="pair"><b>Khối 2</b><div><div class="bar"><span>NO_M2</span><div class="track"><i style="width:59.02%"></i></div><strong>24,99</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:39.35%"></i></div><strong>16,664</strong></div></div></div><div class="pair"><b>Khối 3</b><div><div class="bar"><span>NO_M2</span><div class="track"><i style="width:77.77%"></i></div><strong>32,929</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:38.45%"></i></div><strong>16,282</strong></div></div></div><div class="pair"><b>Khối 4</b><div><div class="bar"><span>NO_M2</span><div class="track"><i style="width:100.00%"></i></div><strong>42,343</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:32.60%"></i></div><strong>13,804</strong></div></div></div>
+        </details>
+        <details open>
+          <summary>M3 · Cập nhật Compose</summary>
+          <p>Tắt M3 phát tiến độ theo từng buffer. FULL gộp trong 100 ms nhưng vẫn phát mỗi ACK. Số khung có thể khác nhau. Đọc cả tỷ lệ vượt hạn ở bảng dưới.</p><h3>ms tại P95 mỗi lượt · FULL thấp hơn ở 3/4 khối</h3><div class="pair"><b>Khối 1</b><div><div class="bar"><span>NO_M3</span><div class="track"><i style="width:58.39%"></i></div><strong>87,602</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:100.00%"></i></div><strong>150,04</strong></div></div></div><div class="pair"><b>Khối 2</b><div><div class="bar"><span>NO_M3</span><div class="track"><i style="width:71.15%"></i></div><strong>106,752</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:54.05%"></i></div><strong>81,093</strong></div></div></div><div class="pair"><b>Khối 3</b><div><div class="bar"><span>NO_M3</span><div class="track"><i style="width:62.30%"></i></div><strong>93,475</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:46.78%"></i></div><strong>70,195</strong></div></div></div><div class="pair"><b>Khối 4</b><div><div class="bar"><span>NO_M3</span><div class="track"><i style="width:72.52%"></i></div><strong>108,815</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:33.50%"></i></div><strong>50,27</strong></div></div></div>
+        </details>
+        <details >
+          <summary>M4 · Ghi tiến độ vào Room</summary>
+          <p>Tắt M4 ghi tạm mỗi 256 KiB. Cả hai lưu đủ ACK. CPU gồm cả giao diện và truyền tệp. Số lệnh ghi tạm không phải số lần ghi vật lý.</p><h3>ms CPU tiến trình · FULL thấp hơn ở 2/4 khối</h3><div class="pair"><b>Khối 1</b><div><div class="bar"><span>NO_M4</span><div class="track"><i style="width:73.39%"></i></div><strong>5109</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:100.00%"></i></div><strong>6961</strong></div></div></div><div class="pair"><b>Khối 2</b><div><div class="bar"><span>NO_M4</span><div class="track"><i style="width:76.94%"></i></div><strong>5356</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:56.10%"></i></div><strong>3905</strong></div></div></div><div class="pair"><b>Khối 3</b><div><div class="bar"><span>NO_M4</span><div class="track"><i style="width:46.80%"></i></div><strong>3258</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:57.15%"></i></div><strong>3978</strong></div></div></div><div class="pair"><b>Khối 4</b><div><div class="bar"><span>NO_M4</span><div class="track"><i style="width:42.03%"></i></div><strong>2926</strong></div><div class="bar"><span>FULL</span><div class="track"><i style="width:37.39%"></i></div><strong>2603</strong></div></div></div>
+        </details>
+<h2>Trung vị của bốn khối</h2>
+<div class="scroll"><table><thead><tr><th>Chỉ số</th><th>FULL</th><th>NO_M1</th><th>NO_M2</th><th>NO_M3</th><th>NO_M4</th></tr></thead>
+<tbody><tr><th>Tải lên (s)</th><td>16,473</td><td>19,581</td><td>37,387</td><td>19,087</td><td>16,514</td></tr><tr><th>CPU tiến trình (ms)</th><td>3941,5</td><td>4249</td><td>6764</td><td>5898</td><td>4183,5</td></tr><tr><th>Chuẩn bị nguồn (ms)</th><td>9</td><td>1053,5</td><td>17</td><td>16,5</td><td>6,5</td></tr><tr><th>Ghi cache (MiB)</th><td>0</td><td>36</td><td>0</td><td>0</td><td>0</td></tr><tr><th>Tác vụ đồng thời tối đa</th><td>4</td><td>4</td><td>1</td><td>4</td><td>4</td></tr><tr><th>PUT xong khi nhận lô URL thứ hai</th><td>25</td><td>24,5</td><td>30</td><td>25</td><td>24,5</td></tr><tr><th>Lần phát tiến độ</th><td>121</td><td>159,5</td><td>189,5</td><td>615</td><td>116</td></tr><tr><th>Lần ghi tạm vào Room</th><td>0</td><td>0</td><td>0</td><td>0</td><td>144</td></tr><tr><th>Khung được đo</th><td>108</td><td>128</td><td>176,5</td><td>213,5</td><td>102,5</td></tr><tr><th>P50 khung hình (ms)</th><td>32,421</td><td>35,013</td><td>25,924</td><td>35,526</td><td>30,261</td></tr><tr><th>P95 khung hình (ms)</th><td>75,644</td><td>108,204</td><td>63,587</td><td>100,114</td><td>77,494</td></tr><tr><th>Vượt hạn / tổng khung</th><td>406/467 (86,9%)</td><td>446/508 (87,8%)</td><td>539/711 (75,8%)</td><td>731/855 (85,5%)</td><td>359/419 (85,7%)</td></tr><tr><th>Báo cáo bị mất</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>Hai hàng cuối là tổng. P95 được tính theo từng lượt, sau đó mới lấy trung vị.
+Máy chủ thử kiểm tra SHA-256 từng phần và đủ danh sách khi hoàn tất. Chưa đo toàn màn hình hoặc điện thoại thật.
+Không cộng chênh lệch của bốn phép thử hay gộp với kết quả MinIO.</p></main></html>

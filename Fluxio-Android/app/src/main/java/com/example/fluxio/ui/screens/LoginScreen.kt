@@ -146,6 +146,11 @@ private fun LoginFormCard(
             modifier = Modifier.padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (com.example.fluxio.BuildConfig.BUILD_TYPE == "benchmark") {
+                androidx.compose.material3.FilledTonalButton(
+                    onClick = model::enterLab, enabled = !model.busy, modifier = Modifier.fillMaxWidth()
+                ) { Text("Thực nghiệm Android · ${model.uploadMode.label}") }
+            }
             Text(
                 text = "Đăng nhập máy chủ",
                 style = MaterialTheme.typography.titleLarge,
@@ -239,7 +244,7 @@ private fun LoginFormCard(
                 contentPadding = PaddingValues(vertical = 14.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text("Sign in")
+                Text("Đăng nhập")
             }
         }
     }

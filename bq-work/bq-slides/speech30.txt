@@ -1,0 +1,173 @@
+#Mở đầu và phạm vi đề tài
+@Chào lớp, giới thiệu nhóm rồi chuyển thẳng sang tình huống người dùng.
+Kính thưa thầy cô và các bạn, chúng em là nhóm 9, lớp L03. Hôm nay nhóm trình bày đề tài “Tối ưu hiệu năng truyền tải tệp tin trong ứng dụng Android”. Chúng em chọn luồng tải tệp lên của Fluxio để nghiên cứu.
+Khi bấm tải lên, người dùng quan tâm mình phải đợi bao lâu và liệu có phải gửi lại từ đầu nếu mạng bị ngắt. Để trả lời, nhóm theo dõi từng bước trên Android, từ lúc mở tệp cho đến lúc máy chủ xác nhận đã nhận đủ.
+Em xin bắt đầu bằng một lần chúng em bấm tạm dừng. Lúc đó, ngay trên cùng một điện thoại lại có hai con số tiến độ khác nhau.
+#Vì sao số đã gửi khác số được xác nhận?
+@Chỉ lần lượt vào 8,25 và 7 MiB. Giữ câu hỏi về phần chênh lệch cho demo ở slide 27.
+Trong lượt thử này, tệp có dung lượng 36 MiB. Khi dừng, ứng dụng đã ghi 8,25 MiB vào luồng gửi, còn máy chủ mới xác nhận 7 MiB. Hai bộ đếm lệch nhau 1,25 MiB. Ta chưa biết bao nhiêu trong phần chênh đó đã tới máy chủ.
+Nếu lấy ngay 8,25 làm mốc tiếp tục, ứng dụng có thể bỏ qua dữ liệu chưa được xác nhận. Nếu gửi lại từ đầu, chúng ta lại truyền thừa những phần đã hợp lệ. Vậy điện thoại cần giữ thông tin gì để tiếp tục an toàn?
+Câu hỏi đó khiến nhóm xem lại cả cách đọc tệp, cách cập nhật màn hình và cách lưu bằng chứng cho từng phần.
+$Dữ liệu gốc trong resume-lab.csv, dòng PAUSED. Một MiB bằng 1.048.576 byte.
+#Khảo sát chi phí trên bản Normal
+@Chỉ vào ảnh Normal bên phải. Bản này dùng một tác vụ và sao chép nguồn trước khi tải.
+Chúng em lần theo mã của bản Normal và đếm công việc phát sinh khi gửi cùng tệp 36 MiB. Trước khi truyền, ứng dụng chép thêm một bản vào bộ nhớ đệm. Sau đó, mỗi phần phải đợi phần trước gửi xong mới đến lượt.
+Với bộ đệm 64 KiB, lượng dữ liệu này tương đương 576 lần ghi đầy bộ đệm. Mỗi lần ghi có thể kéo theo một lần báo tiến độ. Ứng dụng còn lưu tiến độ tạm sau mỗi 256 KiB, tức 144 lần cho cả tệp.
+Đây là các chi phí có thể kiểm tra bằng bộ đếm. Con số 576 chỉ mô tả lượng dữ liệu, vì ứng dụng còn phát sự kiện khi chuyển trạng thái và nhận xác nhận.
+$Đối chiếu AndroidUploadSource.prepare, FluxioClient.uploadPart và normal-lab.csv.
+#Những ràng buộc của Android
+@Đọc cột giữa trước, rồi giải thích quyết định tương ứng ở cột bên phải.
+Phần khảo sát kỹ thuật dựa trên tài liệu Android Developers và mã Fluxio. Khi người dùng chọn một tệp, Android cấp một địa chỉ gọi là URI. Nguồn phía sau URI có thể chỉ cho đọc tuần tự. Vì thế, muốn bỏ bản sao trung gian, nhóm phải kiểm tra xem có thể nhảy tới vị trí cần đọc hay không.
+Với giao diện, nhóm dùng thời gian và hạn xử lý của từng khung hình để kiểm tra độ trễ. Với mạng, Android có thể báo kết nối trở lại nhưng máy chủ vẫn có thể gặp lỗi. Cuối cùng, dịch vụ tiền cảnh cho người dùng theo dõi lượt tải sau khi rời màn hình. Nếu tiến trình bị dừng, ứng dụng vẫn cần dữ liệu để khôi phục.
+!links
+#Đường đi của một phần tệp
+@Lần theo một phần duy nhất, từ URI đến khi ô tương ứng trên màn hình chuyển xanh.
+Trong bài thử 36 MiB, Fluxio chia tệp thành 36 phần, mỗi phần 1 MiB. Giả sử tác vụ nhận phần thứ ba. Nó cần địa chỉ tải lên của phần này và phải đọc đúng vùng bắt đầu sau 2 MiB đầu tiên.
+Ứng dụng dùng OkHttp để gửi dữ liệu. Khi máy chủ xác nhận, ứng dụng lưu thông tin của phần đó vào cơ sở dữ liệu Room. Từ đây em gọi xác nhận này là ACK. Trên giao diện Compose, ô xanh biểu thị phần đã có xác nhận.
+Các phần có thể về đích khác thứ tự. Fluxio tập hợp chúng theo số phần trước khi yêu cầu hoàn tất. Nhờ vậy, nhóm có thể thay đổi lịch gửi mà vẫn kiểm tra được nội dung.
+$Bài MinIO dùng kích thước khác, gồm 4 phần, mỗi phần 6 MiB.
+#Ba câu hỏi nghiên cứu
+@Chỉ theo ba dòng trên slide. Nhấn mạnh mỗi câu hỏi có một cách đo riêng.
+Câu hỏi thứ nhất là điện thoại có thể rút ngắn thời gian chờ ở đâu. M1 kiểm tra việc đọc trực tiếp có giảm thời gian chuẩn bị hay không. M2 thay đổi số phần được gửi đồng thời để đo thời gian hoàn tất.
+Câu hỏi thứ hai là công việc nào đang lặp quá nhiều. M3 gộp các lần báo tiến độ và theo dõi khung hình. M4 bỏ những lần lưu tạm rồi kiểm tra xem còn đủ dữ liệu để tiếp tục hay không.
+Câu hỏi cuối cùng là ứng dụng phản ứng thế nào khi mạng mất, người dùng rời màn hình hoặc yêu cầu dừng. M5 và M6 xử lý các tình huống này. Điều kiện chung là phải truyền đúng tệp.
+#Hai bản ứng dụng và các cấu hình thử
+@Chỉ vào hai cột Normal và Optimized. Khi gặp FULL, đọc là “bật đủ sáu kỹ thuật”.
+Nhóm xây dựng hai bản Android. Normal là bản đối chứng viết theo cách phổ thông, xử lý tuần tự và lưu tiến độ thường xuyên. Nhóm xây dựng bản này cho nghiên cứu, không coi đây là bản gốc trong lịch sử dự án. Nhóm cũng không chèn thời gian ngủ để kéo dài lượt tải.
+Optimized cho phép bật đủ sáu cơ chế hoặc tắt riêng từng cơ chế. Ví dụ, chọn NO_M2 thì chỉ có một tác vụ gửi, còn các cơ chế đọc tệp, cập nhật giao diện và lưu xác nhận vẫn được giữ. TWO_WORKERS cũng là một lựa chọn trong Optimized.
+So sánh hai bản cho biết hiệu quả tổng thể. Để tìm nguyên nhân, chúng em phải thay đổi từng yếu tố.
+#Đồng hồ đo bắt đầu và kết thúc ở đâu?
+@Chỉ mốc chuẩn bị nguồn, mốc hoàn tất và ba môi trường đo riêng biệt.
+Các phép đo được thực hiện trên máy ảo Android 14, API 34, có hai lõi CPU ảo. Đồng hồ tính cả thời gian chuẩn bị nguồn, gửi dữ liệu và hoàn tất phiên tải. Trong phòng thử, ứng dụng tạo tệp mẫu trước khi bắt đầu tính giờ.
+Thời gian CPU cho biết tiến trình đã dùng bao nhiêu mili giây xử lý. Khi ứng dụng chờ mạng, đồng hồ tổng vẫn chạy, còn CPU có thể rảnh. Heap là vùng nhớ do ứng dụng quản lý. Nhóm lấy mẫu cách nhau 100 mili giây nên có thể bỏ lỡ đỉnh ngắn.
+Bài MinIO, bài tách từng kỹ thuật và bản giao diện demo thuộc các đợt triển khai khác nhau. Em sẽ giữ riêng kết quả của từng đợt.
+$Đối chiếu AppDiagnostics.recordUpload, System.nanoTime và Process.getElapsedCpuTime.
+#Cách tách tác dụng của từng kỹ thuật
+@Chỉ một cặp FULL và NO_M1 rồi mới giải thích toàn bảng. Bỏ hai lượt làm nóng khỏi phép tính.
+Mỗi khối gồm năm lượt tải cùng tệp 36 MiB lên máy chủ HTTP thử nghiệm. Một lượt bật đủ sáu kỹ thuật. Bốn lượt còn lại lần lượt tắt M1, M2, M3 hoặc M4. Trong cùng khối, chúng em dùng chung một lượt FULL làm mốc so sánh.
+Sau hai lượt làm nóng, nhóm đo bốn khối, tổng cộng 20 lượt. Nhóm đảo thứ tự giữa các khối để giảm ảnh hưởng của việc chạy trước hay sau. Như vậy mỗi kỹ thuật có bốn cặp đối chiếu.
+Muốn đánh giá M5 và M6, nhóm phải chủ động gây mất mạng hoặc tạo yêu cầu đang chờ phản hồi. Một lượt truyền bình thường sẽ khó bộc lộ hai cơ chế này.
+$Trong bq-LIVE-95ce7524.csv, dùng các khối 1–4. Khối 0 là lượt làm nóng.
+#Kết quả tổng thể trên MinIO
+@Quay về bài hai APK với tệp 24 MiB. Đọc thời gian trước rồi chỉ vào con số màu đỏ.
+Với máy chủ Spring Boot và MinIO, nhóm chạy bốn cặp và đảo thứ tự hai bản. Sau từng lượt, chúng em tải tệp về để so mã băm SHA-256 với nguồn. Cả tám lượt đều khớp. Thời gian tải về để kiểm tra nằm ngoài phép đo tải lên.
+Trung vị thời gian tải giảm từ 10,057 xuống 2,878 giây. Thời gian CPU cũng giảm khoảng 47,4%. Tuy nhiên, đỉnh heap quan sát được tăng từ 5,77 lên 7,14 MiB.
+Đọc trực tiếp giúp tránh một bản sao trên đĩa. Nhiều tác vụ cùng gửi vẫn có thể giữ nhiều bộ đệm trong RAM. Muốn xác nhận nguyên nhân tăng heap, nhóm cần ghi lại các lần cấp phát và thu gom bộ nhớ.
+$Dùng các dòng paired trong bq-Study-992a9a60.csv. Lấy trung vị của bốn đỉnh heap mỗi bản.
+#Cách tính mức giảm 71,4%
+@Khoanh hai giá trị giữa mỗi dòng. Bảng đã sắp xếp riêng từng bản nên hai số cùng cột không tạo thành một cặp đo.
+Với bốn lượt Normal, hai số ở giữa là 8,961 và 11,153 giây. Lấy trung bình hai số này, ta được trung vị 10,057 giây. Làm tương tự với Optimized, ta được 2,878 giây. Lấy phần thời gian tiết kiệm chia cho mốc Normal, kết quả là 71,4%.
+Trở lại thứ tự thực tế, cặp đầu giảm từ 11,153 xuống 7,612 giây, tức 31,7%. Cặp cuối giảm từ 13,723 xuống 1,777 giây, tức 87,1%. Cả bốn cặp cùng chiều nhưng mức giảm rất khác nhau.
+Trung vị giúp hạn chế ảnh hưởng của một lượt quá dài. Với bốn cặp, chúng em chưa đủ dữ liệu để tách ảnh hưởng của tải máy chủ, bộ nhớ đệm hay lịch chạy máy ảo.
+#M1. Đọc trực tiếp từ nguồn
+@Chỉ nhánh kiểm tra khả năng định vị. Dùng ví dụ hai tác vụ đọc hai đoạn khác nhau.
+Để gửi phần thứ ba, liệu ứng dụng có cần chép cả tệp trước không? Nếu nguồn cho phép nhảy tới vị trí bất kỳ, Fluxio có thể mở nguồn, dịch con trỏ đến đầu phần đó rồi đọc đúng số byte cần gửi.
+Trên Android, nhóm kiểm tra khả năng định vị bằng lệnh lseek. Mỗi tác vụ mở một bộ mô tả tệp riêng để khi tác vụ này đổi vị trí đọc, tác vụ kia vẫn đọc đúng vùng của mình.
+Với nguồn chỉ đọc tuần tự, ứng dụng vẫn tạo bản sao tạm để có thể truy cập từng phần. Vì thế, kết quả không phải chép thêm byte nào chỉ áp dụng cho nguồn hỗ trợ đọc theo vị trí.
+$Xem AndroidUploadSource.prepare và thao tác Os.lseek trong AndroidUploadSource.kt.
+#M1. Kiểm tra cả lượt mất 200 mili giây
+@Đọc biểu đồ từ khối 1 ở dưới. So hai màu trong cùng khối trước khi nói về trung vị.
+Trong bốn khối, khi tắt M1, ứng dụng tạo thêm một bản sao 36 MiB. Khi bật M1, số byte chép thêm về 0. Thời gian chuẩn bị trung vị giảm từ 1.053,5 xuống 9 mili giây. Đây là thời gian chờ nguồn sẵn sàng, còn việc đọc dữ liệu để gửi vẫn diễn ra sau đó.
+Có một điểm cần giải thích. Đọc trực tiếp ở khối đầu mất 200 mili giây, trong khi ba lượt kia chỉ mất 3, 11 và 7. Sắp xếp cả bốn giá trị, hai số giữa là 7 và 11 nên trung vị bằng 9. Nhóm giữ nguyên lượt 200 vì kết quả hợp lệ. Muốn biết nó chậm ở bước nào, cần đo riêng thời gian mở nguồn và định vị.
+$Tra prepareMs và stagedBytes của NO_M1 và FULL trong bq-LIVE-95ce7524.csv.
+#M2. Giới hạn số phần gửi đồng thời
+@Chỉ vào vòng lặp nhận việc. Nhấn vào chữ “tối đa” khi nói đến bốn tác vụ.
+Khi chỉ có một tác vụ, trong lúc chờ máy chủ xác nhận phần thứ nhất, phần thứ hai vẫn phải đợi. Với nhiều tác vụ, ứng dụng có thể dùng khoảng chờ đó để gửi phần khác.
+Trong hàm runPartQueue, một coroutine đưa các phần cùng địa chỉ tải lên vào hàng đợi Channel. Tác vụ nào xong trước thì lấy phần kế tiếp. Sức chứa hàng đợi bằng số tác vụ. Khi hàng đợi đầy, bên cấp việc phải chờ nên ứng dụng không khởi chạy cả 36 phần một lúc.
+Cả hai cấu hình đều xin địa chỉ theo hai đợt, gồm 32 rồi 4 địa chỉ. Ở đây chúng em thay đổi giới hạn tác vụ và giữ nguyên cách chia đợt.
+$Đối chiếu AndroidUploadPolicy.kt và cột peakWorkers. Bốn coroutine không đồng nghĩa với bốn lõi CPU.
+#M2. Thời gian tải và chi phí hiển thị
+@Chỉ khối 2 có chênh lệch nhỏ nhất. Sau đó chuyển xuống chỉ số khung hình bên dưới.
+Khi chuyển từ một sang bốn tác vụ, trung vị thời gian tải 36 MiB giảm từ 37,387 xuống 16,473 giây. Chênh lệch là 20,914 giây, tương ứng 55,9%. Cả bốn khối đều hoàn tất sớm hơn. Ngay ở khối chênh ít nhất, thời gian vẫn giảm 8,326 giây.
+Tuy nhiên, nhóm còn theo dõi P95. Trong một lượt, đây là mốc thời gian mà khoảng 95% số khung hình xử lý xong trong khoảng đó hoặc sớm hơn. Trung vị P95 tăng từ 63,587 lên 75,644 mili giây.
+Vậy người dùng đợi tải ít hơn, nhưng một số khung hình có thể xử lý lâu hơn. Từ đây nhóm xem xét tần suất cập nhật giao diện.
+$Đối chiếu NO_M2 và FULL. Đổi p95Us từ micro giây sang mili giây bằng cách chia cho 1.000.
+#M3. Phát lại cùng một chuỗi tiến độ
+@Chỉ sự khác nhau giữa đếm byte và báo lên giao diện. Phần này dùng thẻ Compose thật, không gửi qua mạng.
+Trong ba giây, chúng em phát lại 384 sự kiện ghi dữ liệu và bốn xác nhận. Cộng một trạng thái đầu, ta có 389 lần phát nếu cứ ghi xong là báo. Đây là cách tạo cùng đầu vào cho cả hai cấu hình.
+Khi bật M3, bộ đếm vẫn nhận đủ số byte. Với tiến độ thông thường, ứng dụng gộp cập nhật theo khoảng 100 mili giây. Khi có xác nhận hoặc chuyển giai đoạn, ứng dụng báo ngay. Vì vậy số lần phát có thể vượt 30 trong ba giây.
+Kết quả còn 34 lần phát. Trung vị P95 giảm từ 117,94 xuống 59,59 mili giây. Cả bốn cặp đều giảm. Tiếp theo, chúng em kiểm tra khi điện thoại còn phải truyền dữ liệu.
+$Dùng tám dòng pair trong bq-M3-589cbfa4.csv. Số lần phát trạng thái khác số lần Compose vẽ lại.
+#M3. Vì sao tỷ lệ khung trễ tăng?
+@Đọc cả tử số và mẫu số ở từng cột. Dừng một nhịp trước khi kết luận về độ mượt.
+Trong lúc tải 36 MiB, số lần phát tiến độ trung vị giảm từ 615 xuống 121. P95 giảm ở ba trong bốn khối. Riêng khối đầu, P95 lại tăng từ khoảng 88 lên 150 mili giây.
+Khi cộng các khung của bốn lượt mỗi cấu hình, ta có 731 khung trễ trên 855 khung, sau đó là 406 trên 467. Số khung trễ giảm 44,5%, còn tổng số khung giảm tới 45,4%. Mẫu số giảm nhanh hơn nên tỷ lệ trễ tăng từ 85,5% lên 86,9%, tức 1,4 điểm phần trăm.
+Phép chia giải thích được tỷ lệ. Để biết vì sao từng khung trễ, cần xem lịch xử lý trên thiết bị. Nhóm mới xác nhận giao diện nhận ít cập nhật hơn.
+$Đối chiếu frames, overDeadline và p95Us của NO_M3 và FULL. Tỷ lệ gộp và trung vị P95 trả lời hai câu hỏi khác nhau.
+#M4. Dữ liệu nào cần ghi vào Room?
+@Chỉ saveEstimate ở bên trái và confirm ở bên phải. Minh họa bằng một phần 1 MiB.
+Hãy xét một phần đã gửi gần hết thì mạng đứt. Dù ứng dụng có lưu rằng đã ghi 768 KiB vào luồng gửi, máy chủ vẫn chưa xác nhận hoàn tất phần đó. Giao thức hiện tại chỉ cho chúng em dùng lại một phần đã hoàn chỉnh và đối chiếu được.
+Ở bản đối chứng, mỗi 256 KiB ứng dụng gọi lưu tạm một lần. Một phần 1 MiB có bốn mốc như vậy. Với 36 phần, tổng cộng là 144 lần.
+Khi bật M4, Fluxio bỏ qua lời gọi lưu tạm nhưng vẫn lưu từng ACK vào Room. Để đánh giá thay đổi này, chúng em vừa đếm số lần ghi vừa thử thay đổi nội dung tệp trước khi tải tiếp.
+$Xem checkpointOnAckOnly và store.confirm trong FluxioClient.uploadPart. Bộ đếm ghi nhận lời gọi của ứng dụng.
+#M4. Thay đổi một byte rồi tải tiếp
+@Tách rõ hai bài trên slide. Bên trái là 36 MiB qua HTTP, bên phải là 24 MiB qua MinIO.
+Ở bài 36 MiB, số lần lưu tạm giảm từ 144 về 0 và vẫn đủ 36 xác nhận. Thời gian CPU trung vị thấp hơn nhưng chỉ giảm ở hai trong bốn khối. Bằng chứng rõ nhất là nhóm đã loại bỏ được các lần gọi lưu tạm.
+Trong bài MinIO, chúng em chờ hai phần được xác nhận rồi sửa byte đầu tiên. Kích thước tệp vẫn giữ nguyên. Fluxio đối chiếu số phần, độ dài và ETag của máy chủ với Room, sau đó tính lại SHA-256 của từng vùng nguồn.
+Phần một đã đổi nên phải gửi lại. Phần hai còn khớp nên được dùng lại. Cộng thêm phần ba và bốn, ứng dụng gửi ba phần, mỗi phần 6 MiB. Tệp tải về khớp với nguồn đã sửa.
+$Xem MultipartResumePlanner.verifiedPlan và dòng recovery trong bq-Study-992a9a60.csv. ETag và SHA-256 có vai trò riêng.
+#M5. Phân biệt mất mạng và lỗi máy chủ
+@Chỉ nhánh đợi mạng ở bên trái, sau đó chuyển sang nhánh HTTP 503 ở bên phải.
+Khi điện thoại mất mạng, gọi lại liên tục khó giúp gửi được dữ liệu. Fluxio đăng ký NetworkCallback để biết khi nào có mạng mặc định trở lại, sau đó mới thử gửi tiếp. Có kết nối là điều kiện để thử, còn máy chủ có phục vụ được hay không phải kiểm tra qua phản hồi.
+Nếu nhận mã HTTP 503, máy chủ đã trả lời rằng dịch vụ tạm thời chưa sẵn sàng. Normal chờ cố định năm giây. Optimized bắt đầu ở nửa giây, sau đó tăng lên một, hai và bốn giây. Mỗi khoảng có thêm từ 0 đến 249 mili giây ngẫu nhiên để hạn chế nhiều máy thử lại cùng lúc.
+Ứng dụng tôn trọng chỉ dẫn Retry-After và giới hạn năm lần gọi, kể cả lần đầu.
+$Đối chiếu UploadRecovery.run trong AndroidUploadHttp.kt và chính sách trong UploadRetryPolicy.kt.
+#M5. Tách thời gian mất mạng khỏi thời gian phục hồi
+@Chỉ hai mốc tính giờ. Đọc 638 mili giây cùng điều kiện “sau khi Android thấy mạng”.
+Nhóm bật chế độ máy bay, chờ Android báo mất mạng rồi gửi 64 KiB. Sau 7,5 giây, nhóm yêu cầu bật mạng trở lại. Máy ảo còn cần thời gian để kết nối nên nhóm ghi riêng thời điểm Android thực sự thấy mạng.
+Mỗi lượt, số lần gọi khi đang ngoại tuyến giảm từ ba xuống một. Sau khi có mạng, hai lượt Optimized mất 159 và 1.117 mili giây để gửi xong. Trung vị là 638 mili giây. Với cách chờ cố định, trung vị tương ứng là 3.201,5 mili giây.
+Tính từ lần gọi đầu, mức giảm chỉ khoảng 1,05 giây vì thời gian ngoại tuyến khác nhau. Hai cặp đo cho thấy ứng dụng bớt gọi khi chưa có mạng. Chúng em chưa đo điện năng.
+$Trong bq-M5-160de5c0.csv, afterOnlineMs bằng completedMs trừ onlineMs.
+#M6. Khi người dùng yêu cầu dừng
+@Chỉ hai màu của một cặp đo. Giải thích vì sao cột đỏ thường quanh 1.500 mili giây.
+Ở bài này, máy chủ thử nhận 64 KiB rồi giữ kết nối mà chưa trả lời. Khi chúng em yêu cầu hủy, coroutine có thể đã nhận lệnh nhưng thao tác đọc mạng vẫn bị chặn. Nếu chỉ chờ nó tự kết thúc, thời gian dừng dễ tiến gần giới hạn chờ đọc đặt ở 1.500 mili giây.
+Nhóm đăng ký hàm xử lý hủy để chuyển lệnh tới chính yêu cầu OkHttp đang chờ. Khi đó thao tác mạng có thể thoát sớm. Qua bốn cặp, trung vị từ lúc yêu cầu hủy đến lúc coroutine kết thúc giảm từ 1.497,94 xuống 10,30 mili giây.
+Đồng hồ này dừng trước khi đo việc cập nhật màn hình hoặc xóa phiên trên máy chủ. Phần demo sẽ có một đồng hồ khác.
+$Xem Call.executeUpload, invokeOnCancellation và bq-M6-589cbfa4.csv.
+#M6. Rời ứng dụng và mở lại tiến trình
+@Phân biệt bấm Home, kết thúc tiến trình và chủ động mở lại. Chỉ thao tác Home trong màn demo.
+Khi người dùng bấm Home, Optimized giữ lượt tải đã khởi động bằng dịch vụ tiền cảnh và hiển thị thông báo. Chúng em sẽ cho thấy tiến độ vẫn theo dõi được khi rời màn hình.
+Nếu tiến trình kết thúc, ứng dụng cần đọc lại tệp và kiểm tra phần nào còn dùng được. Trong bài thử riêng ở bản trước, nhóm chọn tệp qua trình chọn tài liệu Android, lưu quyền đọc rồi dừng tiến trình khi hai trong bốn phần đã được xác nhận.
+Chúng em chủ động mở lại ứng dụng. Mã tiến trình đã đổi. Sau khi đối chiếu, máy chủ chỉ nhận thêm 2 MiB để có đủ 4 MiB. Bài này chứng minh khả năng tiếp tục khi mở lại. Việc tự khởi chạy sau khi bị dừng vẫn chưa được kiểm chứng.
+$Đối chiếu previousPid, currentPid, uploadedBytes và confirmedBytes trong bq-RESTART-4d744f18.csv.
+#Demo 1. Cùng một tệp và một lỗi 503
+@Mở Thực nghiệm Android trên Normal. Bật Thử lỗi HTTP 503, chọn Chạy thử 36 MiB. Chờ hoàn tất, mở Xem chi tiết M1–M6 rồi Xuất CSV.
+Em đang dùng tệp mẫu có sẵn trong phòng thử. Máy chủ sẽ từ chối đúng lần xin địa chỉ tải lên đầu tiên. Trong vài giây đầu, xin thầy cô quan sát số lần thử lại. Sau đó, ô vàng cho biết phần đang được xử lý. Ô chuyển xanh khi đã có xác nhận.
+Trên Normal, mỗi lần chỉ có một tác vụ gửi. Khi đủ 36 ô xanh, em mở kết quả để xem số byte chép thêm và số lần ghi tạm.
+@Mở Optimized, giữ lỗi 503. Chạy TWO_WORKERS rồi FULL, từng lượt một. Xuất CSV trước khi thoát.
+Ở hai lượt tiếp theo, ta có thể thấy nhiều ô cùng hoạt động. Một ảnh tức thời có thể chỉ bắt được vài ô vàng. Để kiểm tra mức đồng thời cao nhất, em sẽ đọc bộ đếm sau khi lượt tải kết thúc.
+#Demo 1. Đọc kết quả theo từng cơ chế
+@Nếu vừa chạy trực tiếp, báo số vừa đo trước. Giới thiệu rõ ba cột trên slide là dữ liệu đã lưu từ lần thử trước.
+Em kiểm tra điều kiện đầu tiên ở dòng cuối. Cả ba lượt đều nhận đủ 36 xác nhận và đều thử lại đúng một lần. Sau đó ta mới so những công việc điện thoại đã thực hiện.
+Ở lần ghi trên slide, Normal chép thêm 36 MiB và gọi lưu tạm 144 lần. Cả hai cấu hình Optimized đều đưa hai bộ đếm này về 0. Số lần phát tiến độ giảm từ 653 xuống còn 167 ở FULL.
+Normal hoàn tất trong 44,458 giây, còn FULL mất 28,636 giây. Hai lượt lệch 15,822 giây. Riêng thời gian chờ đã lên lịch lệch 4,296 giây. Nhiều cơ chế cùng thay đổi nên chưa thể quy toàn bộ chênh lệch cho việc gửi song song.
+$Trong thư mục bq-lab-5e6fa660, đối chiếu normal-lab.csv, two-lab.csv và optimized-lab.csv.
+#Vì sao hai tác vụ lại xong trước bốn?
+@Đọc chênh lệch theo cùng một chiều, lấy bốn tác vụ trừ hai tác vụ. Đây là một lượt mỗi cấu hình.
+Có một kết quả đáng chú ý. Hai tác vụ hoàn tất sớm hơn bốn tác vụ 3,976 giây. Liệu hai tác vụ có được thử lại sớm hơn không? Nhìn vào lịch chờ, ta thấy hai tác vụ chờ 720 mili giây, còn bốn tác vụ chờ 704. Chênh lệch 16 mili giây lại theo chiều ngược lại.
+Bốn tác vụ dùng thêm 715 mili giây CPU. Các tác vụ có thể xử lý đồng thời với lúc truyền nên chưa thể lấy con số này giải thích trực tiếp phần chênh lệch.
+Máy ảo có hai lõi nên tranh chấp tài nguyên là một khả năng. Muốn chọn cấu hình mặc định, nhóm cần tắt 503, đảo thứ tự một, hai và bốn tác vụ rồi đo lặp trên cùng điện thoại.
+$Slide 15 so một với bốn tác vụ ở bốn khối. Bảng này so hai với bốn khi có lỗi trên bản giao diện mới.
+#Demo 2. Tạm dừng và dùng lại phần hợp lệ
+@Chọn FULL, tắt 503 và chạy mới. Bấm Home, xem thông báo rồi quay lại. Khi đã có vài ô xanh, bấm Tạm dừng. Giữ máy chủ thử đang chạy.
+Thông báo tính tiến độ theo phần đã xác nhận. Trong ứng dụng, thanh tiến độ còn tính dữ liệu đang gửi. Vì thế hai tỷ lệ có thể lệch nhau.
+Quay lại câu hỏi đầu bài, lần trước Fluxio ghi 8.650.752 byte, tức 8,25 MiB. Màn hình làm tròn thành 8,3. Ứng dụng chỉ có đủ bằng chứng để dùng lại 7 MiB. Phần chênh 1,25 MiB còn thiếu xác nhận tại thời điểm dừng.
+@Bấm Tiếp tục, tránh nút Hủy. Đọc lượng dùng lại và lượng gửi trong lượt mới. Xuất cả hai dòng.
+Trong ví dụ, 7 MiB dùng lại cộng 29 MiB gửi tiếp bằng 36 MiB. Nếu hôm nay em dừng ở mốc khác, con số sẽ đổi. Ta cần kiểm tra phần đã dùng lại và tổng xác nhận cuối cùng.
+$Trong resume-lab.csv, đối chiếu attemptedBytes, confirmedBytes và reusedBytes ở hai dòng.
+#Demo 3. Đối chiếu màn hình và CSV
+@Chạy một lượt FULL mới, tắt 503, không tạm dừng. Mở chi tiết và ghi lại mã lượt trước khi chọn Xuất CSV.
+Em sẽ kiểm tra xem số trên màn hình có khớp dữ liệu xuất ra hay không. Trước hết, em tìm đúng mã lượt. Trong hình, mã bắt đầu bằng 82450bdd. Ta thấy trạng thái hoàn tất, đủ 36 phần và không phát sinh lần thử lại nào.
+CSV ghi 17.628 mili giây. Chia cho một nghìn, ta được 17,628 giây. Thẻ chỉ hiển thị một chữ số sau dấu phẩy nên hiện 17,6 giây. Hai cách hiển thị cùng mô tả một lượt.
+Mốc 17,6 giây thuộc lượt không gây lỗi. Lấy nó so thẳng với 44,458 giây của Normal có lỗi 503 sẽ trộn hai điều kiện. Vì vậy em chỉ dùng lượt này để kiểm tra số liệu.
+$Dòng tương ứng trong full-export.csv còn ghi cpuMs bằng 4.873 và publications bằng 123.
+#Đánh giá sáu kỹ thuật
+@Quay lại PowerPoint. Chỉ các hàng M1, M2 và M4 trước rồi giải thích ba hàng còn lại.
+Nếu cần chọn thay đổi có bằng chứng nhất quán về thời gian, chúng em chọn đọc trực tiếp với nguồn phù hợp và cho phép gửi song song có giới hạn. Cả hai đều cải thiện chỉ số chính trong bốn khối. M4 cũng loại bỏ được các lần lưu tạm mà vẫn giữ đủ xác nhận.
+M3 đã giảm số lần phát tiến độ, song tỷ lệ khung quá hạn vẫn cao. M5 bớt gọi khi ngoại tuyến trong hai cặp thử. M6 rút ngắn thời gian hủy khi thao tác mạng đang chờ phản hồi.
+Mỗi hàng có một đơn vị đo và một điều kiện riêng. Ta không thể cộng tỷ lệ giảm thời gian chuẩn bị, thời gian tải và thời gian hủy thành một tỷ lệ tối ưu chung.
+#Kết luận và hướng kiểm chứng tiếp theo
+@Kết thúc bằng hai kết quả đo được và một quyết định còn mở. Dừng lại để mời câu hỏi.
+Qua Fluxio, nhóm nhận thấy có hai việc nên ưu tiên trên Android. Thứ nhất, kiểm tra khả năng đọc trực tiếp trước khi tạo thêm một bản sao. Với nguồn thử 36 MiB, cách này tránh ghi thêm đúng 36 MiB. Thứ hai, cho phép nhiều phần được gửi đồng thời nhưng phải có giới hạn. Trong bài đối chiếu một với bốn tác vụ, thời gian tải trung vị giảm 55,9%.
+Khi tải tiếp, nhóm chỉ dùng lại phần đã xác minh. Đây là lý do trong ví dụ đầu bài, Fluxio giữ 7 MiB dù bộ đếm gửi đã vượt 8 MiB.
+Bước tiếp theo là lặp phép đo trên điện thoại thật, theo dõi cả heap và khung hình để chọn mức song song phù hợp. Nhóm 9 xin cảm ơn thầy cô và các bạn. Chúng em xin lắng nghe câu hỏi.
