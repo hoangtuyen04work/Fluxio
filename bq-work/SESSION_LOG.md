@@ -229,3 +229,7 @@ Bước tiếp theo, tệp/lớp cần đọc:
 ## 19/12/2026 — Dọn các bản bàn giao cũ
 - Giữ bq-demo-7/ và ZIP, bq-presentation chỉ còn PowerPoint và Word 30-slide-v2. Đóng 5 tài liệu Office đã lưu, chuyển bản cũ, bq-final, ZIP 16/12, bản nháp và ảnh render tạm vào Thùng rác. Giữ tài liệu nguồn, thay đổi riêng trong docs, mã nguồn, máy ảo và dữ liệu đo.
 - Chuyển KET-QUA.md, Ket-qua.html và 66 tệp bằng chứng sang bq-results/bq-2026-12-16. Cập nhật README, ANDROID_LAB, HANDOFF. Kiểm tra ZIP 9 tệp, 30 slide và Word. Không sửa ứng dụng, không chạy benchmark mới. Dùng các liên kết trên README khi bàn giao.
+
+## 19/12/2026 — Đẩy bản bàn giao lên GitHub
+- Đã push fdad0ca lên origin/bq-dev theo yêu cầu, xác minh SHA từ GitHub. Commit gồm Android, demo 7 mốc, tài liệu v2, dữ liệu kiểm thử và dọn bản cũ. Giữ riêng các thay đổi Meetio, docs/presentation và thamkhao. Cập nhật HANDOFF và SESSION_LOG.
+- Chạy lại 2 kiểm thử Python và xác minh 3 phương thức ART trong APK Optimized, đều đạt. Không chạy lại benchmark. Không thay đổi main.
