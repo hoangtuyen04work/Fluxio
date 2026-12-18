@@ -1,0 +1,14 @@
+{
+  "model": "sdk_gphone64_x86_64",
+  "order": [
+    "FluxioBenchmark#labProfile",
+    "FluxioBenchmark#labNone",
+    "FluxioBenchmark#coldNone",
+    "FluxioBenchmark#coldProfile"
+  ],
+  "apkSha256": "0A7678E83755AFDA9FD18D4520E67D64997B12AF3585A69CCE74A9E47E00622C",
+  "testSha256": "46B1C1F1ACCAE0CD558244C58D796312A38B9C5896794F7D18A0C6A6CB56A8B7",
+  "sdk": "34",
+  "emulator": true,
+  "iterations": 1
+}

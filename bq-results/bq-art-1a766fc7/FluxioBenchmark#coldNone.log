@@ -1,0 +1,92 @@
+
+com.example.fluxio.macrobenchmark.FluxioBenchmark:INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_time_to_initial_display_millis_median=2474.0719
+INSTRUMENTATION_STATUS: EMULATOR_time_to_initial_display_millis_min=2452.9796
+INSTRUMENTATION_STATUS: EMULATOR_time_to_initial_display_millis_stddev=266.69549873078716
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+Delay to await runtime image flush
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+WARNING: Running on Emulator
+    Benchmark is running on an emulator, which is not representative of
+    real user devices. Use a physical device to benchmark. Emulator
+    benchmark improvements might not carry over to a real user's
+    experience (or even regress real device performance).
+
+FluxioBenchmark_coldNone
+  timeToInitialDisplayMs   [min 2,453.0](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace),   [median 2,474.1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace),   [max 2,925.1](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace)
+    Traces: Iteration [0](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace) [1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace) [2](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace)
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+Delay to await runtime image flush
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+WARNING: Running on Emulator
+    Benchmark is running on an emulator, which is not representative of
+    real user devices. Use a physical device to benchmark. Emulator
+    benchmark improvements might not carry over to a real user's
+    experience (or even regress real device performance).
+
+FluxioBenchmark_coldNone
+  timeToInitialDisplayMs   [min 2,453.0](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace),   [median 2,474.1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace),   [max 2,925.1](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace)
+    Traces: Iteration [0](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace) [1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace) [2](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace)
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark=NOTE: Your device is running a version of ART where method tracing is known to
+affect performance measurement after trace capture, so method tracing is
+off by default.
+
+To use method tracing, either flash this device, use a different device, or
+enable method tracing with MicrobenchmarkConfig / instrumentation argument, and
+only run one test at a time.
+
+For more information, see https://issuetracker.google.com/issues/316174880
+Delay to await runtime image flush
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+Unable to clear Runtime Image, subsequent launches/iterations may exhibit faster startup than production due to accelerated class loading.
+WARNING: Running on Emulator
+    Benchmark is running on an emulator, which is not representative of
+    real user devices. Use a physical device to benchmark. Emulator
+    benchmark improvements might not carry over to a real user's
+    experience (or even regress real device performance).
+
+FluxioBenchmark_coldNone
+  timeToInitialDisplayMs   [min 2,453.0](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace),   [median 2,474.1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace),   [max 2,925.1](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace)
+    Traces: Iteration [0](file://FluxioBenchmark_coldNone_iter000_2026-12-18-12-43-07.perfetto-trace) [1](file://FluxioBenchmark_coldNone_iter001_2026-12-18-12-43-16.perfetto-trace) [2](file://FluxioBenchmark_coldNone_iter002_2026-12-18-12-43-53.perfetto-trace)
+
+INSTRUMENTATION_STATUS: android.studio.v3display.benchmark.outputDirPath=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark
+INSTRUMENTATION_STATUS_CODE: 2
+.
+
+Time: 94.251
+
+OK (1 test)
+
+

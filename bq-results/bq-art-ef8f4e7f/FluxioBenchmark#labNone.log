@@ -1,0 +1,65 @@
+
+com.example.fluxio.macrobenchmark.FluxioBenchmark:INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_labNone_iter000_2026-12-18-12-38-56.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_labNone_iter000_2026-12-18-12-38-56.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+
+Error in labNone(com.example.fluxio.macrobenchmark.FluxioBenchmark):
+java.lang.IllegalStateException: Failed to stop [ProcessPid(processName=perfetto, pid=6096)]
+	at androidx.benchmark.Shell.killProcessesAndWait$lambda$25(Shell.kt:607)
+	at androidx.benchmark.Shell$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.Shell.killProcessesAndWait(Shell.kt:622)
+	at androidx.benchmark.Shell.killProcessesAndWait$default(Shell.kt:603)
+	at androidx.benchmark.perfetto.PerfettoHelper.stopPerfetto(PerfettoHelper.kt:270)
+	at androidx.benchmark.perfetto.PerfettoHelper.stopCollecting(PerfettoHelper.kt:251)
+	at androidx.benchmark.perfetto.PerfettoCapture.stop(PerfettoCapture.kt:88)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.stop$lambda$2(PerfettoCaptureWrapper.kt:102)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.Outputs.writeFile(Outputs.kt:136)
+	at androidx.benchmark.Outputs.writeFile$default(Outputs.kt:125)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.stop(PerfettoCaptureWrapper.kt:88)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.record(PerfettoCaptureWrapper.kt:160)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.record$default(PerfettoCaptureWrapper.kt:113)
+	at androidx.benchmark.macro.MacrobenchmarkPhaseKt.runPhase(MacrobenchmarkPhase.kt:108)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark$lambda$6(Macrobenchmark.kt:271)
+	at androidx.benchmark.macro.MacrobenchmarkKt$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.macro.TraceProcessorExtensionsKt.runServer(TraceProcessorExtensions.kt:163)
+	at androidx.benchmark.macro.TraceProcessorExtensionsKt.runServer$default(TraceProcessorExtensions.kt:158)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:263)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.measure(FluxioBenchmark.kt:49)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.labNone(FluxioBenchmark.kt:44)
+
+
+Time: 31.206
+There was 1 failure:
+1) labNone(com.example.fluxio.macrobenchmark.FluxioBenchmark)
+java.lang.IllegalStateException: Failed to stop [ProcessPid(processName=perfetto, pid=6096)]
+	at androidx.benchmark.Shell.killProcessesAndWait$lambda$25(Shell.kt:607)
+	at androidx.benchmark.Shell$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.Shell.killProcessesAndWait(Shell.kt:622)
+	at androidx.benchmark.Shell.killProcessesAndWait$default(Shell.kt:603)
+	at androidx.benchmark.perfetto.PerfettoHelper.stopPerfetto(PerfettoHelper.kt:270)
+	at androidx.benchmark.perfetto.PerfettoHelper.stopCollecting(PerfettoHelper.kt:251)
+	at androidx.benchmark.perfetto.PerfettoCapture.stop(PerfettoCapture.kt:88)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.stop$lambda$2(PerfettoCaptureWrapper.kt:102)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.Outputs.writeFile(Outputs.kt:136)
+	at androidx.benchmark.Outputs.writeFile$default(Outputs.kt:125)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.stop(PerfettoCaptureWrapper.kt:88)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.record(PerfettoCaptureWrapper.kt:160)
+	at androidx.benchmark.perfetto.PerfettoCaptureWrapper.record$default(PerfettoCaptureWrapper.kt:113)
+	at androidx.benchmark.macro.MacrobenchmarkPhaseKt.runPhase(MacrobenchmarkPhase.kt:108)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark$lambda$6(Macrobenchmark.kt:271)
+	at androidx.benchmark.macro.MacrobenchmarkKt$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at androidx.benchmark.macro.TraceProcessorExtensionsKt.runServer(TraceProcessorExtensions.kt:163)
+	at androidx.benchmark.macro.TraceProcessorExtensionsKt.runServer$default(TraceProcessorExtensions.kt:158)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:263)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.measure(FluxioBenchmark.kt:49)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.labNone(FluxioBenchmark.kt:44)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

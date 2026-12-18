@@ -154,8 +154,25 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
         if (lab && !busy && recoverable == null) simulate503 = !simulate503
     }
 
+    // Mốc 7. End on the first committed frame containing an enabled run button.
+    private var tracingLab = false
+
+    fun onLabButtonPlaced(view: android.view.View) {
+        if (!tracingLab || busy || android.os.Build.VERSION.SDK_INT < 29) return
+        tracingLab = false
+        // Register during layout, before Android collects callbacks for this draw.
+        view.viewTreeObserver.registerFrameCommitCallback {
+            android.os.Trace.endAsyncSection("FluxioLabReady", 7)
+        }
+        view.postInvalidateOnAnimation()
+    }
+
     fun enterLab() {
         if (busy || signedIn || BuildConfig.BUILD_TYPE != "benchmark") return
+        if (android.os.Build.VERSION.SDK_INT >= 29 && android.os.Trace.isEnabled()) {
+            tracingLab = true
+            android.os.Trace.beginAsyncSection("FluxioLabReady", 7)
+        }
         val api = FluxioClient(getApplication(), "http://10.0.2.2:18081/".toHttpUrl(), "bq-lab")
         historyKey = "bq-lab"
         lab = true

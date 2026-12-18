@@ -1,0 +1,55 @@
+{
+    "context": {
+        "build": {
+            "brand": "google",
+            "device": "emu64xa",
+            "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+            "id": "UE1A.230829.036.A4",
+            "model": "sdk_gphone64_x86_64",
+            "type": "user",
+            "version": {
+                "codename": "REL",
+                "sdk": 34
+            }
+        },
+        "cpuCoreCount": 2,
+        "cpuLocked": false,
+        "cpuMaxFreqHz": 2000,
+        "memTotalBytes": 2070044672,
+        "sustainedPerformanceModeEnabled": false,
+        "artMainlineVersion": 340818082,
+        "osCodenameAbbreviated": "U",
+        "compilationMode": "run-from-apk",
+        "payload": {}
+    },
+    "benchmarks": [
+        {
+            "name": "labNone",
+            "params": {},
+            "className": "com.example.fluxio.macrobenchmark.FluxioBenchmark",
+            "totalRunTimeNs": 16584898000,
+            "metrics": {
+                "FluxioLabReadyFirstMs": {
+                    "minimum": 362.2092,
+                    "maximum": 362.2092,
+                    "median": 362.2092,
+                    "coefficientOfVariation": 0.0,
+                    "runs": [
+                        362.2092
+                    ]
+                }
+            },
+            "sampledMetrics": {},
+            "warmupIterations": 0,
+            "repeatIterations": 1,
+            "thermalThrottleSleepSeconds": 0,
+            "profilerOutputs": [
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 0",
+                    "filename": "FluxioBenchmark_labNone_iter000_2026-12-18-13-09-42.perfetto-trace"
+                }
+            ]
+        }
+    ]
+}

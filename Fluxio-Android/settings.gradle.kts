@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Fluxio"
 include(":app")
- 
+include(":macrobenchmark")

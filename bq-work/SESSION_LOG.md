@@ -177,3 +177,25 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 - Commit 951015e (241 tệp) đã lên origin/bq-dev. GitHub xác nhận bq-dev tại 951015e và main vẫn ở 634e637. Nhánh cục bộ theo dõi origin/bq-dev. Không merge, không tạo pull request.
 - Đã kiểm tra 76 tệp bàn giao và ZIP khớp từng byte với chỉ mục Git, 75 mục SHA-256 hợp lệ. Không đưa tệp khóa Word đang mở lên Git. Đợt này chỉ kiểm tra đóng gói và Git, không chạy lại benchmark. Commit tiếp theo chỉ đồng bộ HANDOFF và SESSION_LOG. Khi tiếp tục, giữ riêng thay đổi đã có tại mục 5.
+
+## 18/12/2026 — Rà soát để tiếp tục nghiên cứu
+
+- Đọc lại bàn giao, báo cáo các giai đoạn và bq-final/KET-QUA.md. Git bq-dev tại f1d9c3f khớp tham chiếu origin/bq-dev cục bộ. Chỉ sửa bq-work/HANDOFF.md và SESSION_LOG.md.
+- ZIP khớp 76 tệp trong bq-final, 75/75 mã SHA-256 hợp lệ. Tám CSV tải mới xác nhận đủ dữ liệu, không retry hoặc dùng lại phần cũ. Mức giảm thời gian tính lại đúng 44,3–48,8%. Chưa chạy lại test hay benchmark. Mỗi cỡ một cặp AVD HTTP. Tiếp theo xem TransferViewModel.startSample và Run-AndroidLab.ps1 để đo lặp trên máy thật, kiểm tra riêng MinIO với bản cuối.
+
+## 18/12/2026 — Mốc 7, ART Baseline Profile và Macrobenchmark
+
+- Yêu cầu tối ưu khởi động và vào phòng thử, giữ nguyên thuật toán, chưa sửa báo cáo hay slide. Nhánh bq-dev. Thay settings.gradle.kts, app/build.gradle.kts, MainActivity.kt, ExperimentScreen.kt, thêm macrobenchmark và app/src/optimizedBenchmark/art/baseline-prof.txt. Nhãn UI ghi Mốc 1 đến Mốc 7. Kế hoạch và lệnh ở PLAN_ART.md, Run-AndroidArt.ps1, check_art.py, compare_art.py và HANDOFF.md.
+- FluxioProfile.collect ổn định ở vòng 10, bỏ 3 quy tắc callback cũ còn 327. Đã xác minh profile nhị phân với DEX. Gradle build và 46/46 unit test mỗi bản đạt. FluxioBenchmark.measure dùng None và Partial(Require) không warmup. Đo TTID lạnh và trace từ enterLab đến commit khung có nút Chạy thử. Không tải tệp. Baseline Profile gồm cả quy tắc thư viện.
+- AVD API 34. Hai khối bq-results/bq-art-1a766fc7 và bq-art-88e5ded5, mỗi phép 3 lượt mỗi khối trên cùng APK 0a7678e8. Trung vị ms None → Profile, mở lạnh 2474,07 → 2511,67 và 1588,84 → 1700,51. Vào màn hình 329,75 → 169,46 và 248,07 → 179,22. Bỏ bq-art-313b6e4c do thiếu dấu kết thúc trace, chuyển callback từ vẽ sang bố trí. Bỏ bq-art-ef8f4e7f và lượt labNone.failed-1 do Perfetto, chạy lại nguyên phép. JSON và log được giữ, không lưu trace của các khối cuối. Đã dọn AVD tạm.
+- Chưa có điện thoại kết nối. Cần đo lại hai thứ tự trên cùng máy thật trước khi kết luận. Chưa đo lần cài mới qua Play hay upload, chưa cập nhật bq-final, chưa commit/push.
+
+## 18/12/2026 — Kiểm tra lần cuối trước khi chốt demo
+
+- Phát hiện bq-final vẫn là hai bản 16/12. Dựng lại hai APK cùng nhánh bq-dev, đóng bq-demo-7 và bq-demo-7.zip (8/8 tệp khớp), chỉnh đường dẫn riêng trong bản sao bq-tools/Run-AndroidArt.ps1. Cập nhật HANDOFF và SESSION_LOG. Không đổi mã app hoặc bộ cũ, 75 mã băm cũ đạt.
+- Gradle offline build đạt, unit test dùng lại XML 46/46 mỗi bản. Chữ ký v2, gói riêng. Normal b75fc937, Optimized 0a7678e8 cùng APK ART trước. bq-results/bq-lab-7c1a090c đạt 4/4 trên AVD 34, đủ 36 phần, thử lỗi 503, phục hồi 8 + 28 MiB. Bản đóng gói đo 4/4 phép ART một lượt trong bq-demo-7/bq-results/bq-art-c97b527e. Chỉ kiểm tra vận hành. AVD đã tắt, lệnh dọn bq-tmp/bq-fluxio.avd bị chặn. Chưa đo trên điện thoại, chưa chạy lại MinIO hoặc tách từng preset. Tiếp theo dùng Run-AndroidArt.ps1 và compare_art.py trên máy thật. Chưa commit/push.
+
+## 18/12/2026 — Viết lại PowerPoint cho bảy mốc
+
+- Theo yêu cầu giải thích bài toán, kỹ thuật, hàm nổi bật, kết quả và khả năng áp dụng, xuất bq-presentation/Fluxio-Nhom-9-7-moc.pptx và cập nhật HANDOFF. Giữ nguyên bq-final, Word, mã ứng dụng và số đo.
+- Đã mở và xuất ảnh PowerPoint, kiểm tra 30 trang, 13 bảng và 5 biểu đồ gốc, 30 ghi chú có nguồn. Đọc JSON ART hai khối và CSV bq-lab-7c1a090c. Phân biệt các đợt đo, chưa có thử nghiệm trên điện thoại. Không chạy benchmark mới. Lần tới nếu cần lời thoại Word phải theo thứ tự slide mới. Chưa commit/push.

@@ -64,6 +64,12 @@ android {
     }
 }
 
+androidComponents {
+    onVariants(selector().withName("optimizedBenchmark")) { variant ->
+        variant.sources.baselineProfiles?.addStaticSourceDirectory("src/optimizedBenchmark/art")
+    }
+}
+
 dependencies {
     // Jetpack Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -74,6 +80,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
 
     // Core & Lifecycle
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)

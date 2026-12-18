@@ -1,0 +1,37 @@
+
+com.example.fluxio.macrobenchmark.FluxioBenchmark:INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_labProfile_iter000_2026-12-18-12-25-17.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_labProfile_iter000_2026-12-18-12-25-17.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_labProfile_iter001_2026-12-18-12-25-34.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_labProfile_iter001_2026-12-18-12-25-34.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_FluxioBenchmark_labProfile_iter002_2026-12-18-12-25-55.perfetto-trace=/storage/emulated/0/Android/media/com.example.fluxio.macrobenchmark/FluxioBenchmark_labProfile_iter002_2026-12-18-12-25-55.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+
+Error in labProfile(com.example.fluxio.macrobenchmark.FluxioBenchmark):
+java.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.TraceSectionMetric@eeec80d]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.measure(FluxioBenchmark.kt:49)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.labProfile(FluxioBenchmark.kt:45)
+
+
+Time: 105.6
+There was 1 failure:
+1) labProfile(com.example.fluxio.macrobenchmark.FluxioBenchmark)
+java.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.TraceSectionMetric@eeec80d]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.measure(FluxioBenchmark.kt:49)
+	at com.example.fluxio.macrobenchmark.FluxioBenchmark.labProfile(FluxioBenchmark.kt:45)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

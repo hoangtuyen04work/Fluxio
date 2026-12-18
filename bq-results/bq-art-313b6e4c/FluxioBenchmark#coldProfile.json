@@ -1,0 +1,67 @@
+{
+    "context": {
+        "build": {
+            "brand": "google",
+            "device": "emu64xa",
+            "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+            "id": "UE1A.230829.036.A4",
+            "model": "sdk_gphone64_x86_64",
+            "type": "user",
+            "version": {
+                "codename": "REL",
+                "sdk": 34
+            }
+        },
+        "cpuCoreCount": 2,
+        "cpuLocked": false,
+        "cpuMaxFreqHz": 2000,
+        "memTotalBytes": 2070044672,
+        "sustainedPerformanceModeEnabled": false,
+        "artMainlineVersion": 340818082,
+        "osCodenameAbbreviated": "U",
+        "compilationMode": "run-from-apk",
+        "payload": {}
+    },
+    "benchmarks": [
+        {
+            "name": "coldProfile",
+            "params": {},
+            "className": "com.example.fluxio.macrobenchmark.FluxioBenchmark",
+            "totalRunTimeNs": 114312844100,
+            "metrics": {
+                "timeToInitialDisplayMs": {
+                    "minimum": 7089.4672,
+                    "maximum": 7877.3596,
+                    "median": 7476.0222,
+                    "coefficientOfVariation": 0.05266300792020001,
+                    "runs": [
+                        7877.3596,
+                        7089.4672,
+                        7476.0222
+                    ]
+                }
+            },
+            "sampledMetrics": {},
+            "warmupIterations": 0,
+            "repeatIterations": 3,
+            "thermalThrottleSleepSeconds": 0,
+            "profilerOutputs": [
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 0",
+                    "filename": "FluxioBenchmark_coldProfile_iter000_2026-12-18-12-23-11.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 1",
+                    "filename": "FluxioBenchmark_coldProfile_iter001_2026-12-18-12-23-32.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 2",
+                    "filename": "FluxioBenchmark_coldProfile_iter002_2026-12-18-12-23-52.perfetto-trace"
+                }
+            ]
+        }
+    ]
+}

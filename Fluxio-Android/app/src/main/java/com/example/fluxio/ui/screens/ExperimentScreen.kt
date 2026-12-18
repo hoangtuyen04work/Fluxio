@@ -1,6 +1,8 @@
 package com.example.fluxio.ui.screens
 
 import android.Manifest
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalView
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Process
@@ -127,19 +129,21 @@ internal fun ExportButton(model: TransferViewModel) {
 
 @Composable
 private fun ExperimentControls(model: TransferViewModel) {
+    fun label(key: String) = if (key.startsWith("NO_M")) "Tắt Mốc ${key.removePrefix("NO_M")}" else key
     var menu by remember { mutableStateOf(false) }
     var sizeMenu by remember { mutableStateOf(false) }
     val size = model.sampleMiB
     val part = model.sampleSizes.getValue(size)
     val policy = model.policy
     val context = LocalContext.current
+    val view = LocalView.current
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         model.startSample()
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(navy, deep)),
             RoundedCornerShape(22.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("MULTIPART    /    ${model.preset}", color = mint, fontWeight = FontWeight.Bold,
+            Text("MULTIPART    /    ${label(model.preset)}", color = mint, fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.labelMedium, letterSpacing = 1.5.sp)
             Box {
                 OutlinedButton(onClick = { sizeMenu = true }, enabled = !model.busy,
@@ -166,7 +170,9 @@ private fun ExperimentControls(model: TransferViewModel) {
                     context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
                     permission.launch(Manifest.permission.POST_NOTIFICATIONS)
                 else model.startSample()
-            }, enabled = !model.busy, modifier = Modifier.fillMaxWidth(),
+            }, enabled = !model.busy, modifier = Modifier.fillMaxWidth().onGloballyPositioned {
+                if (it.isAttached && it.size.height > 0) model.onLabButtonPlaced(view)
+            },
                 colors = ButtonDefaults.buttonColors(containerColor = mint, contentColor = navy)) {
                 Text(if (model.busy) model.status else "Chạy thử $size MiB", fontWeight = FontWeight.Bold)
             }
@@ -177,11 +183,11 @@ private fun ExperimentControls(model: TransferViewModel) {
                 if (model.uploadMode == UploadMode.OPTIMIZED) {
                     Box {
                         OutlinedButton(onClick = { menu = true }, enabled = !model.busy, modifier = Modifier.fillMaxWidth()) {
-                            Text("${model.preset} · ${choices[model.preset]}  ▾")
+                            Text("${label(model.preset)} · ${choices[model.preset]}  ▾")
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            choices.forEach { (key, label) ->
-                                DropdownMenuItem(text = { Text("$key · $label") }, onClick = {
+                            choices.forEach { (key, description) ->
+                                DropdownMenuItem(text = { Text("${label(key)} · $description") }, onClick = {
                                     menu = false
                                     model.configureExperiment(key)
                                 })
@@ -197,9 +203,14 @@ private fun ExperimentControls(model: TransferViewModel) {
                     Switch(checked = model.simulate503, onCheckedChange = { model.toggleFault() }, enabled = !model.busy)
                 }
                 HorizontalDivider()
-                Readout("M4 · Room", if (policy.checkpointOnAckOnly) "Khi nhận ACK" else "256 KiB + ACK")
-                Readout("M5 · Thử lại", if (policy.networkAware) "Theo kết nối" else "Chờ 5 giây")
-                Readout("M6 · Vòng đời", if (policy.cancelHttp) "Dịch vụ tiền cảnh" else "ViewModel")
+                Readout("Mốc 4 · Room", if (policy.checkpointOnAckOnly) "Khi nhận ACK" else "256 KiB + ACK")
+                Readout("Mốc 5 · Thử lại", if (policy.networkAware) "Theo kết nối" else "Chờ 5 giây")
+                Readout("Mốc 6 · Vòng đời", if (policy.cancelHttp) "Dịch vụ tiền cảnh" else "ViewModel")
+                if (model.uploadMode == UploadMode.OPTIMIZED) {
+                    Text("Mốc 7 · Khởi động và mở màn hình", fontWeight = FontWeight.SemiBold)
+                    Text("Đo riêng bằng Macrobenchmark với và không dùng Baseline Profile.",
+                        style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }
@@ -430,19 +441,19 @@ internal fun ReportDetails(report: TransferReport) {
         if (report.stopMs != null) Readout("Dừng truyền", formatDuration(report.stopMs))
         if (open) {
             HorizontalDivider()
-            Readout("M1 · Ghi cache", mib(s.staged))
-            Readout("M2 · Đỉnh tác vụ", s.peakWorkers.toString())
-            Readout("M3 · Phát tiến độ", s.publications.toString())
-            Readout("M4 · Ghi tạm", s.progressWrites.toString())
+            Readout("Mốc 1 · Ghi cache", mib(s.staged))
+            Readout("Mốc 2 · Đỉnh tác vụ", s.peakWorkers.toString())
+            Readout("Mốc 3 · Phát tiến độ", s.publications.toString())
+            Readout("Mốc 4 · Ghi tạm", s.progressWrites.toString())
             Readout("Phần xác nhận", "${s.confirmedParts} / ${s.partCount}")
-            Readout("M5 · Thử lại", "${s.retries} lần · hẹn ${s.retryWaitMs} ms")
-            Readout("M6 · Vòng đời", if (report.foreground) "Dịch vụ tiền cảnh" else "ViewModel")
+            Readout("Mốc 5 · Thử lại", "${s.retries} lần · hẹn ${s.retryWaitMs} ms")
+            Readout("Mốc 6 · Vòng đời", if (report.foreground) "Dịch vụ tiền cảnh" else "ViewModel")
             Text((if (report.lab) "Máy chủ thử" else "Máy chủ ứng dụng") +
                 (if (report.fault) " · Kịch bản 503" else "") + " · " + m.runId.take(8),
                 style = MaterialTheme.typography.labelSmall)
         }
         TextButton(onClick = { open = !open }, modifier = Modifier.fillMaxWidth()) {
-            Text(if (open) "Thu gọn" else "Xem chi tiết M1–M6")
+            Text(if (open) "Thu gọn" else "Xem chi tiết Mốc 1 đến Mốc 6")
         }
     }
 }

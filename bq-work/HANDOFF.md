@@ -1,6 +1,6 @@
 # Bàn giao hiện trạng Fluxio
 
-Cập nhật: 16/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev`.
+Cập nhật: 18/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev`.
 
 ## 1. Đọc nhanh trước khi làm
 
@@ -92,6 +92,17 @@ Xem mục 19–20 của kế hoạch A–Z, hai ngày. Mốc A–Z là mục ti�
 Cuối mỗi phần việc, sửa trạng thái ngắn tại đây và append session log. Ghi rõ file thay đổi, test đã chạy/chưa chạy, blockers, số đo thật, bước tiếp theo và nguồn bằng chứng. Giữ lịch sử chi tiết trong log để file handoff không phình dài.
 
 ## 9. Trọng tâm hiện tại
+
+**PowerPoint 18/12** · [Bản 7 mốc, 30 slide](../bq-presentation/Fluxio-Nhom-9-7-moc.pptx) thay cho slide cũ khi trình bày, giữ nguyên bq-final. Mốc 7 ở trang 19–21, thử 36 MiB ngày 18/12 ở 22–23, số liệu cũ ở 24–25, áp dụng cho dự án khác ở 26–27. Có ghi chú thuyết trình và nguồn trên từng trang. Nếu chỉnh tiếp, nhập PPTX này hoặc dùng bq-tmp/bq-ppt/build.mjs và finish.mjs khi còn tệp tạm. Lời thoại Word cũ chưa đồng bộ.
+
+**Kiểm tra trước chốt 18/12** · [Gói demo 7 mốc](../bq-demo-7.zip) tách biệt bq-final ngày 16/12. Normal b75fc937, Optimized 0a7678e8. Hai ứng dụng cho Mốc 1–6. Mốc 7 đo riêng Optimized bằng bq-demo-7/bq-tools/Run-AndroidArt.ps1 và APK kiểm thử. Demo.ps1 -Install chạy phòng thử trên AVD. Build đạt, chữ ký v2, [4 ca 36 MiB](../bq-results/bq-lab-7c1a090c/) và [4 phép ART một lượt](../bq-demo-7/bq-results/bq-art-c97b527e/) đạt. Không trộn lượt kiểm tra với 24 mẫu. Chưa đo máy thật. Không thay bq-final, ZIP cũ hay slide.
+
+**Mốc 7 ngày 18/12/2026** · [Kế hoạch và lệnh ART](PLAN_ART.md). Chỉ optimizedBenchmark có profile riêng. Không đổi truyền tệp hay bộ bàn giao 16/12. FluxioProfile.collect ổn định vòng 10 trên AVD 34. Giữ 327/330 quy tắc sau khi bỏ ba quy tắc của callback cũ. check_art.py kiểm tra ba phương thức trong APK. Unit test 46/46 mỗi bản.
+
+- [Khối đầu](../bq-results/bq-art-1a766fc7/) và [đảo thứ tự](../bq-results/bq-art-88e5ded5/) dùng cùng APK 0a7678e8, 24 mẫu. Trung vị vào phòng thử giảm 48,6% và 27,8%, mở lạnh tăng 1,5% và 7,0%. Chỉ là thử quy trình trên máy ảo. Bỏ hai khối dở 313b6e4c, ef8f4e7f và lượt Perfetto lỗi đã chạy lại. AVD tạm đã dọn. Chưa đo điện thoại.
+- Đọc FluxioBenchmark.kt trong Fluxio-Android/macrobenchmark, TransferViewModel.enterLab/onLabButtonPlaced, ExperimentScreen.kt và bq-work/Run-AndroidArt.ps1. Tiếp theo chạy hai khối 10 lượt mỗi phép trên cùng điện thoại Android 14+, dùng compare_art.py kiểm tra. Không lấy thời gian upload. Chưa commit/push.
+
+**18/12/2026** · Rà soát tại f1d9c3f. ZIP khớp 76 tệp, SHA-256 đạt 75/75. Tính lại 8 CSV run1–4 khớp [báo cáo cuối](../bq-final/KET-QUA.md). Chưa chạy lại APK. Nếu đo tiếp, bắt đầu ở TransferViewModel.startSample và bq-work/Run-AndroidLab.ps1, ưu tiên lặp 1/2/4 tác vụ và kiểm tra khung quá hạn trên máy thật. Các mục giai đoạn 1–5 bên dưới là lịch sử.
 
 **Git ngày 16/12/2026** · Đã đẩy bản bàn giao [951015e](https://github.com/hoangtuyen04work/Fluxio/commit/951015e7e243cd77dcc178c3a880db58803af9c9) lên origin/bq-dev và thiết lập theo dõi nhánh. Đã xác nhận main vẫn ở 634e637, không merge. Phạm vi gồm Android, OpenSpec, AGENTS.md, bq-work, bq-results, bq-final và ZIP. Các thay đổi có trước ở mục 5 vẫn nằm ngoài commit. .gitattributes giữ nguyên byte của bộ bàn giao và số liệu khi clone. .gitignore loại tệp khóa Office trong bq-final. Kiểm tra trạng thái từ xa bằng git ls-remote --heads origin refs/heads/bq-dev refs/heads/main.
 
