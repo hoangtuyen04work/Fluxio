@@ -110,7 +110,7 @@ internal fun ExperimentScreen(model: TransferViewModel, modifier: Modifier) {
             }
             item {
                 Text("Máy chủ thử HTTP · 10.0.2.2:18081\nDùng máy ảo và chạy bq_device_fixture.py trên máy tính. " +
-                    "Chỉ truyền tệp mẫu. Hãy xuất CSV trước khi thoát.",
+                    "Chỉ dùng tệp không nhạy cảm. Hãy xuất CSV trước khi thoát.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -132,6 +132,11 @@ private fun ExperimentControls(model: TransferViewModel) {
     fun label(key: String) = if (key.startsWith("NO_M")) "Tắt Mốc ${key.removePrefix("NO_M")}" else key
     var menu by remember { mutableStateOf(false) }
     var sizeMenu by remember { mutableStateOf(false) }
+    val file = model.labFile
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(model::selectLabFile)
+    }
+    var unitMenu by remember { mutableStateOf(false) }
     val size = model.sampleMiB
     val part = model.sampleSizes.getValue(size)
     val policy = model.policy
@@ -149,7 +154,7 @@ private fun ExperimentControls(model: TransferViewModel) {
                 OutlinedButton(onClick = { sizeMenu = true }, enabled = !model.busy,
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
                     modifier = Modifier.fillMaxWidth()) {
-                    Text("Tệp mẫu   ·   ${if (size == 1024) "1 GiB" else "$size MiB"}   ▾", fontWeight = FontWeight.Bold)
+                    Text(if (file != null) "Quay lại tệp mẫu   ▾" else "Tệp mẫu   ·   ${if (size == 1024) "1 GiB" else "$size MiB"}   ▾", fontWeight = FontWeight.Bold)
                 }
                 DropdownMenu(expanded = sizeMenu, onDismissRequest = { sizeMenu = false }) {
                     model.sampleSizes.forEach { (amount, unit) ->
@@ -158,7 +163,34 @@ private fun ExperimentControls(model: TransferViewModel) {
                     }
                 }
             }
-            Text("${size/part} phần × $part MiB   ·   SHA-256 từng phần", color = muted, style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !model.busy,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                modifier = Modifier.fillMaxWidth()) {
+                Text(if (file == null) "Chọn tệp trên máy" else "Đổi tệp trên máy")
+            }
+            if (file != null) {
+                Text(file.name, color = Color.White, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Text("${android.text.format.Formatter.formatFileSize(context, file.bytes)} (${file.bytes} byte) · HTTP tới máy chủ thử, chỉ dùng tệp không nhạy cảm.",
+                    color = gold, style = MaterialTheme.typography.bodySmall)
+                Box {
+                    TextButton(onClick = { unitMenu = true }, enabled = !model.busy) {
+                        val mode = if (file.manualMiB == null) "Tự động" else "Thủ công"
+                        Text("$mode · ${if (file.unit % 1048576L == 0L) "${file.unit / 1048576L} MiB" else "${file.unit} byte"}/phần   ▾", color = mint)
+                    }
+                    DropdownMenu(expanded = unitMenu, onDismissRequest = { unitMenu = false }) {
+                        DropdownMenuItem(text = { Text("Tự động") }, onClick = {
+                            model.selectUnit(null); unitMenu = false
+                        })
+                        com.example.fluxio.labUnits.forEach { mib ->
+                            DropdownMenuItem(text = { Text("$mib MiB") }, onClick = {
+                                model.selectUnit(mib); unitMenu = false
+                            })
+                        }
+                    }
+                }
+                Text("${file.count} phần · Phần cuối ${file.last} byte · SHA-256", color = muted,
+                    style = MaterialTheme.typography.bodySmall)
+            } else Text("${size/part} phần × $part MiB   ·   SHA-256 từng phần", color = muted, style = MaterialTheme.typography.bodySmall)
             HorizontalDivider(color = muted.copy(alpha = .25f))
             Row(Modifier.fillMaxWidth()) {
                 Metric("Nguồn", if (policy.direct) "Trực tiếp" else "Cache", Modifier.weight(1f))
@@ -174,7 +206,7 @@ private fun ExperimentControls(model: TransferViewModel) {
                 if (it.isAttached && it.size.height > 0) model.onLabButtonPlaced(view)
             },
                 colors = ButtonDefaults.buttonColors(containerColor = mint, contentColor = navy)) {
-                Text(if (model.busy) model.status else "Chạy thử $size MiB", fontWeight = FontWeight.Bold)
+                Text(if (model.busy) model.status else if (file != null) "Chạy thử tệp đã chọn" else "Chạy thử $size MiB", fontWeight = FontWeight.Bold)
             }
             if (model.isError) Text(model.status, color = gold, style = MaterialTheme.typography.bodySmall)
         }

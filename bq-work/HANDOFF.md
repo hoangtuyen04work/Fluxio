@@ -1,6 +1,14 @@
 # Bàn giao hiện trạng Fluxio
 
-Cập nhật: 18/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev`.
+Cập nhật: 19/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev`.
+
+## 19/12 — Bản giữ lại sau khi dọn
+
+[Demo](../bq-demo-7.zip) · [Hướng dẫn](../bq-demo-7/HUONG-DAN.md) · [PowerPoint](../bq-presentation/Fluxio-30-slide-v2.pptx) · [Word](../bq-presentation/Fluxio-Loi-thuyet-trinh-30-slide-v2.docx). Các bản bàn giao cũ đã dọn. Dữ liệu 16/12 chuyển sang bq-results/bq-2026-12-16. Các ghi chú ngày trước chỉ để tra cứu lịch sử.
+
+## 19/12 — Tệp trên máy trong phòng thử
+
+Đã thêm LabFile.kt, selectLabFile, ExperimentControls, UploadExecution, FluxioClient.uploadMultipart và bq_device_fixture.py cho tệp có kích thước xác định đến 5 GiB. Tệp mẫu giữ nguyên. Gradle đạt 48/48 mỗi bản, Python 2/2, check_art xác nhận 3 phương thức. AVD Normal đạt mẫu 10 MiB và ZIP ngoài 104857841 byte (4/4 SHA-256). Optimized FULL đạt mẫu 10 MiB khi chạy lại sau lỗi chụp màn hình. Optimized TWO_WORKERS vượt 503, ZIP tự động 4/4 và thủ công 1 MiB 101/101, cuối 241 byte. Xem bq-results/bq-device-file-19/verification.log. Chưa đo lại hiệu năng hay chạy 5 GiB. Bàn giao bq-demo-7.zip, slide và Word *30-slide-v2* ở bq-presentation. Muốn đo tiếp dùng cùng tệp, cùng kích thước phần và cùng trạng thái 503. ETag là SHA-256 chỉ theo quy ước máy chủ thử, không áp dụng cho MinIO.
 
 ## 1. Đọc nhanh trước khi làm
 
@@ -93,6 +101,14 @@ Cuối mỗi phần việc, sửa trạng thái ngắn tại đây và append se
 
 ## 9. Trọng tâm hiện tại
 
+**19/12 · Tệp thật** · Phòng thử sinh dữ liệu cố định bằng startSample(), máy chủ thử so expected_digest(). Luồng đăng nhập dùng OpenDocument và model.upload(). UploadApplicationService chọn kích thước phần theo dung lượng với ngưỡng 5–32 MiB. Chưa thử tệp cá nhân.
+
+**19/12/2026** · Phòng thử hai bản có mẫu tới 1 GiB. Xem TransferViewModel.sampleSizes và PART_MIB trong bq-demo-7/bq_device_fixture.py. Số đo 500 MiB và 1 GiB ở bq-final/KET-QUA.md thuộc ngày 16/12. Chưa chạy lại tệp lớn trên bộ 7 mốc.
+
+**Bản trình bày đầy đủ 18/12** · Ưu tiên [PowerPoint 30 slide](../bq-presentation/Fluxio-30-slide.pptx) và [lời thuyết trình 15 trang](../bq-presentation/Fluxio-Loi-thuyet-trinh-30-slide.docx). Trang chiếu 1–6 dẫn nhập và lý thuyết, 7–21 bảy kỹ thuật, 22–26 demo và số liệu, 27–30 áp dụng và kết luận. Bản 20 slide và bản 30 slide đầu giữ để đối chiếu. Nguồn dựng tạm bq-tmp/bq-ppt/full.mjs, defend.mjs và word30.py. Chưa push bản này.
+
+**Bản thuyết trình rút gọn 18/12** · Dùng cùng nhau [PowerPoint 20 slide](../bq-presentation/Fluxio-7-moc-thuyet-trinh.pptx) và [Word 10 trang](../bq-presentation/Fluxio-Loi-thuyet-trinh-7-moc.docx). Hai slide mỗi trang, giải thích thuật ngữ ngay dưới lời nói. Mốc 7 ở slide 15–17. Giữ bản 30 slide cũ để đối chiếu. Bộ dựng tạm bq-tmp/bq-ppt/talk.mjs và word.py. Chưa push hai tệp mới.
+
 **Git 18/12/2026** · Đã xác nhận [3e1b8d2](https://github.com/hoangtuyen04work/Fluxio/commit/3e1b8d290cecbe8a4a0cb362ee79dfe66e2b615d) trên origin/bq-dev, gồm mã ART, kết quả, demo và PowerPoint 7 mốc. Main vẫn ở 634e637. Commit kế tiếp chỉ cập nhật bàn giao và nhật ký. Giữ nguyên các thay đổi tài liệu cũ ngoài phạm vi.
 
 **PowerPoint 18/12** · [Bản 7 mốc, 30 slide](../bq-presentation/Fluxio-Nhom-9-7-moc.pptx) thay cho slide cũ khi trình bày, giữ nguyên bq-final. Mốc 7 ở trang 19–21, thử 36 MiB ngày 18/12 ở 22–23, số liệu cũ ở 24–25, áp dụng cho dự án khác ở 26–27. Có ghi chú thuyết trình và nguồn trên từng trang. Nếu chỉnh tiếp, nhập PPTX này hoặc dùng bq-tmp/bq-ppt/build.mjs và finish.mjs khi còn tệp tạm. Lời thoại Word cũ chưa đồng bộ.
@@ -104,16 +120,16 @@ Cuối mỗi phần việc, sửa trạng thái ngắn tại đây và append se
 - [Khối đầu](../bq-results/bq-art-1a766fc7/) và [đảo thứ tự](../bq-results/bq-art-88e5ded5/) dùng cùng APK 0a7678e8, 24 mẫu. Trung vị vào phòng thử giảm 48,6% và 27,8%, mở lạnh tăng 1,5% và 7,0%. Chỉ là thử quy trình trên máy ảo. Bỏ hai khối dở 313b6e4c, ef8f4e7f và lượt Perfetto lỗi đã chạy lại. AVD tạm đã dọn. Chưa đo điện thoại.
 - Đọc FluxioBenchmark.kt trong Fluxio-Android/macrobenchmark, TransferViewModel.enterLab/onLabButtonPlaced, ExperimentScreen.kt và bq-work/Run-AndroidArt.ps1. Tiếp theo chạy hai khối 10 lượt mỗi phép trên cùng điện thoại Android 14+, dùng compare_art.py kiểm tra. Không lấy thời gian upload. Chưa commit/push.
 
-**18/12/2026** · Rà soát tại f1d9c3f. ZIP khớp 76 tệp, SHA-256 đạt 75/75. Tính lại 8 CSV run1–4 khớp [báo cáo cuối](../bq-final/KET-QUA.md). Chưa chạy lại APK. Nếu đo tiếp, bắt đầu ở TransferViewModel.startSample và bq-work/Run-AndroidLab.ps1, ưu tiên lặp 1/2/4 tác vụ và kiểm tra khung quá hạn trên máy thật. Các mục giai đoạn 1–5 bên dưới là lịch sử.
+**18/12/2026** · Rà soát tại f1d9c3f. ZIP khớp 76 tệp, SHA-256 đạt 75/75. Tính lại 8 CSV run1–4 khớp [báo cáo cuối](../bq-results/bq-2026-12-16/KET-QUA.md). Chưa chạy lại APK. Nếu đo tiếp, bắt đầu ở TransferViewModel.startSample và bq-work/Run-AndroidLab.ps1, ưu tiên lặp 1/2/4 tác vụ và kiểm tra khung quá hạn trên máy thật. Các mục giai đoạn 1–5 bên dưới là lịch sử.
 
 **Git ngày 16/12/2026** · Đã đẩy bản bàn giao [951015e](https://github.com/hoangtuyen04work/Fluxio/commit/951015e7e243cd77dcc178c3a880db58803af9c9) lên origin/bq-dev và thiết lập theo dõi nhánh. Đã xác nhận main vẫn ở 634e637, không merge. Phạm vi gồm Android, OpenSpec, AGENTS.md, bq-work, bq-results, bq-final và ZIP. Các thay đổi có trước ở mục 5 vẫn nằm ngoài commit. .gitattributes giữ nguyên byte của bộ bàn giao và số liệu khi clone. .gitignore loại tệp khóa Office trong bq-final. Kiểm tra trạng thái từ xa bằng git ls-remote --heads origin refs/heads/bq-dev refs/heads/main.
 
-**Bản cuối ngày 16/12/2026** · [ZIP bàn giao](../bq-Fluxio-Nhom-9-Final.zip) · [30 slide](../bq-final/Fluxio-Nhom-9.pptx) · [Word 18 trang](../bq-final/Fluxio-Loi-thuyet-trinh.docx) · [Hướng dẫn](../bq-final/HUONG-DAN.md) · [Kết quả](../bq-final/KET-QUA.md) và [đối chiếu CSV](../bq-final/Ket-qua.html). Đã mở bằng PowerPoint, Word, kiểm ZIP 76 tệp. Giữ nguyên bảng đăng ký. Bản cuối trình bày “Nghiên cứu và tối ưu hiệu năng truyền tải tệp tin dung lượng lớn trên nền tảng Android”.
+**Bản cuối ngày 16/12/2026** · Đã lưu bản cũ tại commit 951015e. [Kết quả](../bq-results/bq-2026-12-16/KET-QUA.md) và [đối chiếu CSV](../bq-results/bq-2026-12-16/Ket-qua.html). Đã mở bằng PowerPoint, Word, kiểm ZIP 76 tệp. Giữ nguyên bảng đăng ký. Bản cuối trình bày “Nghiên cứu và tối ưu hiệu năng truyền tải tệp tin dung lượng lớn trên nền tảng Android”.
 
 - Hai APK benchmark ký v2, unit test 46/46 mỗi bản, 2/2 test máy chủ thử. Cả hai đã cài và chạy trên AVD 34. Suite lỗi 503 và tải tiếp bq-lab-0b71d9de, cặp 100 MiB bq-lab-8efb7d7a, 10 MiB bq-lab-b2768e49, 500 MiB bq-lab-07101818, 1024 MiB bq-lab-cb1f07de. Mỗi cỡ một cặp. 1 GiB từ 580,141 về 323,103 giây, 64/64 xác nhận. Không kết luận giảm RAM hoặc mượt hơn. Chưa đo lại MinIO trên bản cuối, chưa chạy máy thật. Đã dọn AVD tạm.
 - Xem TransferViewModel.startSample, ExperimentScreen.RuntimePanel, RateTest, ExperimentScreenTest, bq_device_fixture.py, Run-AndroidLab.ps1. Nếu build lỗi incremental, dùng Gradle offline với "-Pkotlin.incremental=false" --no-build-cache --no-configuration-cache. Bộ dựng tại bq-work/bq-slides gồm package_final.py (đầu vào 5 thư mục trên theo đúng thứ tự), deck-final.mjs, finish-final.mjs (cần đích mới), speech-final.py, report_final.py, bundle_final.py và checkhtml.cjs. Nếu đổi APK cần đo và đóng gói lại. Việc tiếp theo nếu nghiên cứu tiếp là đo lặp 1/2/4 tác vụ trên máy thật và kiểm tra khung quá hạn.
 
-**Dọn sau bàn giao 16/12/2026** · Chỉ dùng [bq-final](../bq-final/) và ZIP ở trên. Xóa 294 tệp cũ hoặc tạm (58,32 MiB), gồm bản PPTX, Word và ZIP cũ. Kiểm lại 76/76 tệp trong ZIP khớp thư mục và 75/75 mục SHA-256 hợp lệ. Không dựng lại APK hay đo mới.
+**Dọn sau bàn giao 16/12/2026** · Bản này đã được thay thế ngày 19/12. Xóa 294 tệp cũ hoặc tạm (58,32 MiB), gồm bản PPTX, Word và ZIP cũ. Kiểm lại 76/76 tệp trong ZIP khớp thư mục và 75/75 mục SHA-256 hợp lệ. Không dựng lại APK hay đo mới.
 
 - Giữ [mẫu nội bộ 25 trang](bq-slides/bq-template.pptx) cho deck-final.mjs và finish-final.mjs, Image3.png và speech30.py/txt cho bộ dựng. bundle_final.py kiểm mã băm của 5 biểu đồ. package_final.py đọc ảnh và PSS có tiền tố bq- trong bq-lab-07101818 và bq-lab-cb1f07de. Đã đối chiếu 8 tệp với run3/run4. Không cần khôi phục bq-presentation hoặc bq-work/bq-final. Lịch sử các bản cũ nằm trong SESSION_LOG.md.
 

@@ -25,6 +25,7 @@ internal class UploadExecution(
     val lab: Boolean,
     val resume: Boolean,
     val fault: Boolean,
+    private val labFile: LabFile? = null,
     val progress: MutableStateFlow<UploadProgress> = MutableStateFlow(UploadProgress())
 ) {
     val executionId = UUID.randomUUID().toString()
@@ -55,7 +56,7 @@ internal class UploadExecution(
             try {
                 val id = diagnostics.recordUpload(BuildConfig.FLAVOR, source, metadata, { measurement = it }) { trace ->
                     trace.event("configuration", detail = "preset=$preset;lab=$lab;fault=$fault;$policy")
-                    api.uploadMultipart(token, source, trace, policy) { progress.value = it }
+                    api.uploadMultipart(token, source, trace, policy, labFile) { progress.value = it }
                 }
                 // A completed upload must remain discoverable if the Activity went away.
                 if (!lab) {

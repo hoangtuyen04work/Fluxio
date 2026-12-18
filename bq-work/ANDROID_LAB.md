@@ -4,7 +4,7 @@ Hai APK benchmark dùng cùng màn hình và cùng dữ liệu mẫu. Bản Norm
 
 ## Chạy demo bằng tay
 
-Bản bàn giao nằm trong [bq-final](../bq-final/HUONG-DAN.md). Nút Tệp mẫu cho phép chọn 10, 36, 100, 500 MiB hoặc 1 GiB. Cấu hình lần lượt chia thành 10 × 1, 36 × 1, 25 × 4, 50 × 10 và 64 × 16 MiB. Đây là quy ước dành riêng cho máy chủ thử. Chọn lại 36 MiB để chạy kịch bản dưới đây.
+Bản bàn giao nằm trong [bq-demo-7](../bq-demo-7/HUONG-DAN.md). Có thể chọn tệp trên máy và đặt kích thước phần tự động hoặc thủ công. Nút Tệp mẫu cho phép chọn 10, 36, 100, 500 MiB hoặc 1 GiB. Cấu hình lần lượt chia thành 10 × 1, 36 × 1, 25 × 4, 50 × 10 và 64 × 16 MiB. Đây là quy ước dành riêng cho máy chủ thử. Chọn lại 36 MiB để chạy kịch bản dưới đây.
 
 1. Dùng AVD API 34 có kết nối đến máy tính qua 10.0.2.2. [Build benchmark](ANDROID_DEMO.md) rồi cài hai APK. Trong PowerShell tại thư mục gốc, chạy lệnh dưới đây và giữ cửa sổ mở trong lúc demo. Máy chủ Python chỉ lắng nghe trên 127.0.0.1 của máy tính. Dừng bằng Ctrl+C sau khi hoàn tất các phiên.
 

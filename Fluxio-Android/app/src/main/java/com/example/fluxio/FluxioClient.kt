@@ -171,6 +171,7 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
 
     suspend fun uploadMultipart(
         token: String, source: Uri, trace: UploadTrace?, policy: AndroidUploadPolicy,
+        labFile: LabFile? = null,
         onProgress: (UploadProgress) -> Unit
     ): UUID {
         val saved = recovery.getString(uploadKey, null)?.let(::JSONObject)
@@ -196,6 +197,12 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
         }
         val draft = saved ?: JSONObject().put("uri", source.toString()).put("name", metadata.name)
             .put("size", metadata.size).put("createKey", UUID.randomUUID().toString())
+        if (labFile != null) {
+            require(labFile.uri == source && labFile.bytes == metadata.size) { "Tệp đã thay đổi, hãy chọn lại." }
+            draft.put("deviceUnit", labFile.unit)
+        }
+        val deviceUnit = draft.optLong("deviceUnit", 0L)
+        if (deviceUnit > 0) check(account == "bq-lab" && endpoint.host == "10.0.2.2")
         fun persist() = check(recovery.edit().putString(uploadKey, draft.toString()).commit())
 
         suspend fun request(phase: String, request: Request): JSONObject {
@@ -228,11 +235,15 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                         persist()
                         val body = JSONObject().put("fileName", metadata.name)
                             .put("contentType", metadata.contentType).put("sizeBytes", metadata.size)
+                        if (deviceUnit > 0) body.put("fileName", "lab-device.bin")
+                            .put("contentType", "application/octet-stream").put("labPartSizeBytes", deviceUnit)
                         val created = retry.run {
                             request("create", authenticated(api("uploads"), token)
                                 .header("Idempotency-Key", localId)
                                 .post(body.toString().toRequestBody(jsonType)).build())
                         }
+                        if (deviceUnit > 0) check(created.optBoolean("labDevice") &&
+                            created.getLong("partSizeBytes") == deviceUnit) { "Hãy cập nhật máy chủ thử." }
                         draft.put("uploadId", created.getString("uploadId"))
                             .put("partSizeBytes", created.getLong("partSizeBytes"))
                             .put("partCount", created.getInt("partCount"))
@@ -401,7 +412,14 @@ internal class FluxioClient(private val context: Context, private val endpoint: 
                 checkNotNull(it.header("ETag")).trim('"').also { tag -> check(tag.isNotBlank()) }
             }
             trace?.event("part_ok", number, range.sizeBytes, UploadTrace.millis(System.nanoTime() - start))
-            return CompletedPart(number, etag, range.sizeBytes, digest.finishBase64())
+            val checksum = digest.finishBase64()
+            if (account == "bq-lab" && endpoint.host == "10.0.2.2") {
+                val hash = java.util.Base64.getDecoder().decode(checksum)
+                check(java.math.BigInteger(1, hash).toString(16).padStart(64, '0') == etag) {
+                    "SHA-256 của phần $number không khớp."
+                }
+            }
+            return CompletedPart(number, etag, range.sizeBytes, checksum)
         } catch (failure: Exception) {
             trace?.event("part_failed", number, range.sizeBytes,
                 UploadTrace.millis(System.nanoTime() - start), detail = failureDetail(failure))

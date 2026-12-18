@@ -50,18 +50,18 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "-1"))
         if self.path == "/probe":
             return self.reply({}, 200 if length == 65536 and self.rfile.read(length) == bytes(65536) else 400)
-        match = re.fullmatch(r"/part/([0-9a-f-]{36})/([1-9][0-9]?)", self.path)
+        match = re.fullmatch(r"/part/([0-9a-f-]{36})/([1-9][0-9]{0,3})", self.path)
         if not match:
             return self.reply({}, 404)
         session, number = match[1], int(match[2])
         with lock:
             if session not in sessions:
                 return self.reply({}, 404)
-            count, unit, _ = sessions[session]
-        if number > count or length != unit:
+            count, unit, _, total, device = sessions[session]
+        if number > count or length != min(unit, total - (number - 1) * unit):
             return self.reply({}, 400)
         sha = hashlib.sha256()
-        remaining = unit
+        remaining = length
         while remaining:
             block = self.rfile.read(min(remaining, 65536))
             if not block:
@@ -69,12 +69,12 @@ class Handler(BaseHTTPRequestHandler):
             sha.update(block)
             remaining -= len(block)
         digest = sha.hexdigest()
-        if digest != expected_digest(number, unit):
+        if not device and digest != expected_digest(number, unit):
             return self.reply({}, 400)
         with lock:
             if session not in sessions:
                 return self.reply({}, 404)
-            count, unit, received = sessions[session]
+            count, unit, received, total, device = sessions[session]
             # A duplicate PUT after process restart is a test failure.
             if number in received and session not in lab_sessions:
                 return self.reply({}, 409)
@@ -84,23 +84,36 @@ class Handler(BaseHTTPRequestHandler):
     def control(self):
         length = int(self.headers.get("Content-Length", "0"))
         auth = self.headers.get("Authorization")
-        if not 0 <= length <= 16384 or auth not in ("Bearer fixture", "Bearer lab", "Bearer lab-retry"):
+        if not 0 <= length <= 2 * PART or auth not in ("Bearer fixture", "Bearer lab", "Bearer lab-retry"):
             return self.reply({}, 400)
         body = json.loads(self.rfile.read(length)) if length else {}
-        if self.path == ROOT and self.command == "POST" and body.get("sizeBytes") in {s * PART for s in PART_MIB}:
+        if self.path == ROOT and self.command == "POST":
+            total = body.get("sizeBytes")
+            if type(total) is not int or not 0 < total <= 5120 * PART:
+                return self.reply({}, 400)
+            device = "labPartSizeBytes" in body
+            if device:
+                unit = body["labPartSizeBytes"]
+                auto = min(32 * PART, max(5 * PART, (total + 3) // 4))
+                if (auth == "Bearer fixture" or type(unit) is not int or
+                        unit not in {auto, *(n * PART for n in (1, 4, 5, 8, 10, 16, 32))}):
+                    return self.reply({}, 400)
+            elif total in {s * PART for s in PART_MIB}:
+                unit = PART_MIB[total // PART] * PART
+            else:
+                return self.reply({}, 400)
             key = str(uuid.uuid4())
-            unit = PART_MIB[body["sizeBytes"] // PART] * PART
-            count = body["sizeBytes"] // unit
-            # Prepare the oracle before issuing URLs. Only a digest is cached per part.
-            for number in range(1, count + 1):
-                expected_digest(number, unit)
+            count = (total + unit - 1) // unit
+            if not device:
+                for number in range(1, count + 1):
+                    expected_digest(number, unit)
             with lock:
-                sessions[key] = (count, unit, {})
+                sessions[key] = (count, unit, {}, total, device)
                 if auth != "Bearer fixture":
                     lab_sessions.add(key)
                 if auth == "Bearer lab-retry":
                     fault_pending.add(key)
-            return self.reply(dict(uploadId=key, partSizeBytes=unit, partCount=count))
+            return self.reply(dict(uploadId=key, partSizeBytes=unit, partCount=count, labDevice=device))
         match = re.fullmatch(ROOT + r"/([0-9a-f-]{36})(/parts|/part-urls|/complete)?", self.path)
         if not match:
             return self.reply({}, 404)
@@ -108,8 +121,8 @@ class Handler(BaseHTTPRequestHandler):
         with lock:
             if key not in sessions:
                 return self.reply({}, 404)
-            count, unit, received = sessions[key]
-            signed = [dict(partNumber=n, sizeBytes=unit, etag=tag)
+            count, unit, received, total, device = sessions[key]
+            signed = [dict(partNumber=n, sizeBytes=min(unit, total - (n - 1) * unit), etag=tag)
                       for n, tag in sorted(received.items())]
             if action == "/parts" and self.command == "GET":
                 return self.reply(dict(parts=signed))

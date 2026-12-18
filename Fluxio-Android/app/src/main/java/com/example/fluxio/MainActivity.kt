@@ -131,8 +131,29 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
     val sampleSizes = linkedMapOf(10 to 1, 36 to 1, 100 to 4, 500 to 10, 1024 to 16)
     var sampleMiB by mutableStateOf(36)
         private set
+    internal var labFile by mutableStateOf<LabFile?>(null)
+        private set
+
+    fun selectLabFile(uri: Uri) {
+        if (!lab || busy || recoverable != null) return
+        labFile = null
+        runTask("Đang đọc thông tin tệp…") {
+            labFile = withContext(Dispatchers.IO) {
+                val (name, bytes) = readLocalMetadata(uri)
+                LabFile(uri, name, bytes)
+            }
+        }
+    }
+
+    fun selectUnit(mib: Int?) {
+        if (lab && !busy && recoverable == null) labFile = labFile?.copy(manualMiB = mib)
+    }
+
     fun selectSample(size: Int) {
-        if (lab && !busy && recoverable == null && size in sampleSizes) sampleMiB = size
+        if (lab && !busy && recoverable == null && size in sampleSizes) {
+            labFile = null
+            sampleMiB = size
+        }
     }
     private var execution: UploadExecution? = null
     var stopping by mutableStateOf(false)
@@ -194,6 +215,7 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
     fun startSample() {
         if (!lab || busy || recoverable != null) return
         preferences.edit().putBoolean("lab-fault", simulate503).putString("lab-preset", preset).apply()
+        labFile?.let { upload(it.uri); return }
         val size = sampleMiB
         val part = sampleSizes.getValue(size)
         val copies = if (policy.direct) 1L else 2L
@@ -318,6 +340,7 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
     fun signOut() {
         if (busy) return
         if (lab && uploadMode == UploadMode.OPTIMIZED) configureExperimentForLab("FULL")
+        labFile = null
         lab = false
         simulate503 = false
         historyKey = ""
@@ -395,14 +418,14 @@ class TransferViewModel(application: Application) : AndroidViewModel(application
             }
             try {
                 meta = existing?.metadata ?: withContext(Dispatchers.IO) {
-                    if (!lab && !resume) getApplication<Application>().contentResolver.takePersistableUriPermission(
+                    if ((!lab || labFile?.uri == source) && !resume) getApplication<Application>().contentResolver.takePersistableUriPermission(
                         source, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     val pending = if (resume) api.pendingUpload() else null
                     if (pending != null) pending.name to pending.size else readLocalMetadata(source)
                 }
                 activeTransfer = activeTransfer?.copy(fileName = meta.first, sizeBytes = meta.second)
                 val run = existing ?: UploadExecution(historyKey, source, meta, preset, policy, lab, resume,
-                    lab && simulate503).also { it.start(getApplication(), viewModelScope, api, session, diagnostics) }
+                    lab && simulate503, labFile = labFile?.takeIf { lab && !resume && it.uri == source }).also { it.start(getApplication(), viewModelScope, api, session, diagnostics) }
                 execution = run
                 uploadProgress = run.progress.asStateFlow()
                 val idStr = run.result.await().toString()

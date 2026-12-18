@@ -204,3 +204,28 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 - Theo yêu cầu push, đã đẩy 3e1b8d2 gồm 82 tệp trên origin/bq-dev. GitHub xác nhận main vẫn ở 634e637. Không merge, giữ ngoài commit các thay đổi tài liệu có trước trong thư mục gốc, docs/presentation và thamkhao.
 - Kiểm tra ZIP 8/8 khớp nội dung Git, PPTX nguyên vẹn, check_art.py và compare_art.py đạt. Chưa chạy lại benchmark. Commit ghi chú chỉ cập nhật HANDOFF.md và SESSION_LOG.md. Khi tiếp tục, dùng bq-presentation và bq-demo-7, xem PLAN_ART.md để đo điện thoại thật.
+
+## 18/12/2026 — Rút gọn nội dung và đồng bộ lời thuyết trình
+
+- Viết lại theo tình huống tệp 36 MiB, giải thích ngắn dưới mỗi đoạn. Tạo bq-presentation/Fluxio-7-moc-thuyet-trinh.pptx và Fluxio-Loi-thuyet-trinh-7-moc.docx. Cập nhật HANDOFF và SESSION_LOG, không thay bản 30 slide.
+- Kiểm tra PowerPoint 20 slide, Word 10 trang bằng Microsoft Office, xem ảnh và đối chiếu lời nói. Dùng lại số đo trước, không chạy ứng dụng hoặc benchmark mới. Chưa commit/push. Nếu chỉnh tiếp cần đồng bộ ghi chú PowerPoint với Word.
+
+## 18/12/2026 — Bố cục đầy đủ 30 slide và lời thuyết trình
+
+- Yêu cầu 25–30 slide có bối cảnh, mục tiêu, phân tích, lý thuyết, triển khai và kết quả. Thêm bq-presentation/Fluxio-30-slide.pptx và Fluxio-Loi-thuyet-trinh-30-slide.docx, cập nhật HANDOFF. Word 15 trang, mỗi trang hai hình và phần giải thích sau lời nói.
+- Kiểm tra PowerPoint và Word bằng Office, đối chiếu nội dung và ghi chú. Dùng lại bằng chứng cũ, chưa đo thêm hay kiểm chứng trên máy thật. Nếu chỉnh tiếp giữ đồng bộ hai bản này. Không đổi code, chưa commit/push.
+
+## 19/12/2026 — Kiểm tra giới hạn demo
+- Đối chiếu sampleSizes, PART_MIB và số đo cũ. Mẫu tối đa 1 GiB. Chỉ cập nhật HANDOFF và SESSION_LOG, chưa sửa code hoặc chạy benchmark. Nếu cần vượt 1 GiB phải mở rộng cả ứng dụng và máy chủ thử.
+
+## 19/12/2026 — Phân biệt mẫu cố định và tệp người dùng
+- Kiểm tra MainActivity.kt, FluxioClient.kt, bq_device_fixture.py, TransferConfiguration.java và UploadApplicationService.java. Chỉ sửa HANDOFF và SESSION_LOG. Chưa chạy dịch vụ, tải tệp hay thay mã. Nếu mở rộng phòng thử cho tệp thật, cần thay cả đầu vào và cách xác minh dữ liệu.
+
+## 19/12/2026 — Tệp của người dùng trong Thực nghiệm Android
+- Yêu cầu sửa, kiểm thử và cập nhật slide. Thêm LabFile.kt và LabFileTest.kt, sửa MainActivity.selectLabFile, ui/screens/ExperimentScreen.kt, UploadExecution và FluxioClient.uploadMultipart. Mẫu cũ giữ nguyên, tệp ngoài tự động hoặc chọn MiB. Máy chủ thử bq-work/bq_device_fixture.py và test_lab_fixture.py hỗ trợ phần lẻ và trên 99 phần. Không đổi backend thật.
+- Build hai bản, 48/48 test mỗi bản, Python 2/2, check_art đạt. AVD bq-fluxio chọn ZIP 104857841 byte trong Downloads. Máy chủ đối chiếu SHA-256 từng phần với tệp Windows. Normal REFERENCE tự động 4/4. Optimized TWO_WORKERS bật 503, tự động 4/4 và thủ công 101/101, cuối 241 byte. Ảnh và log bq-results/bq-device-file-19. Mẫu 10 MiB đạt trên Normal và Optimized FULL tại bq-lab-78484204 và bq-lab-00833c5c, lượt Optimized đầu lỗi takeScreenshot trước upload. Đã dừng AVD và máy chủ.
+- Cập nhật bq-demo-7/ và ZIP (9 tệp đã đối chiếu), HUONG-DAN.md, HANDOFF. Slide 19, 22 và lời nói trong bq-presentation/*30-slide-v2* vì bản cũ đang mở. Đã kiểm tra PowerPoint và Word 15 trang. Không chạy lại Macrobenchmark, chưa thử 5 GiB hay máy thật. Các lượt mới chỉ xác minh chức năng. Bước tiếp theo nếu đo tốc độ cần cùng cấu hình chia và trạng thái 503. Chưa commit/push.
+
+## 19/12/2026 — Dọn các bản bàn giao cũ
+- Giữ bq-demo-7/ và ZIP, bq-presentation chỉ còn PowerPoint và Word 30-slide-v2. Đóng 5 tài liệu Office đã lưu, chuyển bản cũ, bq-final, ZIP 16/12, bản nháp và ảnh render tạm vào Thùng rác. Giữ tài liệu nguồn, thay đổi riêng trong docs, mã nguồn, máy ảo và dữ liệu đo.
+- Chuyển KET-QUA.md, Ket-qua.html và 66 tệp bằng chứng sang bq-results/bq-2026-12-16. Cập nhật README, ANDROID_LAB, HANDOFF. Kiểm tra ZIP 9 tệp, 30 slide và Word. Không sửa ứng dụng, không chạy benchmark mới. Dùng các liên kết trên README khi bàn giao.

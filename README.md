@@ -2,6 +2,11 @@
 
 Fluxio là đồ án môn **Tối ưu phần mềm di động** nghiên cứu cách áp dụng streaming, chunking và xử lý bất đồng bộ để tăng hiệu năng tải lên/tải xuống file trong Android, giới hạn CPU/RAM và phục hồi khi mạng không ổn định.
 
+## Bản demo 7 mốc · 19/12/2026
+
+- [Gói demo Normal và Optimized](./bq-demo-7.zip) · [Hướng dẫn chạy](./bq-demo-7/HUONG-DAN.md)
+- [PowerPoint 30 slide](./bq-presentation/Fluxio-30-slide-v2.pptx) · [Lời thuyết trình Word](./bq-presentation/Fluxio-Loi-thuyet-trinh-30-slide-v2.docx)
+
 ## Nguồn tài liệu chính thức
 
 Toàn bộ đặc tả đang sử dụng nằm trong [`openspec/`](./openspec/):
