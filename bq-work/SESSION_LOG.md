@@ -199,3 +199,8 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 - Theo yêu cầu giải thích bài toán, kỹ thuật, hàm nổi bật, kết quả và khả năng áp dụng, xuất bq-presentation/Fluxio-Nhom-9-7-moc.pptx và cập nhật HANDOFF. Giữ nguyên bq-final, Word, mã ứng dụng và số đo.
 - Đã mở và xuất ảnh PowerPoint, kiểm tra 30 trang, 13 bảng và 5 biểu đồ gốc, 30 ghi chú có nguồn. Đọc JSON ART hai khối và CSV bq-lab-7c1a090c. Phân biệt các đợt đo, chưa có thử nghiệm trên điện thoại. Không chạy benchmark mới. Lần tới nếu cần lời thoại Word phải theo thứ tự slide mới. Chưa commit/push.
+
+## 18/12/2026 — Đẩy bộ 7 mốc lên bq-dev
+
+- Theo yêu cầu push, đã đẩy 3e1b8d2 gồm 82 tệp trên origin/bq-dev. GitHub xác nhận main vẫn ở 634e637. Không merge, giữ ngoài commit các thay đổi tài liệu có trước trong thư mục gốc, docs/presentation và thamkhao.
+- Kiểm tra ZIP 8/8 khớp nội dung Git, PPTX nguyên vẹn, check_art.py và compare_art.py đạt. Chưa chạy lại benchmark. Commit ghi chú chỉ cập nhật HANDOFF.md và SESSION_LOG.md. Khi tiếp tục, dùng bq-presentation và bq-demo-7, xem PLAN_ART.md để đo điện thoại thật.

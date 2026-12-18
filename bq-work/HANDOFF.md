@@ -93,6 +93,8 @@ Cuối mỗi phần việc, sửa trạng thái ngắn tại đây và append se
 
 ## 9. Trọng tâm hiện tại
 
+**Git 18/12/2026** · Đã xác nhận [3e1b8d2](https://github.com/hoangtuyen04work/Fluxio/commit/3e1b8d290cecbe8a4a0cb362ee79dfe66e2b615d) trên origin/bq-dev, gồm mã ART, kết quả, demo và PowerPoint 7 mốc. Main vẫn ở 634e637. Commit kế tiếp chỉ cập nhật bàn giao và nhật ký. Giữ nguyên các thay đổi tài liệu cũ ngoài phạm vi.
+
 **PowerPoint 18/12** · [Bản 7 mốc, 30 slide](../bq-presentation/Fluxio-Nhom-9-7-moc.pptx) thay cho slide cũ khi trình bày, giữ nguyên bq-final. Mốc 7 ở trang 19–21, thử 36 MiB ngày 18/12 ở 22–23, số liệu cũ ở 24–25, áp dụng cho dự án khác ở 26–27. Có ghi chú thuyết trình và nguồn trên từng trang. Nếu chỉnh tiếp, nhập PPTX này hoặc dùng bq-tmp/bq-ppt/build.mjs và finish.mjs khi còn tệp tạm. Lời thoại Word cũ chưa đồng bộ.
 
 **Kiểm tra trước chốt 18/12** · [Gói demo 7 mốc](../bq-demo-7.zip) tách biệt bq-final ngày 16/12. Normal b75fc937, Optimized 0a7678e8. Hai ứng dụng cho Mốc 1–6. Mốc 7 đo riêng Optimized bằng bq-demo-7/bq-tools/Run-AndroidArt.ps1 và APK kiểm thử. Demo.ps1 -Install chạy phòng thử trên AVD. Build đạt, chữ ký v2, [4 ca 36 MiB](../bq-results/bq-lab-7c1a090c/) và [4 phép ART một lượt](../bq-demo-7/bq-results/bq-art-c97b527e/) đạt. Không trộn lượt kiểm tra với 24 mẫu. Chưa đo máy thật. Không thay bq-final, ZIP cũ hay slide.
