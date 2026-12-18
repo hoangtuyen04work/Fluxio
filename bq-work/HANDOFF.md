@@ -4,6 +4,8 @@ Cập nhật: 19/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev
 
 Đã đẩy bản demo, mã nguồn, kết quả và tài liệu lên origin/bq-dev tại fdad0ca ngày 19/12. Đã xác minh qua git ls-remote. Các thay đổi riêng có trước trong docs/presentation, thamkhao và tệp Meetio vẫn ở máy.
 
+[Phân công học và nghiên cứu cho 4 thành viên](../bq-presentation/PHAN-CONG-NGHIEN-CUU.md) theo slide bìa. Đây là đề xuất chuẩn bị bảo vệ.
+
 ## 19/12 — Bản giữ lại sau khi dọn
 
 [Demo](../bq-demo-7.zip) · [Hướng dẫn](../bq-demo-7/HUONG-DAN.md) · [PowerPoint](../bq-presentation/Fluxio-30-slide-v2.pptx) · [Word](../bq-presentation/Fluxio-Loi-thuyet-trinh-30-slide-v2.docx). Các bản bàn giao cũ đã dọn. Dữ liệu 16/12 chuyển sang bq-results/bq-2026-12-16. Các ghi chú ngày trước chỉ để tra cứu lịch sử.

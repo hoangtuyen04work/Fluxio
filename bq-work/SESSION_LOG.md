@@ -233,3 +233,6 @@ Bước tiếp theo, tệp/lớp cần đọc:
 ## 19/12/2026 — Đẩy bản bàn giao lên GitHub
 - Đã push fdad0ca lên origin/bq-dev theo yêu cầu, xác minh SHA từ GitHub. Commit gồm Android, demo 7 mốc, tài liệu v2, dữ liệu kiểm thử và dọn bản cũ. Giữ riêng các thay đổi Meetio, docs/presentation và thamkhao. Cập nhật HANDOFF và SESSION_LOG.
 - Chạy lại 2 kiểm thử Python và xác minh 3 phương thức ART trong APK Optimized, đều đạt. Không chạy lại benchmark. Không thay đổi main.
+
+## 19/12/2026 — Phân công học và nghiên cứu
+- Tạo bq-presentation/PHAN-CONG-NGHIEN-CUU.md, cập nhật HANDOFF. Đối chiếu 4 tên trên slide bìa, kiểm tra liên kết và đủ 30 slide không trùng. Phân công đề xuất để tập demo và hỏi chéo, chưa chạy phép đo mới.
