@@ -236,3 +236,28 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 ## 19/12/2026 — Phân công học và nghiên cứu
 - Tạo bq-presentation/PHAN-CONG-NGHIEN-CUU.md, cập nhật HANDOFF. Đối chiếu 4 tên trên slide bìa, kiểm tra liên kết và đủ 30 slide không trùng. Phân công đề xuất để tập demo và hỏi chéo, chưa chạy phép đo mới.
+
+## 19/12/2026 — Q&A bảo vệ
+- Viết bq-presentation/QA-FLUXIO.md và cập nhật HANDOFF. Đối chiếu 30 câu, 91 liên kết tại 28 đường dẫn trong Git 2a1c53e và 4 liên kết cục bộ. Chạy lại compare_art.py trên hai khối 1a766fc7, 88e5ded5, không chạy benchmark mới. Dùng số câu để thảo luận tiếp. Chưa push.
+
+## 19/12/2026 — Q&A so với main trước bảy mốc
+- Bổ sung câu 31–32 vào bq-presentation/QA-FLUXIO.md và cập nhật HANDOFF. Sau fetch, origin/main 634e637 là tổ tiên chung của bq-dev 2a1c53e. Đối chiếu luồng tải Android, backend và kiểm tra các liên kết bằng Git. Chỉ so mã, chưa đo trực tiếp hai nhánh. Chưa push.
+
+## 19/12/2026 — Phân tích chi tiết bảy mốc
+- Bổ sung câu 33 vào bq-presentation/QA-FLUXIO.md, cập nhật HANDOFF. Đối chiếu luồng chạy, giới hạn phép đo và các liên kết với mã 2a1c53e. Phân biệt thử số tác vụ với so sánh hai bộ lập lịch, ngắt HTTP với hủy phiên. Không chạy benchmark mới, chưa push.
+
+## 19/12/2026 — Tìm báo cáo cũ
+- Xác nhận 4 tệp docs/report còn trên máy, git diff với 634e637 không có khác biệt. Chỉ cập nhật HANDOFF và SESSION_LOG. Chưa rà nội dung hay chạy test. Khi cần đối chiếu, xem bản số liệu 03/12.
+
+## 19/12/2026 — Trích mục lục
+- Tạo bq-work/MUC-LUC-BAO-CAO-CU.md, cập nhật HANDOFF và nhật ký. Đọc Heading 1–3 từ DOCX, kiểm tra 75/75/79 tiêu đề ở bản gốc, 03/12 và minh họa. Khi so chương 3 tách mẫu mô phỏng khỏi phép đo. Chưa kiểm chứng lại số liệu hay chạy test.
+
+## 19/12/2026 — Rà soát Mốc 7
+- Tạo bq-work/RA-SOAT-MOC-7.md, cập nhật HANDOFF và nhật ký. Đối chiếu mã, log lỗi, slide 19–21, Word, phân công, Q&A và APK. check_art.py đạt trên Optimized 3e1b8d2 và demo hiện tại. compare_art.py khớp 24 mẫu, kiểm tra riêng 4 lượt cũ trong demo. Kiểm tự động bảng và liên kết đạt. Không build, chạy Gradle hay benchmark mới. Tiếp theo đo đúng APK mới trên điện thoại theo PLAN_ART.md.
+
+## 19/12/2026 — Báo cáo Nhóm 9 theo hai bài mẫu
+- Đọc báo cáo Nhóm 7 và Nhóm 6 ở Downloads cùng bản 03/12. Soạn bq-result/Fluxio-Nhom-9-Bao-cao.docx, PDF và DOI-CHIEU-BAO-CAO-03-12.md. Cập nhật HANDOFF. Bộ dựng tạm bq-tmp/bq-report/build.py, text.txt, export.ps1 và qa.py. Đối chiếu AndroidUploadPolicy.select, runPartQueue, UploadMeter, UploadExecution.start và FluxioBenchmark.measure.
+- Microsoft Word xuất 38 trang. Xem ảnh dàn trang, kiểm vị trí tiêu đề và chú thích, tính lại trung vị M1–4 và 8 CSV tải mới. Không chạy benchmark mới. Giảng viên lấy theo hai mẫu, cần xác nhận trước nộp. Kiểm lại số trang mục lục nếu thay bố cục. Không commit hay push.
+
+## 19/12/2026 — Định dạng báo cáo
+- Sửa bộ dựng tạm build.py, Word và PDF trong bq-result, HANDOFF và nhật ký. Bỏ đầu chân trang kể cả số trang. Kiểm XML xác nhận chữ đen, 21 bảng viền đen không nền, nội dung giữ nguyên. Kiểm 38 trang PDF và vị trí tiêu đề. Giữ ảnh chụp và logo gốc. Không chạy thử ứng dụng. Nếu dàn lại cần kiểm mục lục.

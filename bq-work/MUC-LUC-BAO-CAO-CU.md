@@ -1,0 +1,247 @@
+# Mục lục báo cáo Fluxio cũ
+
+Trích theo tiêu đề trong thân ba bản Word. Bản minh họa dùng năm mẫu mô phỏng mỗi nhóm. Xem phụ lục E để phân biệt với lượt đo gốc.
+
+## Bản gốc
+
+[Mở bản Word](../docs/report/FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android.docx)
+
+- MỤC LỤC
+- DANH MỤC BẢNG BIỂU
+- LỜI MỞ ĐẦU
+- CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+  - 1.1 Đặt vấn đề
+  - 1.2 Những hạn chế khi xử lý tệp lớn trên Android
+    - 1.2.1 Giới hạn bộ nhớ của tiến trình
+    - 1.2.2 Kết nối chậm, gián đoạn và độ trễ
+    - 1.2.3 Vòng đời ứng dụng và quyền truy cập tệp
+  - 1.3 Mục tiêu và phạm vi nghiên cứu
+  - 1.4 Các kỹ thuật tối ưu được áp dụng
+    - 1.4.1 Streaming với bộ đệm cố định
+    - 1.4.2 Chunking và multipart upload
+    - 1.4.3 Coroutine và xử lý bất đồng bộ
+    - 1.4.4 Thử lại, đối soát và tiếp tục
+  - 1.5 Mô hình hoạt động tổng thể của Fluxio
+    - 1.5.1 Phân tách điều khiển và nội dung tệp
+    - 1.5.2 Chế độ NORMAL
+    - 1.5.3 Chế độ OPTIMIZED
+  - 1.6 Tổng kết chương 1
+- CHƯƠNG 2: CÁC GIẢI PHÁP TỐI ƯU TẢI LÊN TRONG FLUXIO
+  - 2.1 Tối ưu bộ nhớ bằng streaming
+    - 2.1.1 Mở nguồn dữ liệu từ URI
+    - 2.1.2 Vòng lặp đọc và ghi có giới hạn
+    - 2.1.3 Quan hệ giữa buffer, part và bộ nhớ
+  - 2.2 Chia tệp và phục hồi bằng multipart upload
+    - 2.2.1 Lập kế hoạch kích thước part
+    - 2.2.2 Gửi part và hoàn tất object
+    - 2.2.3 Đối soát khi tiếp tục
+  - 2.3 Xử lý bất đồng bộ và kiểm soát tài nguyên
+    - 2.3.1 Tách I/O khỏi luồng giao diện
+    - 2.3.2 Giới hạn tối đa bốn part đang truyền
+    - 2.3.3 Phân loại lỗi, chờ và hủy
+    - 2.3.4 Trạng thái bền vững và phạm vi WorkManager
+  - 2.4 Backend điều khiển phiên và quản lý quota
+    - 2.4.1 Các bước trao đổi API
+    - 2.4.2 Quota, idempotency và dọn dẹp phiên
+  - 2.5 Tổng kết chương 2
+- CHƯƠNG 3: KẾT QUẢ THỰC NGHIỆM
+  - 3.1 Môi trường và dữ liệu kiểm thử
+    - 3.1.1 Thiết bị và phần mềm
+    - 3.1.2 Các bộ dữ liệu sử dụng
+  - 3.2 Phương pháp đo và lựa chọn mẫu
+    - 3.2.1 Ghi chỉ số trong ứng dụng
+    - 3.2.2 Chọn bộ 50 lượt có đối chứng
+    - 3.2.3 Nguyên tắc so sánh các bộ bổ sung
+  - 3.3 Kết quả trên năm kích thước tệp
+    - 3.3.1 Thời gian hoàn tất
+    - 3.3.2 Chi phí CPU của tiến trình
+    - 3.3.3 Peak Java heap và ý nghĩa đối với mục tiêu RAM
+  - 3.4 Kiểm chứng tải tệp 3 GiB
+    - 3.4.1 Kết quả từng lượt
+    - 3.4.2 So sánh thăm dò và giới hạn
+  - 3.5 Ảnh hưởng của đường mạng trong emulator
+    - 3.5.1 So sánh NAT và ADB reverse với tệp 500 MiB
+    - 3.5.2 Ý nghĩa khi đánh giá thuật toán
+  - 3.6 Khả năng phục hồi và tính đúng đắn
+    - 3.6.1 Upload sau force-stop và khi database hồi phục
+    - 3.6.2 Tải xuống tiếp tục bằng HTTP Range
+    - 3.6.3 Vai trò của kiểm thử mức thành phần
+  - 3.7 Giới hạn thực nghiệm và mức đáp ứng mục tiêu
+  - 3.8 Tổng kết chương 3
+- KẾT LUẬN
+- TÀI LIỆU THAM KHẢO
+- PHỤ LỤC
+  - A. Các tệp triển khai và kiểm thử đối chiếu
+  - B. Dữ liệu gốc và quy tắc tổng hợp
+    - B.1 Bộ 50 lượt ngày 30/11/2026
+    - B.2 Các lượt 3 GiB ngày 03/12/2026
+    - B.3 Khảo sát đường mạng và phục hồi
+  - C. Hướng dẫn tái hiện và bổ sung phép đo
+    - C.1 Chuẩn bị môi trường
+    - C.2 Chạy và thu kết quả
+    - C.3 Thử mất mạng và đóng tiến trình
+  - D. Mô tả đăng ký và phạm vi thực hiện
+
+## Bản minh họa 5 mẫu
+
+[Mở bản Word](../docs/report/FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android_minh_hoa_5_mau.docx)
+
+- MỤC LỤC
+- DANH MỤC BẢNG BIỂU
+- LỜI MỞ ĐẦU
+- CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+  - 1.1 Đặt vấn đề
+  - 1.2 Những hạn chế khi xử lý tệp lớn trên Android
+    - 1.2.1 Giới hạn bộ nhớ của tiến trình
+    - 1.2.2 Kết nối chậm, gián đoạn và độ trễ
+    - 1.2.3 Vòng đời ứng dụng và quyền truy cập tệp
+  - 1.3 Mục tiêu và phạm vi nghiên cứu
+  - 1.4 Các kỹ thuật tối ưu được áp dụng
+    - 1.4.1 Streaming với bộ đệm cố định
+    - 1.4.2 Chunking và multipart upload
+    - 1.4.3 Coroutine và xử lý bất đồng bộ
+    - 1.4.4 Thử lại, đối soát và tiếp tục
+  - 1.5 Mô hình hoạt động tổng thể của Fluxio
+    - 1.5.1 Phân tách điều khiển và nội dung tệp
+    - 1.5.2 Chế độ NORMAL
+    - 1.5.3 Chế độ OPTIMIZED
+  - 1.6 Tổng kết chương 1
+- CHƯƠNG 2: CÁC GIẢI PHÁP TỐI ƯU TẢI LÊN TRONG FLUXIO
+  - 2.1 Tối ưu bộ nhớ bằng streaming
+    - 2.1.1 Mở nguồn dữ liệu từ URI
+    - 2.1.2 Vòng lặp đọc và ghi có giới hạn
+    - 2.1.3 Quan hệ giữa buffer, part và bộ nhớ
+  - 2.2 Chia tệp và phục hồi bằng multipart upload
+    - 2.2.1 Lập kế hoạch kích thước part
+    - 2.2.2 Gửi part và hoàn tất object
+    - 2.2.3 Đối soát khi tiếp tục
+  - 2.3 Xử lý bất đồng bộ và kiểm soát tài nguyên
+    - 2.3.1 Tách I/O khỏi luồng giao diện
+    - 2.3.2 Giới hạn tối đa bốn part đang truyền
+    - 2.3.3 Phân loại lỗi, chờ và hủy
+    - 2.3.4 Trạng thái bền vững và phạm vi WorkManager
+  - 2.4 Backend điều khiển phiên và quản lý quota
+    - 2.4.1 Các bước trao đổi API
+    - 2.4.2 Quota, idempotency và dọn dẹp phiên
+  - 2.5 Tổng kết chương 2
+- CHƯƠNG 3: ĐO THỰC TẾ VÀ MÔ PHỎNG
+  - 3.1 Môi trường và dữ liệu kiểm thử
+    - 3.1.1 Thiết bị và phần mềm
+    - 3.1.2 Các bộ dữ liệu sử dụng
+  - 3.2 Phương pháp đo và lựa chọn mẫu
+    - 3.2.1 Ghi chỉ số trong ứng dụng
+    - 3.2.2 Bộ log gốc và số lượt thực đo
+    - 3.2.3 Nguyên tắc so sánh các bộ bổ sung
+    - 3.2.4 Thu log xác minh và tạo mẫu minh hoạ
+  - 3.3 Minh hoạ hiệu năng bằng bộ năm mẫu
+    - 3.3.1 Thời gian hoàn tất
+    - 3.3.2 Chi phí CPU của tiến trình
+    - 3.3.3 Peak Java heap và ý nghĩa đối với mục tiêu RAM
+  - 3.4 Dữ liệu gốc và minh hoạ tệp 3 GiB
+    - 3.4.1 Bảng minh hoạ năm mẫu
+    - 3.4.2 Đối chiếu với lượt đo gốc
+  - 3.5 Ảnh hưởng của đường mạng trong emulator
+    - 3.5.1 So sánh NAT và ADB reverse với tệp 500 MiB
+    - 3.5.2 Ý nghĩa khi đánh giá thuật toán
+  - 3.6 Khả năng phục hồi và tính đúng đắn
+    - 3.6.1 Upload sau force-stop và khi database hồi phục
+    - 3.6.2 Tải xuống tiếp tục bằng HTTP Range
+    - 3.6.3 Vai trò của kiểm thử mức thành phần
+  - 3.7 Giới hạn thực nghiệm và mức đáp ứng mục tiêu
+  - 3.8 Tổng kết chương 3
+- KẾT LUẬN
+- TÀI LIỆU THAM KHẢO
+- PHỤ LỤC
+  - A. Các tệp triển khai và kiểm thử đối chiếu
+  - B. Dữ liệu gốc và quy tắc tổng hợp
+    - B.1 Bộ log gốc và dữ liệu minh hoạ trên ổ D
+    - B.2 Các lượt 3 GiB ngày 03/12/2026
+    - B.3 Khảo sát đường mạng và phục hồi
+  - C. Hướng dẫn tái hiện và bổ sung phép đo
+    - C.1 Chuẩn bị môi trường
+    - C.2 Chạy và thu kết quả
+    - C.3 Thử mất mạng và đóng tiến trình
+  - D. Mô tả đăng ký và phạm vi thực hiện
+  - E. Số liệu gốc và mẫu minh hoạ
+    - E.1 Trung bình các lượt thực đo dùng làm gốc
+    - E.2 Thời gian của năm mẫu mô phỏng mỗi nhóm
+
+## Bản số liệu 03/12/2026
+
+[Mở bản Word](../docs/report/FLUXIO_Nhom_9_Bao_cao_Toi_uu_Tai_len_Android_so_lieu_20261203.docx)
+
+- MỤC LỤC
+- DANH MỤC BẢNG BIỂU
+- LỜI MỞ ĐẦU
+- CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+  - 1.1 Đặt vấn đề
+  - 1.2 Những hạn chế khi xử lý tệp lớn trên Android
+    - 1.2.1 Giới hạn bộ nhớ của tiến trình
+    - 1.2.2 Kết nối chậm, gián đoạn và độ trễ
+    - 1.2.3 Vòng đời ứng dụng và quyền truy cập tệp
+  - 1.3 Mục tiêu và phạm vi nghiên cứu
+  - 1.4 Các kỹ thuật tối ưu được áp dụng
+    - 1.4.1 Streaming với bộ đệm cố định
+    - 1.4.2 Chunking và multipart upload
+    - 1.4.3 Coroutine và xử lý bất đồng bộ
+    - 1.4.4 Thử lại, đối soát và tiếp tục
+  - 1.5 Mô hình hoạt động tổng thể của Fluxio
+    - 1.5.1 Phân tách điều khiển và nội dung tệp
+    - 1.5.2 Chế độ NORMAL
+    - 1.5.3 Chế độ OPTIMIZED
+  - 1.6 Tổng kết chương 1
+- CHƯƠNG 2: CÁC GIẢI PHÁP TỐI ƯU TẢI LÊN TRONG FLUXIO
+  - 2.1 Tối ưu bộ nhớ bằng streaming
+    - 2.1.1 Mở nguồn dữ liệu từ URI
+    - 2.1.2 Vòng lặp đọc và ghi có giới hạn
+    - 2.1.3 Quan hệ giữa buffer, part và bộ nhớ
+  - 2.2 Chia tệp và phục hồi bằng multipart upload
+    - 2.2.1 Lập kế hoạch kích thước part
+    - 2.2.2 Gửi part và hoàn tất object
+    - 2.2.3 Đối soát khi tiếp tục
+  - 2.3 Xử lý bất đồng bộ và kiểm soát tài nguyên
+    - 2.3.1 Tách I/O khỏi luồng giao diện
+    - 2.3.2 Giới hạn tối đa bốn part đang truyền
+    - 2.3.3 Phân loại lỗi, chờ và hủy
+    - 2.3.4 Trạng thái bền vững và phạm vi WorkManager
+  - 2.4 Backend điều khiển phiên và quản lý quota
+    - 2.4.1 Các bước trao đổi API
+    - 2.4.2 Quota, idempotency và dọn dẹp phiên
+  - 2.5 Tổng kết chương 2
+- CHƯƠNG 3: KẾT QUẢ THỰC NGHIỆM
+  - 3.1 Môi trường và dữ liệu kiểm thử
+    - 3.1.1 Thiết bị và phần mềm
+    - 3.1.2 Các bộ dữ liệu sử dụng
+  - 3.2 Phương pháp đo và lựa chọn mẫu
+    - 3.2.1 Ghi chỉ số trong ứng dụng
+    - 3.2.2 Bộ đo mới và số mẫu thực tế
+    - 3.2.3 Nguyên tắc so sánh các bộ bổ sung
+  - 3.3 Kết quả trên năm kích thước tệp
+    - 3.3.1 Thời gian hoàn tất
+    - 3.3.2 Chi phí CPU của tiến trình
+    - 3.3.3 Peak Java heap và ý nghĩa đối với mục tiêu RAM
+  - 3.4 Kiểm chứng tải tệp 3 GiB
+    - 3.4.1 Kết quả từng lượt
+    - 3.4.2 So sánh thăm dò và giới hạn
+  - 3.5 Ảnh hưởng của đường mạng trong emulator
+    - 3.5.1 So sánh NAT và ADB reverse với tệp 500 MiB
+    - 3.5.2 Ý nghĩa khi đánh giá thuật toán
+  - 3.6 Khả năng phục hồi và tính đúng đắn
+    - 3.6.1 Upload sau force-stop và khi database hồi phục
+    - 3.6.2 Tải xuống tiếp tục bằng HTTP Range
+    - 3.6.3 Vai trò của kiểm thử mức thành phần
+  - 3.7 Giới hạn thực nghiệm và mức đáp ứng mục tiêu
+  - 3.8 Tổng kết chương 3
+- KẾT LUẬN
+- TÀI LIỆU THAM KHẢO
+- PHỤ LỤC
+  - A. Các tệp triển khai và kiểm thử đối chiếu
+  - B. Dữ liệu gốc và quy tắc tổng hợp
+    - B.1 Bộ đo mới trên ổ D: ngày 03/12/2026
+    - B.2 Các lượt 3 GiB ngày 03/12/2026
+    - B.3 Khảo sát đường mạng và phục hồi
+  - C. Hướng dẫn tái hiện và bổ sung phép đo
+    - C.1 Chuẩn bị môi trường
+    - C.2 Chạy và thu kết quả
+    - C.3 Thử mất mạng và đóng tiến trình
+  - D. Mô tả đăng ký và phạm vi thực hiện

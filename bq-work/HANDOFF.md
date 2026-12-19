@@ -1,10 +1,24 @@
 # Bàn giao hiện trạng Fluxio
 
+19/12 — Đã cập nhật Word và PDF trong bq-result. Bỏ đầu trang, chân trang và số trang, chữ đen, 21 bảng không tô nền, giữ 38 trang. Bộ dựng tạm bq-tmp/bq-report/build.py có kiểm tra nội dung trước khi ghi.
+
+19/12 — [Báo cáo Word](../bq-result/Fluxio-Nhom-9-Bao-cao.docx) · [PDF 38 trang](../bq-result/Fluxio-Nhom-9-Bao-cao.pdf) · [Đối chiếu 03/12](../bq-result/DOI-CHIEU-BAO-CAO-03-12.md). Word xuất đủ 38 trang. Xác nhận tên giảng viên theo mẫu L03 trước khi nộp. Nếu sửa dàn trang kiểm lại số trang mục lục. Chưa đo mới.
+
+19/12 — Đã đối chiếu bài Nhóm 6, Nhóm 7 và báo cáo 03/12 để viết báo cáo năm chương. Giữ cơ sở đọc luồng và multipart, thay mô tả Normal và phương pháp đo. Đích bq-result, bộ dựng tạm bq-tmp/bq-report.
+
+19/12 — [Rà soát Mốc 7](RA-SOAT-MOC-7.md). 24 mẫu chính và 4 lượt kiểm tra đi kèm demo thuộc APK 0a7678e837. APK hiện tại 2de1f79e0b qua check_art.py, chưa đo lại. Xem FluxioBenchmark.measure và bq-demo-7/bq-tools/Run-AndroidArt.ps1 để đo trên điện thoại.
+
+19/12 — [Mục lục ba báo cáo cũ](MUC-LUC-BAO-CAO-CU.md). Khi đối chiếu dữ liệu xem 3.2.2, B.1 và phụ lục E riêng của bản minh họa.
+
+19/12 — Báo cáo Fluxio cũ còn tại [docs/report](../docs/report/), 3 Word và 1 PDF khớp main 634e637. Tra bản *so_lieu_20261203* khi cần số liệu cũ.
+
 Cập nhật: 19/12/2026, múi giờ Asia/Saigon. Nhánh đã xác minh: `bq-dev`.
 
 Đã đẩy bản demo, mã nguồn, kết quả và tài liệu lên origin/bq-dev tại fdad0ca ngày 19/12. Đã xác minh qua git ls-remote. Các thay đổi riêng có trước trong docs/presentation, thamkhao và tệp Meetio vẫn ở máy.
 
 [Phân công học và nghiên cứu cho 4 thành viên](../bq-presentation/PHAN-CONG-NGHIEN-CUU.md) theo slide bìa. Đây là đề xuất chuẩn bị bảo vệ.
+
+[Q&A 33 câu](../bq-presentation/QA-FLUXIO.md) gồm 12 câu theo phân công, 18 câu phản biện và câu 31–32 so bản main 634e637 trước tối ưu với bq-dev 2a1c53e. Câu 33 đi theo lượt tải 36 MiB, giải thích bảy mốc và cách kiểm chứng trên máy.
 
 ## 19/12 — Bản giữ lại sau khi dọn
 
