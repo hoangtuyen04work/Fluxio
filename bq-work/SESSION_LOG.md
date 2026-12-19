@@ -261,3 +261,6 @@ Bước tiếp theo, tệp/lớp cần đọc:
 
 ## 19/12/2026 — Định dạng báo cáo
 - Sửa bộ dựng tạm build.py, Word và PDF trong bq-result, HANDOFF và nhật ký. Bỏ đầu chân trang kể cả số trang. Kiểm XML xác nhận chữ đen, 21 bảng viền đen không nền, nội dung giữ nguyên. Kiểm 38 trang PDF và vị trí tiêu đề. Giữ ảnh chụp và logo gốc. Không chạy thử ứng dụng. Nếu dàn lại cần kiểm mục lục.
+
+## 19/12/2026 — Đẩy báo cáo lên Git
+- Theo yêu cầu, đẩy 8 tệp tại c0f289d lên origin/bq-dev. git diff --cached --check đạt và git ls-remote xác nhận. Cập nhật HANDOFF và nhật ký. Giữ thay đổi riêng ở docs/presentation, thamkhao và Meetio ngoài commit. Không chạy test ứng dụng vì chỉ đổi tài liệu. Xem bq-result khi cần sửa tiếp.

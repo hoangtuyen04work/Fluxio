@@ -1,5 +1,7 @@
 # Bàn giao hiện trạng Fluxio
 
+19/12 — Đã đẩy báo cáo 38 trang, đối chiếu và Q&A lên origin/bq-dev tại c0f289d, xác minh bằng git ls-remote. Xem bq-result/ và bq-presentation/QA-FLUXIO.md.
+
 19/12 — Đã cập nhật Word và PDF trong bq-result. Bỏ đầu trang, chân trang và số trang, chữ đen, 21 bảng không tô nền, giữ 38 trang. Bộ dựng tạm bq-tmp/bq-report/build.py có kiểm tra nội dung trước khi ghi.
 
 19/12 — [Báo cáo Word](../bq-result/Fluxio-Nhom-9-Bao-cao.docx) · [PDF 38 trang](../bq-result/Fluxio-Nhom-9-Bao-cao.pdf) · [Đối chiếu 03/12](../bq-result/DOI-CHIEU-BAO-CAO-03-12.md). Word xuất đủ 38 trang. Xác nhận tên giảng viên theo mẫu L03 trước khi nộp. Nếu sửa dàn trang kiểm lại số trang mục lục. Chưa đo mới.
